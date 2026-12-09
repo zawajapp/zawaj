@@ -1,0 +1,38 @@
+import { locales } from '@/i18n/config';
+
+export type Role = 'user' | 'coadmin' | 'admin' | 'super_admin';
+export type Status = 'pending' | 'active' | 'deactivated';
+export type Session = { role: Role | null; status: Status | null; aal: 'aal1' | 'aal2' };
+
+const PUBLIC = ['/login', '/register'];
+
+export function stripLocale(path: string): string {
+  const [, first, ...rest] = path.split('/');
+  if ((locales as readonly string[]).includes(first)) return '/' + rest.join('/');
+  return path;
+}
+
+const under = (path: string, base: string) => path === base || path.startsWith(base + '/');
+
+/** Where a request for `path` should be sent, or null if it may stay. Paths may carry a locale prefix. */
+export function resolveRoute(rawPath: string, s: Session): string | null {
+  const path = stripLocale(rawPath) || '/';
+  const isPublic = PUBLIC.some((p) => under(path, p));
+
+  if (!s.role) return isPublic ? null : '/login';
+  if (s.status === 'deactivated') return '/login?blocked=1';
+
+  const staff = s.role !== 'user';
+  if (staff) {
+    if (s.aal !== 'aal2') return under(path, '/admin/mfa') ? null : '/admin/mfa';
+    if (under(path, '/admin/mfa')) return '/admin';
+    return under(path, '/admin') ? null : '/admin';
+  }
+
+  // usuario
+  const home = s.status === 'pending' ? '/activate' : '/app';
+  if (isPublic || under(path, '/admin')) return home;
+  if (under(path, '/activate')) return s.status === 'pending' ? null : '/app';
+  if (under(path, '/app')) return s.status === 'pending' ? '/activate' : null;
+  return home;
+}
