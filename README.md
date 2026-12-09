@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zawaj
 
-## Getting Started
+App web privada de búsqueda de matrimonio para los miembros de la asociación.
+Diseño: `docs/superpowers/specs/2026-12-09-zawaj-design.md` · Plan de la fase 1: `docs/superpowers/plans/2026-12-09-fase-1-base.md`
 
-First, run the development server:
+## Poner la app en marcha (una sola vez)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 1. Supabase
+1. Entra en tu proyecto de Supabase.
+2. **SQL Editor** → pega y ejecuta, **en orden**, los archivos de `supabase/migrations/` (`0001` … `0005`).
+3. **Authentication → Providers → Email**: deja activado «Confirm email».
+4. **Authentication → Multi-Factor** (o «MFA»): activa **TOTP**.
+5. **Authentication → Email Templates**:
+   - «Confirm signup» → pega el contenido de `supabase/templates/confirm_signup.html`. Asunto sugerido: `Zawaj`.
+   - «Reset password» → pega `supabase/templates/reset_password.html`. Asunto sugerido: `Zawaj`.
+6. **Authentication → URL Configuration**: en «Site URL» pon la dirección de la app en Vercel (por ejemplo `https://zawaj.vercel.app`).
+7. **Project Settings → API**: copia la URL, la clave `anon` y la clave `service_role`.
+
+### 2. Vercel
+1. Importa el repositorio `zawajapp/zawaj`.
+2. En **Settings → Environment Variables** añade las cuatro de `.env.example`
+   (`CRON_SECRET`: una cadena larga al azar que inventes tú).
+3. Despliega. La purga diaria de cuentas sin activar ya queda programada (`vercel.json`).
+
+### 3. Tu cuenta de Super Admin
+En tu ordenador, dentro de la carpeta del proyecto:
 ```
+npm install
+NEXT_PUBLIC_SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… npx tsx scripts/bootstrap-super-admin.ts tu@email.com
+```
+Abre el enlace que muestra (cambiando `TU-DOMINIO` por tu dirección de Vercel), elige la contraseña, entra y configura el segundo factor con una app de autenticación.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 4. Primeros pasos en el panel
+1. **Villes / Ciudades**: crea las ciudades con la dirección y el horario de cada centro.
+2. **Équipe / Equipo**: añade Admins y CoAdmins (cada CoAdmin con su ciudad).
+3. **Permissions / Permisos**: ajusta qué puede hacer cada rol.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Para desarrollar
+```
+npm install
+npm test          # pruebas (base de datos simulada con PGlite + lógica)
+npm run dev       # app local (necesita un .env.local con las variables)
+```
