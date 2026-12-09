@@ -51,7 +51,7 @@ Regla de ciudad: la ciudad que el usuario indica al registrarse decide qué CoAd
 - **Cuentas:** todo el mundo entra con **email y contraseña**. Sin SMS.
 - **Infraestructura ya creada por el propietario:** repositorio GitHub `zawajapp/zawaj`, cuenta de **Supabase** y cuenta de **Vercel**.
 - **Dominio:** de momento la dirección gratuita de Vercel. Sin dominio propio, el envío de emails tendrá límites (riesgo de spam); habrá que añadir un dominio y un servicio de email antes del piloto.
-- Todos los archivos del proyecto se guardan también en la carpeta local del propietario `H:\\Zawaj App`.
+- Todos los archivos del proyecto se guardan también en la carpeta local del propietario `H:\Zawaj App`.
 - **Marco legal marroquí** (ley 09-08 de datos personales): minimizar datos, consentimiento explícito para fotos y datos, derecho a borrar todo. No se guardan números de documentos de identidad.
 - El propietario no programa: el código y las decisiones técnicas son del constructor, explicadas en lenguaje sencillo.
 
