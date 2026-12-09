@@ -34,6 +34,10 @@ describe('resolveRoute', () => {
     ['/admin', s('coadmin', 'active', 'aal2'), null],
     ['/login', s('admin', 'active', 'aal2'), '/admin'],
     ['/admin', s('coadmin', 'deactivated', 'aal2'), '/login?blocked=1'],
+    // nueva contraseña (enlace de invitación o recuperación)
+    ['/new-password', anon, '/login'],
+    ['/new-password', s('coadmin', 'active', 'aal1'), null],
+    ['/new-password', s('user', 'pending'), null],
   ])('%s → %s', (path, session, expected) => {
     expect(resolveRoute(path, session)).toBe(expected);
   });

@@ -117,3 +117,29 @@ test('cada acción queda en audit_log sin email', async () => {
   expect(rows[0]).toMatchObject({ actor_id: admin, action: 'remove_staff', target_id: admin2 });
   expect(JSON.stringify(rows[0].details)).not.toContain('@');
 });
+
+describe('ciudades', () => {
+  const upsert = (id: string | null) =>
+    `select upsert_city(${id ? `'${id}'` : 'null'}, 'الحسيمة', 'Al Hoceïma', 'Al Hoceima', 'مركز', 'Centre', 'Centre', true) as id`;
+
+  test('coadmin no puede crear ciudades', async () => {
+    expect(await fails(db.as(coNador, (q) => q(upsert(null))))).toBe(true);
+  });
+
+  test('admin crea y edita una ciudad', async () => {
+    const [{ id }] = await db.as(admin, (q) => q<{ id: string }>(upsert(null)));
+    await db.as(admin, (q) => q(`select upsert_city($1, 'الحسيمة', 'Al Hoceïma', 'Al Hoceima', 'مركز', 'Centre ville', 'Centre', false)`, [id]));
+    const [row] = await db.query<{ center_info_fr: string; active: boolean }>(`select center_info_fr, active from cities where id = $1`, [id]);
+    expect(row).toEqual({ center_info_fr: 'Centre ville', active: false });
+  });
+});
+
+describe('lista del equipo', () => {
+  test('coadmin no puede ver la lista del equipo', async () => {
+    expect(await fails(db.as(coNador, (q) => q(`select * from staff_list_team()`)))).toBe(true);
+  });
+  test('admin ve al equipo pero no a los usuarios', async () => {
+    const rows = await db.as(admin, (q) => q<{ id: string }>(`select id from staff_list_team()`));
+    expect(rows.map((r) => r.id).sort()).toEqual([superA, admin, admin2, coNador].sort());
+  });
+});

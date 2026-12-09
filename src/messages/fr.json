@@ -107,6 +107,77 @@
       "codeHelp": "Notez ce code sur l’engagement signé et donnez-le à la personne. Il ne sera plus affiché. Il expire dans 7 jours.",
       "done": "C’est noté",
       "forbidden": "Vous n’avez pas la permission de faire cela."
+    },
+    "staff": {
+      "title": "Équipe",
+      "invite": "Ajouter une personne",
+      "email": "Email",
+      "role": "Rôle",
+      "city": "Ville",
+      "submit": "Ajouter",
+      "invited": "C’est fait. La personne a reçu un email pour choisir son mot de passe.",
+      "remove": "Retirer",
+      "removeConfirm": "Retirer cette personne de l’équipe ? Son accès sera coupé.",
+      "you": "Vous",
+      "protected": "Ne peut pas être retiré",
+      "errors": {
+        "exists": "Cet email a déjà un compte.",
+        "forbidden": "Vous n’avez pas la permission de faire cela.",
+        "cityRequired": "Choisissez une ville pour un CoAdmin.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "cities": {
+      "title": "Villes",
+      "add": "Ajouter une ville",
+      "edit": "Modifier",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "nameAr": "Nom en arabe",
+      "nameFr": "Nom en français",
+      "nameEn": "Nom en anglais",
+      "centerAr": "Centre (arabe)",
+      "centerFr": "Centre (français)",
+      "centerEn": "Centre (anglais)",
+      "centerHint": "Adresse et horaires du centre. Ce texte apparaît dans l’email d’inscription.",
+      "active": "Visible à l’inscription",
+      "inactive": "Masquée",
+      "saved": "Enregistré."
+    },
+    "permissions": {
+      "title": "Permissions",
+      "lead": "Choisissez ce que chaque rôle peut faire. Le Super Admin peut toujours tout faire.",
+      "names": {
+        "generate_codes": "Générer les codes d’activation",
+        "toggle_users": "Activer, désactiver et exclure des membres",
+        "review_photos": "Vérifier les photos",
+        "view_reports": "Voir les signalements",
+        "mark_marriages": "Marquer les mariages",
+        "manage_coadmins": "Gérer les CoAdmins",
+        "manage_admins": "Gérer les Admins"
+      },
+      "on": "Oui",
+      "off": "Non"
+    },
+    "audit": {
+      "title": "Historique",
+      "empty": "Aucune action pour le moment.",
+      "actions": {
+        "generate_activation_code": "Code généré",
+        "redeem_activation_code": "Compte activé avec un code",
+        "set_user_status": "État d’un membre changé",
+        "ban_account": "Membre exclu",
+        "assign_staff_role": "Rôle attribué",
+        "remove_staff": "Retiré de l’équipe",
+        "set_role_permission": "Permission changée",
+        "upsert_city": "Ville enregistrée"
+      }
     }
+  },
+  "newPassword": {
+    "title": "Choisissez votre mot de passe",
+    "password": "Nouveau mot de passe",
+    "submit": "Enregistrer",
+    "error": "Le mot de passe doit avoir au moins 10 caractères."
   }
 }

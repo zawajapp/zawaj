@@ -21,6 +21,8 @@ export function resolveRoute(rawPath: string, s: Session): string | null {
 
   if (!s.role) return isPublic ? null : '/login';
   if (s.status === 'deactivated') return '/login?blocked=1';
+  // Anyone signed in may set a new password (invitation or recovery link).
+  if (under(path, '/new-password')) return null;
 
   const staff = s.role !== 'user';
   if (staff) {

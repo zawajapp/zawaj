@@ -107,6 +107,77 @@
       "codeHelp": "Write this code on the signed commitment and give it to the person. It won’t be shown again. It expires in 7 days.",
       "done": "Done",
       "forbidden": "You don’t have permission to do that."
+    },
+    "staff": {
+      "title": "Team",
+      "invite": "Add someone",
+      "email": "Email",
+      "role": "Role",
+      "city": "City",
+      "submit": "Add",
+      "invited": "Done. They got an email to choose their password.",
+      "remove": "Remove",
+      "removeConfirm": "Remove this person from the team? Their access ends now.",
+      "you": "You",
+      "protected": "Can’t be removed",
+      "errors": {
+        "exists": "This email already has an account.",
+        "forbidden": "You don’t have permission to do that.",
+        "cityRequired": "Choose a city for a CoAdmin.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
+    "cities": {
+      "title": "Cities",
+      "add": "Add a city",
+      "edit": "Edit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "nameAr": "Name in Arabic",
+      "nameFr": "Name in French",
+      "nameEn": "Name in English",
+      "centerAr": "Centre (Arabic)",
+      "centerFr": "Centre (French)",
+      "centerEn": "Centre (English)",
+      "centerHint": "Address and opening hours of the centre. This text appears in the sign-up email.",
+      "active": "Shown at sign-up",
+      "inactive": "Hidden",
+      "saved": "Saved."
+    },
+    "permissions": {
+      "title": "Permissions",
+      "lead": "Choose what each role can do. The Super Admin can always do everything.",
+      "names": {
+        "generate_codes": "Generate activation codes",
+        "toggle_users": "Activate, deactivate and expel members",
+        "review_photos": "Check photos",
+        "view_reports": "See reports",
+        "mark_marriages": "Mark marriages",
+        "manage_coadmins": "Manage CoAdmins",
+        "manage_admins": "Manage Admins"
+      },
+      "on": "Yes",
+      "off": "No"
+    },
+    "audit": {
+      "title": "History",
+      "empty": "No actions yet.",
+      "actions": {
+        "generate_activation_code": "Code generated",
+        "redeem_activation_code": "Account activated with a code",
+        "set_user_status": "Member status changed",
+        "ban_account": "Member expelled",
+        "assign_staff_role": "Role given",
+        "remove_staff": "Removed from the team",
+        "set_role_permission": "Permission changed",
+        "upsert_city": "City saved"
+      }
     }
+  },
+  "newPassword": {
+    "title": "Choose your password",
+    "password": "New password",
+    "submit": "Save",
+    "error": "The password needs at least 10 characters."
   }
 }
