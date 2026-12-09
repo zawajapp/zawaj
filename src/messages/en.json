@@ -106,7 +106,8 @@
       "codeTitle": "Activation code",
       "codeHelp": "Write this code on the signed commitment and give it to the person. It won’t be shown again. It expires in 7 days.",
       "done": "Done",
-      "forbidden": "You don’t have permission to do that."
+      "forbidden": "You don’t have permission to do that.",
+      "foundElsewhere": "This waiting account is registered in another city."
     },
     "staff": {
       "title": "Team",

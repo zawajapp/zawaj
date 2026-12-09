@@ -34,6 +34,9 @@ describe('resolveRoute', () => {
     ['/admin', s('coadmin', 'active', 'aal2'), null],
     ['/login', s('admin', 'active', 'aal2'), '/admin'],
     ['/admin', s('coadmin', 'deactivated', 'aal2'), '/login?blocked=1'],
+    // una cuenta desactivada no entra en bucle de redirecciones
+    ['/login', s('user', 'deactivated'), null],
+    ['/login', s('coadmin', 'deactivated', 'aal2'), null],
     // nueva contraseña (enlace de invitación o recuperación)
     ['/new-password', anon, '/login'],
     ['/new-password', s('coadmin', 'active', 'aal1'), null],

@@ -24,6 +24,9 @@ create table auth.users (
 create function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
+create function auth.jwt() returns jsonb language sql stable as $$
+  select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb
+$$;
 create function auth.role() returns text language sql stable as $$
   select nullif(current_setting('request.jwt.claim.role', true), '')
 $$;
@@ -44,13 +47,20 @@ export async function newDb() {
   }
 
   /** Run `fn` as a signed-in user (or as anon when userId is null), with RLS enforced. */
-  async function as<T>(userId: string | null, fn: (q: typeof query) => Promise<T>): Promise<T> {
+  async function as<T>(
+    userId: string | null,
+    fn: (q: typeof query) => Promise<T>,
+    opts: { aal?: 'aal1' | 'aal2' } = {},
+  ): Promise<T> {
     const role = userId ? 'authenticated' : 'anon';
-    await pg.exec(`set request.jwt.claim.sub = '${userId ?? ''}'; set request.jwt.claim.role = '${role}'; set role ${role};`);
+    const claims = JSON.stringify({ sub: userId ?? undefined, role, aal: opts.aal ?? 'aal2' });
+    await pg.exec(
+      `set request.jwt.claim.sub = '${userId ?? ''}'; set request.jwt.claim.role = '${role}'; set request.jwt.claims = '${claims}'; set role ${role};`,
+    );
     try {
       return await fn(query);
     } finally {
-      await pg.exec(`reset role; reset request.jwt.claim.sub; reset request.jwt.claim.role;`);
+      await pg.exec(`reset role; reset request.jwt.claim.sub; reset request.jwt.claim.role; reset request.jwt.claims;`);
     }
   }
 

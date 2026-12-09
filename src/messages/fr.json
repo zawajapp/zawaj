@@ -106,7 +106,8 @@
       "codeTitle": "Code d’activation",
       "codeHelp": "Notez ce code sur l’engagement signé et donnez-le à la personne. Il ne sera plus affiché. Il expire dans 7 jours.",
       "done": "C’est noté",
-      "forbidden": "Vous n’avez pas la permission de faire cela."
+      "forbidden": "Vous n’avez pas la permission de faire cela.",
+      "foundElsewhere": "Ce compte en attente est inscrit dans une autre ville."
     },
     "staff": {
       "title": "Équipe",

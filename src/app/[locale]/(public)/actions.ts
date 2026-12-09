@@ -6,8 +6,9 @@ import { createServerClient } from '@/lib/supabase/server';
 import { readSession } from '@/lib/auth/session';
 import { resolveRoute } from '@/lib/auth/routing';
 import type { Locale } from '@/i18n/config';
+import { signUpErrorToState, type SignUpState } from '@/lib/auth/signup-errors';
 
-export type FormState = { error?: 'invalid' | 'emailTaken' | 'weakPassword' | 'cityRequired' | 'generic'; done?: boolean };
+export type FormState = SignUpState;
 
 export async function login(locale: Locale, _prev: FormState, form: FormData): Promise<FormState> {
   const email = String(form.get('email') ?? '').trim();
@@ -54,12 +55,7 @@ export async function register(locale: Locale, _prev: FormState, form: FormData)
       data: { city_id: cityId, lang: locale, center_info: city[`center_info_${locale}`] },
     },
   });
-  if (error) {
-    // The database refuses banned emails; say no more than that the email can't be used.
-    if (/database error|banned/i.test(error.message)) return { error: 'emailTaken' };
-    if (/password/i.test(error.message)) return { error: 'weakPassword' };
-    return { error: 'generic' };
-  }
+  if (error) return signUpErrorToState(error.message);
   return { done: true };
 }
 

@@ -25,7 +25,15 @@ export default async function UsersPage({
   const ctx = await getStaffContext();
   const supabase = await createServerClient();
   const { data: rows } = await supabase.rpc('staff_list_accounts', { p_status: filter === 'all' ? null : filter, p_search: q });
-  const users = (rows ?? []) as { id: string; email: string; city_id: string; status: 'pending' | 'active' | 'deactivated'; created_at: string }[];
+  type Row = { id: string; email: string; city_id: string; status: 'pending' | 'active' | 'deactivated'; created_at: string };
+  let users = (rows ?? []) as Row[];
+  // Someone at the centre who signed up with the wrong city: an exact email finds their waiting account anywhere.
+  let elsewhere = false;
+  if (users.length === 0 && q?.includes('@') && ctx.role === 'coadmin' && ctx.permissions.has('generate_codes')) {
+    const { data: found } = await supabase.rpc('staff_find_pending_by_email', { p_email: q });
+    users = (found ?? []) as Row[];
+    elsewhere = users.length > 0;
+  }
   const loc = await getLocale();
 
   return (
@@ -58,6 +66,7 @@ export default async function UsersPage({
         </form>
       </div>
 
+      {elsewhere && <p className="mt-6 rounded-xl bg-saffron/15 px-4 py-3 text-sm text-ink">{t('foundElsewhere')}</p>}
       {users.length === 0 ? (
         <p className="mt-16 text-center text-ink-soft">{t('empty')}</p>
       ) : (
