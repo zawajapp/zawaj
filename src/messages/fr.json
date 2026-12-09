@@ -49,5 +49,14 @@
   },
   "common": {
     "signOut": "Se déconnecter"
+  },
+  "mfa": {
+    "title": "Deuxième vérification",
+    "leadEnroll": "Pour protéger les données des membres, l’équipe entre avec un code qui change toutes les 30 secondes. Scannez ce QR avec une application d’authentification (Google Authenticator, Microsoft Authenticator…).",
+    "leadVerify": "Ouvrez votre application d’authentification et saisissez le code de Zawaj.",
+    "secret": "Ou saisissez cette clé à la main :",
+    "code": "Code à 6 chiffres",
+    "submit": "Vérifier",
+    "wrong": "Ce code ne correspond pas. Attendez le suivant et réessayez."
   }
 }

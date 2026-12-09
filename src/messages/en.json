@@ -49,5 +49,14 @@
   },
   "common": {
     "signOut": "Sign out"
+  },
+  "mfa": {
+    "title": "Second check",
+    "leadEnroll": "To protect members’ data, staff sign in with a code that changes every 30 seconds. Scan this QR with an authenticator app (Google Authenticator, Microsoft Authenticator…).",
+    "leadVerify": "Open your authenticator app and enter the Zawaj code.",
+    "secret": "Or type this key by hand:",
+    "code": "6-digit code",
+    "submit": "Verify",
+    "wrong": "That code doesn’t match. Wait for the next one and try again."
   }
 }
