@@ -58,5 +58,55 @@
     "code": "6-digit code",
     "submit": "Verify",
     "wrong": "That code doesn’t match. Wait for the next one and try again."
+  },
+  "admin": {
+    "nav": {
+      "users": "Members",
+      "staff": "Team",
+      "cities": "Cities",
+      "permissions": "Permissions",
+      "audit": "History"
+    },
+    "roles": {
+      "coadmin": "CoAdmin",
+      "admin": "Admin",
+      "super_admin": "Super Admin"
+    },
+    "allCities": "All cities",
+    "users": {
+      "title": "Members",
+      "search": "Search by email",
+      "searchSubmit": "Search",
+      "filters": {
+        "all": "All",
+        "pending": "Waiting",
+        "active": "Active",
+        "deactivated": "Deactivated"
+      },
+      "status": {
+        "pending": "Waiting",
+        "active": "Active",
+        "deactivated": "Deactivated"
+      },
+      "cols": {
+        "email": "Email",
+        "city": "City",
+        "status": "Status",
+        "since": "Signed up"
+      },
+      "empty": "No members here yet.",
+      "generate": "Generate code",
+      "activate": "Reactivate",
+      "deactivate": "Deactivate",
+      "ban": "Expel",
+      "banConfirm": "Expel this member? Their account is deactivated and they can’t sign up again with this email.",
+      "otherCity": "This account is registered in another city. Move it to your city and generate the code?",
+      "moveAndGenerate": "Move to my city and generate",
+      "cancel": "Cancel",
+      "codeTitle": "Activation code",
+      "codeHelp": "Write this code on the signed commitment and give it to the person. It won’t be shown again. It expires in 7 days.",
+      "done": "Done",
+      "forbidden": "You don’t have permission to do that."
+    }
   }
 }

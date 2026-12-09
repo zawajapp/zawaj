@@ -58,5 +58,55 @@
     "code": "Code à 6 chiffres",
     "submit": "Vérifier",
     "wrong": "Ce code ne correspond pas. Attendez le suivant et réessayez."
+  },
+  "admin": {
+    "nav": {
+      "users": "Membres",
+      "staff": "Équipe",
+      "cities": "Villes",
+      "permissions": "Permissions",
+      "audit": "Historique"
+    },
+    "roles": {
+      "coadmin": "CoAdmin",
+      "admin": "Admin",
+      "super_admin": "Super Admin"
+    },
+    "allCities": "Toutes les villes",
+    "users": {
+      "title": "Membres",
+      "search": "Chercher par email",
+      "searchSubmit": "Chercher",
+      "filters": {
+        "all": "Tous",
+        "pending": "En attente",
+        "active": "Actifs",
+        "deactivated": "Désactivés"
+      },
+      "status": {
+        "pending": "En attente",
+        "active": "Actif",
+        "deactivated": "Désactivé"
+      },
+      "cols": {
+        "email": "Email",
+        "city": "Ville",
+        "status": "État",
+        "since": "Inscrit le"
+      },
+      "empty": "Aucun membre ici pour le moment.",
+      "generate": "Générer le code",
+      "activate": "Réactiver",
+      "deactivate": "Désactiver",
+      "ban": "Exclure",
+      "banConfirm": "Exclure ce membre ? Son compte sera désactivé et il ne pourra plus se réinscrire avec cet email.",
+      "otherCity": "Ce compte est inscrit dans une autre ville. Le passer dans votre ville et générer le code ?",
+      "moveAndGenerate": "Passer dans ma ville et générer",
+      "cancel": "Annuler",
+      "codeTitle": "Code d’activation",
+      "codeHelp": "Notez ce code sur l’engagement signé et donnez-le à la personne. Il ne sera plus affiché. Il expire dans 7 jours.",
+      "done": "C’est noté",
+      "forbidden": "Vous n’avez pas la permission de faire cela."
+    }
   }
 }
