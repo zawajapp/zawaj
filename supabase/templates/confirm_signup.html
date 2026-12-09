@@ -1,0 +1,32 @@
+<!-- Zawaj · plantilla «Confirm signup» de Supabase. Texto neutro a propósito: puede leerlo otra persona. -->
+{{ if eq .Data.lang "ar" }}
+<div dir="rtl" style="font-family: Tahoma, Arial, sans-serif; color: #12352f; max-width: 520px; margin: 0 auto; padding: 24px; line-height: 1.7;">
+  <h2 style="margin: 0 0 16px;">مرحبًا بك في زواج</h2>
+  <p>أكّد عنوان بريدك الإلكتروني بالضغط على الرابط التالي:</p>
+  <p><a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #12352f; color: #eef1ec; padding: 12px 22px; border-radius: 999px; text-decoration: none;">تأكيد بريدي الإلكتروني</a></p>
+  <p><strong>كيف تفعّل حسابك:</strong> توجّه إلى المركز في مدينتك. بعد التحقق من هويتك، ستحصل على رمز تكتبه في التطبيق.</p>
+  {{ if .Data.center_info }}<p style="background: #eef1ec; padding: 12px 16px; border-radius: 12px; white-space: pre-line;">{{ .Data.center_info }}</p>{{ end }}
+  <p style="font-size: 13px; color: #3d5a53;">كل ما يجري في «زواج» يبقى بين أعضائه. لا تشارك هذه الرسالة، ولا صور الآخرين أو معلوماتهم.</p>
+  <p style="font-size: 13px; color: #3d5a53;">إذا لم تطلب إنشاء هذا الحساب، تجاهل هذه الرسالة: سيُحذف تلقائيًّا.</p>
+</div>
+{{ else if eq .Data.lang "en" }}
+<div style="font-family: Arial, sans-serif; color: #12352f; max-width: 520px; margin: 0 auto; padding: 24px; line-height: 1.6;">
+  <h2 style="margin: 0 0 16px;">Welcome to Zawaj</h2>
+  <p>Confirm your email address with this link:</p>
+  <p><a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #12352f; color: #eef1ec; padding: 12px 22px; border-radius: 999px; text-decoration: none;">Confirm my email</a></p>
+  <p><strong>How to activate your account:</strong> go to the centre in your city. Once they have checked who you are, they give you a code to enter in the app.</p>
+  {{ if .Data.center_info }}<p style="background: #eef1ec; padding: 12px 16px; border-radius: 12px; white-space: pre-line;">{{ .Data.center_info }}</p>{{ end }}
+  <p style="font-size: 13px; color: #3d5a53;">Everything in Zawaj stays between its members. Don’t forward this email, and never share other people’s photos or details.</p>
+  <p style="font-size: 13px; color: #3d5a53;">If you didn’t ask for this account, ignore this email: it will be deleted automatically.</p>
+</div>
+{{ else }}
+<div style="font-family: Arial, sans-serif; color: #12352f; max-width: 520px; margin: 0 auto; padding: 24px; line-height: 1.6;">
+  <h2 style="margin: 0 0 16px;">Bienvenue sur Zawaj</h2>
+  <p>Confirmez votre adresse email avec ce lien :</p>
+  <p><a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #12352f; color: #eef1ec; padding: 12px 22px; border-radius: 999px; text-decoration: none;">Confirmer mon email</a></p>
+  <p><strong>Comment activer votre compte :</strong> rendez-vous au centre de votre ville. Après vérification de votre identité, on vous remettra un code à saisir dans l’application.</p>
+  {{ if .Data.center_info }}<p style="background: #eef1ec; padding: 12px 16px; border-radius: 12px; white-space: pre-line;">{{ .Data.center_info }}</p>{{ end }}
+  <p style="font-size: 13px; color: #3d5a53;">Tout ce qui se passe dans Zawaj reste entre ses membres. Ne transférez pas cet email et ne partagez jamais les photos ou les informations des autres.</p>
+  <p style="font-size: 13px; color: #3d5a53;">Si vous n’avez pas demandé ce compte, ignorez cet email : il sera supprimé automatiquement.</p>
+</div>
+{{ end }}

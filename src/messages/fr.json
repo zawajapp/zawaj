@@ -1,1 +1,53 @@
-{ "app": { "name": "Zawaj" } }
+{
+  "app": {
+    "name": "Zawaj"
+  },
+  "lang": {
+    "label": "Langue"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Mot de passe",
+    "passwordHint": "10 caractères minimum",
+    "city": "Votre ville",
+    "cityPlaceholder": "Choisissez votre ville",
+    "loginTitle": "Entrer",
+    "loginLead": "Un espace privé pour trouver votre époux ou votre épouse.",
+    "loginSubmit": "Entrer",
+    "noAccount": "Pas encore de compte ?",
+    "createAccount": "Créer un compte",
+    "registerTitle": "Créer un compte",
+    "registerLead": "Après l’inscription, vous activerez votre compte en personne, dans le centre de votre ville.",
+    "registerSubmit": "Créer mon compte",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "goLogin": "Entrer",
+    "checkEmailTitle": "Regardez votre boîte mail",
+    "checkEmailBody": "Nous vous avons envoyé un email pour confirmer votre adresse. Il explique aussi comment activer votre compte.",
+    "blocked": "Ce compte est désactivé. Contactez le centre de votre ville.",
+    "errors": {
+      "invalid": "Email ou mot de passe incorrect.",
+      "emailTaken": "Cet email ne peut pas être utilisé.",
+      "weakPassword": "Le mot de passe doit avoir au moins 10 caractères.",
+      "cityRequired": "Choisissez votre ville.",
+      "generic": "Une erreur est survenue. Réessayez dans un instant."
+    }
+  },
+  "activate": {
+    "title": "Activez votre compte",
+    "lead": "Rendez-vous au centre de votre ville. Après vérification, on vous remettra un code à saisir ici.",
+    "centerTitle": "Votre centre",
+    "code": "Code d’activation",
+    "codePlaceholder": "XXXX-XXXX",
+    "submit": "Activer",
+    "wrong": "Ce code ne correspond pas. Vérifiez-le et réessayez.",
+    "tooMany": "Trop d’essais. Réessayez dans une heure.",
+    "confidential": "Tout ce qui se passe dans Zawaj reste entre ses membres. Ne partagez jamais les photos ni les informations des autres."
+  },
+  "home": {
+    "title": "Votre compte est actif",
+    "body": "Bientôt, vous pourrez compléter votre profil et ajouter vos photos."
+  },
+  "common": {
+    "signOut": "Se déconnecter"
+  }
+}

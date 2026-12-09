@@ -1,1 +1,53 @@
-{ "app": { "name": "Zawaj" } }
+{
+  "app": {
+    "name": "Zawaj"
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 10 characters",
+    "city": "Your city",
+    "cityPlaceholder": "Choose your city",
+    "loginTitle": "Sign in",
+    "loginLead": "A private place to find your husband or wife.",
+    "loginSubmit": "Sign in",
+    "noAccount": "No account yet?",
+    "createAccount": "Create an account",
+    "registerTitle": "Create an account",
+    "registerLead": "After you sign up, you activate your account in person at the centre in your city.",
+    "registerSubmit": "Create my account",
+    "haveAccount": "Already have an account?",
+    "goLogin": "Sign in",
+    "checkEmailTitle": "Check your inbox",
+    "checkEmailBody": "We sent you an email to confirm your address. It also explains how to activate your account.",
+    "blocked": "This account is deactivated. Contact the centre in your city.",
+    "errors": {
+      "invalid": "Wrong email or password.",
+      "emailTaken": "This email can’t be used.",
+      "weakPassword": "The password needs at least 10 characters.",
+      "cityRequired": "Choose your city.",
+      "generic": "Something went wrong. Try again in a moment."
+    }
+  },
+  "activate": {
+    "title": "Activate your account",
+    "lead": "Go to the centre in your city. Once they have checked who you are, they give you a code to enter here.",
+    "centerTitle": "Your centre",
+    "code": "Activation code",
+    "codePlaceholder": "XXXX-XXXX",
+    "submit": "Activate",
+    "wrong": "That code doesn’t match. Check it and try again.",
+    "tooMany": "Too many tries. Try again in an hour.",
+    "confidential": "Everything in Zawaj stays between its members. Never share other people’s photos or details."
+  },
+  "home": {
+    "title": "Your account is active",
+    "body": "Soon you’ll be able to complete your profile and add your photos."
+  },
+  "common": {
+    "signOut": "Sign out"
+  }
+}
