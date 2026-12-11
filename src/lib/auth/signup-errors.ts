@@ -1,4 +1,4 @@
-export type SignUpState = { error?: 'invalid' | 'emailTaken' | 'weakPassword' | 'cityRequired' | 'generic'; done?: boolean };
+export type SignUpState = { error?: 'invalid' | 'emailTaken' | 'weakPassword' | 'cityRequired' | 'names' | 'generic'; done?: boolean };
 
 /**
  * Maps a Supabase sign-up error to what the form shows. The database refuses banned emails with a

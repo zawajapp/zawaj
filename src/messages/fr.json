@@ -29,10 +29,14 @@
       "emailTaken": "Cet email ne peut pas être utilisé.",
       "weakPassword": "Le mot de passe doit avoir au moins 10 caractères.",
       "cityRequired": "Choisissez votre centre.",
-      "generic": "Une erreur est survenue. Réessayez dans un instant."
+      "generic": "Une erreur est survenue. Réessayez dans un instant.",
+      "names": "Écrivez votre prénom et votre nom (2 caractères minimum)."
     },
     "cityHint": "Choisissez le centre où vous allez habituellement, même si vous habitez dans une autre ville.",
-    "cityOption": "Centre de {city}"
+    "cityOption": "Centre de {city}",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "namesHint": "Votre vrai nom, comme sur votre carte d’identité. Il sert seulement à vous reconnaître au centre : les autres membres ne le voient pas, sauf si vous le choisissez."
   },
   "activate": {
     "title": "Activez votre compte",
@@ -83,7 +87,7 @@
     "allCities": "Toutes les villes",
     "users": {
       "title": "Membres",
-      "search": "Chercher par email",
+      "search": "Chercher par nom ou email",
       "searchSubmit": "Chercher",
       "filters": {
         "all": "Tous",
@@ -116,7 +120,12 @@
       "done": "C’est noté",
       "forbidden": "Vous n’avez pas la permission de faire cela.",
       "foundElsewhere": "Ce compte en attente est inscrit dans une autre ville.",
-      "lead": "Les membres de votre périmètre : activez les comptes en attente et gérez les autres."
+      "lead": "Les membres de votre périmètre : activez les comptes en attente et gérez les autres.",
+      "editNames": "Corriger le nom",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "save": "Enregistrer",
+      "namesError": "Prénom et nom : 2 caractères minimum."
     },
     "staff": {
       "title": "Équipe",

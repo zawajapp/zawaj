@@ -20,6 +20,11 @@ export function RegisterForm({ cities }: { cities: { id: string; name: string }[
   return (
     <form action={action} className="space-y-5">
       {state.error && <Notice tone="error">{t(`errors.${state.error}`)}</Notice>}
+      <div className="grid grid-cols-2 gap-3">
+        <Field label={t('firstName')} name="firstName" autoComplete="given-name" required minLength={2} maxLength={40} />
+        <Field label={t('lastName')} name="lastName" autoComplete="family-name" required minLength={2} maxLength={40} />
+      </div>
+      <p className="-mt-3 text-xs leading-relaxed text-ink-soft">{t('namesHint')}</p>
       <Field label={t('email')} name="email" type="email" autoComplete="email" required dir="ltr" />
       <Field
         label={t('password')}

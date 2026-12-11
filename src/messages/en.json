@@ -29,10 +29,14 @@
       "emailTaken": "This email can’t be used.",
       "weakPassword": "The password needs at least 10 characters.",
       "cityRequired": "Choose your centre.",
-      "generic": "Something went wrong. Try again in a moment."
+      "generic": "Something went wrong. Try again in a moment.",
+      "names": "Enter your first and last name (at least 2 characters)."
     },
     "cityHint": "Choose the centre you usually go to, even if you live in another city.",
-    "cityOption": "{city} centre"
+    "cityOption": "{city} centre",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "namesHint": "Your real name, as on your ID card. It's only used to recognise you at the centre: other members don't see it unless you choose to show it."
   },
   "activate": {
     "title": "Activate your account",
@@ -83,7 +87,7 @@
     "allCities": "All cities",
     "users": {
       "title": "Members",
-      "search": "Search by email",
+      "search": "Search by name or email",
       "searchSubmit": "Search",
       "filters": {
         "all": "All",
@@ -116,7 +120,12 @@
       "done": "Done",
       "forbidden": "You don’t have permission to do that.",
       "foundElsewhere": "This waiting account is registered in another city.",
-      "lead": "Members in your area: activate waiting accounts and manage the others."
+      "lead": "Members in your area: activate waiting accounts and manage the others.",
+      "editNames": "Fix name",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "save": "Save",
+      "namesError": "First and last name: at least 2 characters."
     },
     "staff": {
       "title": "Team",

@@ -1,18 +1,19 @@
 'use client';
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
-import { banAccount, generateCode, setUserStatus, type ActionResult } from './actions';
+import { banAccount, generateCode, setNames, setUserStatus, type ActionResult } from './actions';
 
-type Props = { id: string; status: 'pending' | 'active' | 'deactivated'; canGenerate: boolean; canToggle: boolean };
+type Props = { id: string; status: 'pending' | 'active' | 'deactivated'; canGenerate: boolean; canToggle: boolean; firstName?: string; lastName?: string };
 
 const btn = 'rounded-full border border-mist px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-ink disabled:opacity-50';
 
-export function UserActions({ id, status, canGenerate, canToggle }: Props) {
+export function UserActions({ id, status, canGenerate, canToggle, firstName, lastName }: Props) {
   const t = useTranslations('admin.users');
   const [pending, start] = useTransition();
   const [code, setCode] = useState<string | null>(null);
   const [askMove, setAskMove] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [editNames, setEditNames] = useState(false);
 
   const run = (fn: () => Promise<ActionResult>) =>
     start(async () => {
@@ -20,9 +21,10 @@ export function UserActions({ id, status, canGenerate, canToggle }: Props) {
       const res = await fn();
       if (res.ok) {
         setAskMove(false);
+        setEditNames(false);
         if (res.code) setCode(res.code);
       } else if (res.error === 'other_city') setAskMove(true);
-      else setError(res.error === 'forbidden' ? t('forbidden') : t('forbidden'));
+      else setError(res.error === 'names' ? t('namesError') : t('forbidden'));
     });
 
   return (
@@ -37,6 +39,9 @@ export function UserActions({ id, status, canGenerate, canToggle }: Props) {
       )}
       {status === 'deactivated' && canToggle && (
         <button className={btn} disabled={pending} onClick={() => run(() => setUserStatus(id, 'active'))}>{t('activate')}</button>
+      )}
+      {canToggle && firstName !== undefined && (
+        <button className={btn} disabled={pending} onClick={() => setEditNames(true)}>{t('editNames')}</button>
       )}
       {status !== 'pending' && canToggle && (
         <button
@@ -58,6 +63,30 @@ export function UserActions({ id, status, canGenerate, canToggle }: Props) {
               {t('moveAndGenerate')}
             </button>
           </div>
+        </Dialog>
+      )}
+
+      {editNames && (
+        <Dialog onClose={() => setEditNames(false)}>
+          <form
+            action={(f) => run(() => setNames(id, String(f.get('first') ?? ''), String(f.get('last') ?? '')))}
+            className="space-y-4"
+          >
+            <p className="font-display text-xl text-ink">{t('editNames')}</p>
+            <label className="block text-sm font-medium text-ink">
+              {t('firstName')}
+              <input name="first" defaultValue={firstName ?? ''} required minLength={2} maxLength={40} className="mt-1.5 h-12 w-full rounded-xl border border-mist bg-surface px-4 text-base text-ink focus:border-ink focus:outline-none" />
+            </label>
+            <label className="block text-sm font-medium text-ink">
+              {t('lastName')}
+              <input name="last" defaultValue={lastName ?? ''} required minLength={2} maxLength={40} className="mt-1.5 h-12 w-full rounded-xl border border-mist bg-surface px-4 text-base text-ink focus:border-ink focus:outline-none" />
+            </label>
+            {error && <p role="alert" className="text-sm text-henna">{error}</p>}
+            <div className="flex justify-end gap-2">
+              <button type="button" className={btn} onClick={() => setEditNames(false)}>{t('cancel')}</button>
+              <button className={`${btn} border-ink bg-ink text-plaster`} disabled={pending}>{t('save')}</button>
+            </div>
+          </form>
         </Dialog>
       )}
 

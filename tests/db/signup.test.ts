@@ -21,13 +21,13 @@ beforeEach(async () => {
 
 describe('registro', () => {
   test('insertar en auth.users crea cuenta pending con su ciudad', async () => {
-    const id = await signUp('nuevo@x.ma', { city_id: nador, lang: 'fr' });
+    const id = await signUp('nuevo@x.ma', { city_id: nador, lang: 'fr', first_name: 'Nuevo', last_name: 'Usuario' });
     const [row] = await db.query(`select role, status, city_id from accounts where id = $1`, [id]);
     expect(row).toEqual({ role: 'user', status: 'pending', city_id: nador });
   });
 
   test('el registro no puede pedir otro rol', async () => {
-    const id = await signUp('listo@x.ma', { city_id: nador, role: 'admin' });
+    const id = await signUp('listo@x.ma', { city_id: nador, role: 'admin', first_name: 'Listo', last_name: 'Usuario' });
     const [row] = await db.query<{ role: string }>(`select role from accounts where id = $1`, [id]);
     expect(row.role).toBe('user');
   });
@@ -40,7 +40,7 @@ describe('registro', () => {
   });
 
   test('un usuario no puede saltarse la ciudad con user_metadata', async () => {
-    expect(await fails(signUp('truco@x.ma', { staff_invite: true }))).toBe(true);
+    expect(await fails(signUp('truco@x.ma', { staff_invite: true, first_name: 'Tru', last_name: 'Co' }))).toBe(true);
   });
 
   test('sin city_id el registro falla', async () => {
@@ -48,13 +48,13 @@ describe('registro', () => {
   });
 
   test('con una ciudad inexistente el registro falla', async () => {
-    expect(await fails(signUp('mal@x.ma', { city_id: randomUUID() }))).toBe(true);
+    expect(await fails(signUp('mal@x.ma', { city_id: randomUUID(), first_name: 'Mal', last_name: 'Ciudad' }))).toBe(true);
   });
 
   test('email expulsado con mayúsculas/espacios no puede registrarse', async () => {
     const ana = await db.seedAccount({ role: 'user', cityId: nador, status: 'active', email: 'ana@x.ma' });
     await db.as(coNador, (q) => q(`select ban_account($1)`, [ana]));
-    expect(await fails(signUp('  ANA@X.ma ', { city_id: nador }))).toBe(true);
+    expect(await fails(signUp('  ANA@X.ma ', { city_id: nador, first_name: 'Ana', last_name: 'Expulsada' }))).toBe(true);
   });
 
   test('ban_account desactiva y no guarda el email en claro', async () => {

@@ -6,6 +6,7 @@ import { createServerClient } from '@/lib/supabase/server';
 import { readSession } from '@/lib/auth/session';
 import { resolveRoute } from '@/lib/auth/routing';
 import type { Locale } from '@/i18n/config';
+import { cleanName, isValidName } from '@/lib/auth/names';
 import { signUpErrorToState, type SignUpState } from '@/lib/auth/signup-errors';
 
 export type FormState = SignUpState;
@@ -37,6 +38,10 @@ export async function register(locale: Locale, _prev: FormState, form: FormData)
     const field = parsed.error.issues[0]?.path[0];
     return { error: field === 'password' ? 'weakPassword' : field === 'cityId' ? 'cityRequired' : 'invalid' };
   }
+  const firstName = String(form.get('firstName') ?? '');
+  const lastName = String(form.get('lastName') ?? '');
+  // Checked here: the database refuses bad names too, but its error can't be told apart from a banned email.
+  if (!isValidName(firstName) || !isValidName(lastName)) return { error: 'names' };
   const { email, password, cityId } = parsed.data;
   const supabase = await createServerClient();
   const { data: city } = await supabase
@@ -52,7 +57,7 @@ export async function register(locale: Locale, _prev: FormState, form: FormData)
     password,
     options: {
       emailRedirectTo: `${origin}/${locale}/login`,
-      data: { city_id: cityId, lang: locale, center_info: city[`center_info_${locale}`] },
+      data: { city_id: cityId, lang: locale, first_name: cleanName(firstName), last_name: cleanName(lastName), center_info: city[`center_info_${locale}`] },
     },
   });
   if (error) return signUpErrorToState(error.message);

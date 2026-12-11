@@ -26,7 +26,7 @@ export default async function UsersPage({
   const ctx = await getStaffContext();
   const supabase = await createServerClient();
   const { data: rows } = await supabase.rpc('staff_list_accounts', { p_status: filter === 'all' ? null : filter, p_search: q });
-  type Row = { id: string; email: string; city_id: string; status: 'pending' | 'active' | 'deactivated'; created_at: string };
+  type Row = { id: string; email: string; first_name?: string | null; last_name?: string | null; profile_status?: string | null; city_id: string; status: 'pending' | 'active' | 'deactivated'; created_at: string };
   let users = (rows ?? []) as Row[];
   // Someone at the centre who signed up with the wrong city: an exact email finds their waiting account anywhere.
   let elsewhere = false;
@@ -78,7 +78,10 @@ export default async function UsersPage({
           {users.map((u) => (
             <li key={u.id} className="grid gap-3 px-5 py-4 md:grid-cols-[1fr_9rem_8rem_auto] md:items-center">
               <div className="min-w-0">
-                <p dir="ltr" className="truncate text-start text-[0.95rem] text-ink">{u.email}</p>
+                {u.first_name && (
+                  <p className="truncate text-[0.95rem] font-medium text-ink">{u.first_name} {u.last_name}</p>
+                )}
+                <p dir="ltr" className={`truncate text-start ${u.first_name ? 'text-sm text-ink-soft' : 'text-[0.95rem] text-ink'}`}>{u.email}</p>
                 <p className="text-xs text-ink-soft">
                   {t('cols.since')} {format.dateTime(new Date(u.created_at), { dateStyle: 'medium' })}
                 </p>
@@ -102,6 +105,8 @@ export default async function UsersPage({
                 status={u.status}
                 canGenerate={ctx.permissions.has('generate_codes')}
                 canToggle={ctx.permissions.has('toggle_users')}
+                firstName={u.first_name ?? undefined}
+                lastName={u.last_name ?? undefined}
               />
             </li>
           ))}
