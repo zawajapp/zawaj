@@ -313,3 +313,112 @@ revoke execute on function public.set_dating(uuid), public.stop_dating(), public
 grant execute on function public.set_dating(uuid), public.stop_dating(), public.my_dating() to authenticated;
 revoke execute on function public.touch_seen(), public.discover_members(int, int, uuid, timestamptz) from public, anon;
 grant execute on function public.touch_seen(), public.discover_members(int, int, uuid, timestamptz) to authenticated;
+
+-- Bodas --------------------------------------------------------------------------------
+-- Una fila por boda. Si una de las dos cuentas se borra, la fila queda y la cifra no cambia.
+create table public.marriages (
+  id uuid primary key default gen_random_uuid(),
+  city_id uuid not null references public.cities (id),
+  a uuid references public.accounts (id) on delete set null,
+  b uuid references public.accounts (id) on delete set null,
+  marked_by uuid,
+  created_at timestamptz not null default now(),
+  undone_at timestamptz
+);
+alter table public.marriages enable row level security;
+revoke all on public.marriages from anon, authenticated;
+
+-- Personas con las que el miembro tiene o tuvo interés mutuo y que no están casadas.
+create function public.marriage_partners(member uuid) returns table (user_id uuid, name text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  perform public.require_permission('mark_marriages');
+  if not public.in_my_scope(member) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  return query
+    select distinct o.id, btrim(coalesce(o.first_name, '') || ' ' || coalesce(o.last_name, ''))
+      from public.intros i
+      join public.accounts o on o.id = case when i.from_id = member then i.to_id else i.from_id end
+     where (i.from_id = member or i.to_id = member) and i.status in ('accepted', 'ended')
+       and o.role = 'user' and o.status = 'active';
+end $$;
+
+create function public.mark_married(member uuid, partner uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  perform public.require_permission('mark_marriages');
+  if not public.in_my_scope(member) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  if exists (select 1 from public.accounts where id in (member, partner) and status = 'married') then
+    raise exception 'already_married';
+  end if;
+  if member = partner or not exists (
+    select 1 from public.intros i join public.accounts o on o.id = partner
+     where o.role = 'user' and o.status = 'active'
+       and i.status in ('accepted', 'ended')
+       and ((i.from_id = member and i.to_id = partner) or (i.from_id = partner and i.to_id = member))
+  ) or (select status from public.accounts where id = member) <> 'active' then
+    raise exception 'not_partner';
+  end if;
+  update public.accounts set status = 'married' where id in (member, partner);
+  update public.profiles set dating_intro = null where user_id in (member, partner);
+  insert into public.marriages (city_id, a, b, marked_by)
+  values ((select city_id from public.accounts where id = member), member, partner, auth.uid());
+  perform public.log_action('mark_married', member, '{}'::jsonb);
+end $$;
+
+create function public.unmark_married(member uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  w public.marriages;
+begin
+  if public.my_role() not in ('admin', 'super_admin') then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  select * into w from public.marriages where (a = member or b = member) and undone_at is null for update;
+  if not found then
+    raise exception 'not_married';
+  end if;
+  update public.marriages set undone_at = now() where id = w.id;
+  update public.accounts set status = 'active' where id in (w.a, w.b) and status = 'married';
+  perform public.log_action('unmark_married', member, '{}'::jsonb);
+end $$;
+
+create function public.staff_marriage_info(member uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  st public.account_status;
+  partner uuid;
+begin
+  if not public.is_staff() or not public.in_my_scope(member) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  select status into st from public.accounts where id = member;
+  select case when a = member then b else a end into partner
+    from public.marriages where (a = member or b = member) and undone_at is null;
+  return jsonb_build_object(
+    'status', st,
+    'partner_name', (select btrim(coalesce(first_name, '') || ' ' || coalesce(last_name, '')) from public.accounts where id = partner),
+    'can_mark', st = 'active' and public.has_permission('mark_marriages'),
+    'can_undo', st = 'married' and public.my_role() in ('admin', 'super_admin')
+  );
+end $$;
+
+-- Cifras públicas: solo ciudad y número, nunca nombres ni fechas.
+create function public.marriage_stats() returns table (city_id uuid, name_ar text, name_fr text, name_en text, n int)
+language sql stable security definer set search_path = public as $$
+  select c.id, c.name_ar, c.name_fr, c.name_en, count(*)::int
+    from public.marriages w join public.cities c on c.id = w.city_id
+   where w.undone_at is null
+   group by c.id, c.name_ar, c.name_fr, c.name_en
+   order by count(*) desc, c.name_fr
+$$;
+
+revoke execute on function public.marriage_partners(uuid), public.mark_married(uuid, uuid), public.unmark_married(uuid),
+  public.staff_marriage_info(uuid) from public, anon;
+grant execute on function public.marriage_partners(uuid), public.mark_married(uuid, uuid), public.unmark_married(uuid),
+  public.staff_marriage_info(uuid) to authenticated;
+revoke execute on function public.marriage_stats() from public;
+grant execute on function public.marriage_stats() to anon, authenticated;

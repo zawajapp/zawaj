@@ -179,3 +179,82 @@ describe('conociendo a alguien', () => {
     expect(await errorOf(setDating(f2, fm))).toMatch(/forbidden/);
   });
 });
+
+describe('bodas', () => {
+  const mark = (who: string, a: string, b: string) => db.as(who, (q) => q(`select mark_married($1, $2)`, [a, b]));
+  const unmark = (who: string, a: string) => db.as(who, (q) => q(`select unmark_married($1)`, [a]));
+  const stats = () => db.as(other, (q) => q<{ city_id: string; n: number }>(`select * from marriage_stats()`));
+  const statusOf = async (id: string) => (await db.query<{ s: string }>(`select status::text as s from accounts where id = $1`, [id]))[0].s;
+
+  test('coadmin marks a mutual pair as married', async () => {
+    const fm = await mutual(f, m);
+    const partners = await db.as(ca, (q) => q<{ user_id: string; name: string }>(`select * from marriage_partners($1)`, [f]));
+    expect(partners.map((p) => p.user_id)).toEqual([m]);
+    await mark(ca, f, m);
+    expect([await statusOf(f), await statusOf(m)]).toEqual(['married', 'married']);
+    expect((await discover(other)).map((r) => r.user_id)).not.toContain(f);
+    const f2 = await member(nador, 'female', 'Salma');
+    expect((await discover(f2)).map((r) => r.user_id)).not.toContain(m);
+    expect(await errorOf(send(f, fm))).not.toBeNull();
+    expect((await stats()).map((r) => [r.city_id, Number(r.n)])).toEqual([[nador, 1]]);
+    const [{ info }] = await db.as(ca, (q) => q<{ info: Record<string, unknown> }>(`select staff_marriage_info($1) as info`, [f]));
+    expect(info).toMatchObject({ status: 'married', partner_name: 'Karim Real', can_mark: false, can_undo: false });
+  });
+
+  test('partner must be a mutual match', async () => {
+    await intro(f, m);
+    expect(await errorOf(mark(ca, f, m))).toMatch(/not_partner/);
+    expect(await errorOf(mark(ca, f, other))).toMatch(/not_partner/);
+  });
+
+  test('outside the scope or without permission, nobody marks', async () => {
+    await mutual(f, m);
+    expect(await errorOf(mark(caRabat, f, m))).toMatch(/forbidden/);
+    await db.query(`update role_permissions set enabled = false where role = 'coadmin' and permission = 'mark_marriages'`);
+    expect(await errorOf(mark(ca, f, m))).toMatch(/forbidden/);
+  });
+
+  test('married accounts cannot be marked again', async () => {
+    await mutual(f, m);
+    await mark(ca, f, m);
+    expect(await errorOf(mark(ca, f, m))).toMatch(/already_married/);
+  });
+
+  test('only admins undo, and the chat reopens', async () => {
+    const fm = await mutual(f, m);
+    await mark(ca, f, m);
+    expect(await errorOf(unmark(ca, f))).toMatch(/forbidden/);
+    const admin = await db.seedAccount({ role: 'admin', cityId: null });
+    const [{ info }] = await db.as(admin, (q) => q<{ info: Record<string, unknown> }>(`select staff_marriage_info($1) as info`, [m]));
+    expect(info.can_undo).toBe(true);
+    await unmark(admin, m);
+    expect([await statusOf(f), await statusOf(m)]).toEqual(['active', 'active']);
+    expect(await errorOf(send(f, fm))).toBeNull();
+    expect(await stats()).toEqual([]);
+  });
+
+  test('undo after one of them deleted the account', async () => {
+    await mutual(f, m);
+    await mark(ca, f, m);
+    await db.query(`delete from auth.users where id = $1`, [m]);
+    const admin = await db.seedAccount({ role: 'admin', cityId: null });
+    await unmark(admin, f);
+    expect(await statusOf(f)).toBe('active');
+    expect(await stats()).toEqual([]);
+  });
+
+  test('stats carry no names and are public', async () => {
+    await mutual(f, m);
+    await mark(ca, f, m);
+    const anon = await db.as(null, (q) => q<Record<string, unknown>>(`select * from marriage_stats()`));
+    expect(Object.keys(anon[0]).sort()).toEqual(['city_id', 'n', 'name_ar', 'name_en', 'name_fr']);
+  });
+
+  test('marking clears getting to know someone', async () => {
+    const fm = await mutual(f, m);
+    await db.as(f, (q) => q(`select set_dating($1)`, [fm]));
+    await mark(ca, f, m);
+    const rows = await db.query<{ di: string | null }>(`select dating_intro as di from profiles where user_id in ($1, $2)`, [f, m]);
+    expect(rows.map((r) => r.di)).toEqual([null, null]);
+  });
+});
