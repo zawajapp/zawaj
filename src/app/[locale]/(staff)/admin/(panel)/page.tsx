@@ -112,6 +112,16 @@ export default async function UsersPage({
                 canToggle={ctx.permissions.has('toggle_users')}
                 firstName={u.first_name ?? undefined}
                 lastName={u.last_name ?? undefined}
+                extra={
+                  u.profile_status && ctx.permissions.has('review_photos') ? (
+                    <Link
+                  href={`/admin/review/${u.id}`}
+                  className={`inline-flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-medium ${u.profile_status === 'in_review' ? 'bg-ink text-plaster' : 'border border-ink/25 text-ink hover:border-ink'}`}
+                >
+                  {t(u.profile_status === 'in_review' ? 'checkProfile' : 'viewProfile')}
+                </Link>
+                  ) : null
+                }
               />
             </li>
           ))}

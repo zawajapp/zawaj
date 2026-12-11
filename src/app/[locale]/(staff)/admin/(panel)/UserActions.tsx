@@ -3,11 +3,11 @@ import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { banAccount, generateCode, setNames, setUserStatus, type ActionResult } from './actions';
 
-type Props = { id: string; status: 'pending' | 'active' | 'deactivated'; canGenerate: boolean; canToggle: boolean; firstName?: string; lastName?: string };
+type Props = { id: string; status: 'pending' | 'active' | 'deactivated'; canGenerate: boolean; canToggle: boolean; firstName?: string; lastName?: string; extra?: React.ReactNode };
 
 const btn = 'rounded-full border border-mist px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-ink disabled:opacity-50';
 
-export function UserActions({ id, status, canGenerate, canToggle, firstName, lastName }: Props) {
+export function UserActions({ id, status, canGenerate, canToggle, firstName, lastName, extra }: Props) {
   const t = useTranslations('admin.users');
   const [pending, start] = useTransition();
   const [code, setCode] = useState<string | null>(null);
@@ -29,6 +29,7 @@ export function UserActions({ id, status, canGenerate, canToggle, firstName, las
 
   return (
     <div className="flex flex-wrap items-center justify-end gap-2">
+      {extra}
       {status === 'pending' && canGenerate && (
         <button className={`${btn} border-ink bg-ink text-plaster hover:bg-[#0c2622]`} disabled={pending} onClick={() => run(() => generateCode(id, false))}>
           {t('generate')}

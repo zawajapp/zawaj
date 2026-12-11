@@ -132,7 +132,9 @@
         "in_review": "À vérifier",
         "approved": "Profil vérifié",
         "returned": "Correction demandée"
-      }
+      },
+      "viewProfile": "Voir le profil",
+      "checkProfile": "Vérifier le profil"
     },
     "staff": {
       "title": "Équipe",

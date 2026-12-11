@@ -22,6 +22,7 @@ export default async function ReviewDetail({ params }: { params: Promise<{ local
   if (!ctx.permissions.has('review_photos')) notFound();
   const t = await getTranslations('admin.review');
   const tp = await getTranslations('member.profile');
+  const tu = await getTranslations('admin.users');
   const format = await getFormatter();
   const loc = await getLocale();
   const supabase = await createServerClient();
@@ -51,7 +52,12 @@ export default async function ReviewDetail({ params }: { params: Promise<{ local
         {t('back')}
       </Link>
       <h1 className="mt-2 font-display text-3xl text-ink lg:text-4xl"><bdi>{p.first_name} {p.last_name}</bdi></h1>
-      {p.show_real_name && <p className="mt-1 text-sm text-ink-soft">{t('showsRealName')}</p>}
+      <p className="mt-2">
+        <span className={`rounded-full px-3 py-1 text-xs font-medium ${p.review_status === 'in_review' ? 'bg-saffron text-ink' : p.review_status === 'approved' ? 'bg-ink text-plaster' : 'bg-mist text-ink'}`}>
+          {tu(`profileStatus.${p.review_status as 'draft'}`)}
+        </span>
+      </p>
+      {p.show_real_name && <p className="mt-2 text-sm text-ink-soft">{t('showsRealName')}</p>}
 
       <h2 className="mt-8 font-display text-xl text-ink">{t('photos', { count: p.photos.length })}</h2>
       <ul className="-mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">

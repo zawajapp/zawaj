@@ -132,7 +132,9 @@
         "in_review": "للتحقّق",
         "approved": "ملف تمّ التحقّق منه",
         "returned": "مطلوب تصحيح"
-      }
+      },
+      "viewProfile": "عرض الملف",
+      "checkProfile": "التحقّق من الملف"
     },
     "staff": {
       "title": "الفريق",
