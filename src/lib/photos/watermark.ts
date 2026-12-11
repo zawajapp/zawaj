@@ -35,7 +35,7 @@ export async function readWatermark(image: Buffer): Promise<string | null> {
   const votes = new Array<number>(BITS).fill(0);
   for (let p = 0; p < copies * BITS; p++) votes[p % BITS] += data[p * info.channels + 2] & 1;
   const bits = votes.map((v) => (v * 2 > copies ? 1 : 0));
-  const bytes = Array.from({ length: BITS / 8 }, (_, i) => bits.slice(i * 8, i * 8 + 8).reduce((acc, b) => (acc << 1) | b, 0));
+  const bytes = Array.from({ length: BITS / 8 }, (_, i) => bits.slice(i * 8, i * 8 + 8).reduce<number>((acc, b) => (acc << 1) | b, 0));
   const text = Buffer.from(bytes).toString('latin1');
   if (!text.startsWith(MAGIC)) return null;
   const code = text.slice(MAGIC.length);
