@@ -103,7 +103,7 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
                 <p dir="ltr" className="text-start font-medium tabular-nums text-ink">{state.other_whatsapp}</p>
               </div>
               <a href={`https://wa.me/${state.other_whatsapp!.replace(/^\+/, '')}`} target="_blank" rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-full bg-ink px-4 text-sm font-medium text-plaster">{t('openWhatsapp')}</a>
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-plaster sm:w-auto">{t('openWhatsapp')}</a>
             </div>
           ) : state.i_shared ? (
             <p className="rounded-2xl bg-surface px-4 py-3 text-sm text-ink-soft">{t('sharedWaiting')}</p>
