@@ -1,18 +1,19 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { BadgeCheck, History, KeyRound, Landmark, Menu, ShieldCheck, UserCog, Users, X, type LucideIcon } from 'lucide-react';
+import { BadgeCheck, Flag, History, KeyRound, Landmark, Menu, ShieldCheck, UserCog, Users, X, type LucideIcon } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { LangSwitch } from '@/components/LangSwitch';
 import { LogoMark } from '@/components/Logo';
 
 export type NavGroup = {
   label: string;
-  items: { href: string; label: string; icon: 'users' | 'review' | 'team' | 'centres' | 'permissions' | 'history' | 'security'; badge?: number }[];
+  items: { href: string; label: string; icon: 'users' | 'review' | 'reports' | 'team' | 'centres' | 'permissions' | 'history' | 'security'; badge?: number }[];
 };
 
 const ICONS: Record<NavGroup['items'][number]['icon'], LucideIcon> = {
   users: Users,
   review: BadgeCheck,
+  reports: Flag,
   team: UserCog,
   centres: Landmark,
   permissions: KeyRound,

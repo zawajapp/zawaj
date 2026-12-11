@@ -78,7 +78,8 @@
       "permissions": "Permissions",
       "audit": "Historique",
       "security": "Sécurité",
-      "review": "À vérifier"
+      "review": "À vérifier",
+      "reports": "Signalements"
     },
     "roles": {
       "coadmin": "CoAdmin",
@@ -205,7 +206,8 @@
         "set_role_permission": "Permission changée",
         "upsert_city": "Ville enregistrée",
         "review_profile": "Profil vérifié ou renvoyé",
-        "set_names": "Nom corrigé"
+        "set_names": "Nom corrigé",
+        "close_report": "Signalement classé"
       }
     },
     "groups": {
@@ -246,6 +248,31 @@
         "note_required": "Écrivez ce qu’il faut corriger.",
         "forbidden": "Vous n’avez pas le droit de vérifier ce profil.",
         "not_in_review": "Ce profil n’attend plus de vérification.",
+        "generic": "Une erreur est survenue."
+      }
+    },
+    "reports": {
+      "title": "Signalements",
+      "lead": "Ce que des membres ont signalé sur des personnes de votre périmètre. Vous voyez uniquement les messages qu’ils ont choisi de joindre.",
+      "open": "Ouverts",
+      "closed": "Classés",
+      "empty": "Aucun signalement.",
+      "reason": "Motif",
+      "note": "Note du membre",
+      "messages": "Messages joints",
+      "fromReported": "Personne signalée",
+      "fromReporter": "Auteur du signalement",
+      "noMessages": "Aucun message joint.",
+      "member": "Voir le membre",
+      "close": "Classer",
+      "closeTitle": "Classer ce signalement",
+      "closeHint": "Note interne : ce que vous avez fait (visible par l’équipe uniquement).",
+      "confirm": "Classer",
+      "cancel": "Annuler",
+      "closedNote": "Note de clôture",
+      "errors": {
+        "note_required": "Écrivez une note (3 caractères minimum).",
+        "forbidden": "Vous ne pouvez pas traiter ce signalement.",
         "generic": "Une erreur est survenue."
       }
     }

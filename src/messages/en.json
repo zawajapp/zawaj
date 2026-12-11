@@ -78,7 +78,8 @@
       "permissions": "Permissions",
       "audit": "History",
       "security": "Security",
-      "review": "To check"
+      "review": "To check",
+      "reports": "Reports"
     },
     "roles": {
       "coadmin": "CoAdmin",
@@ -205,7 +206,8 @@
         "set_role_permission": "Permission changed",
         "upsert_city": "City saved",
         "review_profile": "Profile approved or returned",
-        "set_names": "Name corrected"
+        "set_names": "Name corrected",
+        "close_report": "Report closed"
       }
     },
     "groups": {
@@ -246,6 +248,31 @@
         "note_required": "Write what needs fixing.",
         "forbidden": "You’re not allowed to check this profile.",
         "not_in_review": "This profile is no longer waiting to be checked.",
+        "generic": "Something went wrong."
+      }
+    },
+    "reports": {
+      "title": "Reports",
+      "lead": "What members reported about people in your area. You only see the messages they chose to attach.",
+      "open": "Open",
+      "closed": "Closed",
+      "empty": "No reports.",
+      "reason": "Reason",
+      "note": "Member’s note",
+      "messages": "Attached messages",
+      "fromReported": "Reported person",
+      "fromReporter": "Reporter",
+      "noMessages": "No messages attached.",
+      "member": "See the member",
+      "close": "Close",
+      "closeTitle": "Close this report",
+      "closeHint": "Internal note: what you did (team only).",
+      "confirm": "Close",
+      "cancel": "Cancel",
+      "closedNote": "Closing note",
+      "errors": {
+        "note_required": "Write a note (at least 3 characters).",
+        "forbidden": "You can’t handle this report.",
         "generic": "Something went wrong."
       }
     }

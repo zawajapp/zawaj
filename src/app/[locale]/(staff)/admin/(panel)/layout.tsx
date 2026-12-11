@@ -15,6 +15,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const canReview = ctx.permissions.has('review_photos');
   const supabase = await createServerClient();
   const { data: queue } = canReview ? await supabase.rpc('staff_review_queue') : { data: null };
+  const canReports = ctx.permissions.has('view_reports');
+  const { data: openReports } = canReports ? await supabase.rpc('open_reports_count') : { data: 0 };
 
   const groups: NavGroup[] = [
     {
@@ -22,6 +24,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       items: [
         { href: '/admin', label: t('nav.users'), icon: 'users' },
         ...(canReview ? [{ href: '/admin/review', label: t('nav.review'), icon: 'review' as const, badge: (queue as unknown[] | null)?.length ?? 0 }] : []),
+        ...(canReports ? [{ href: '/admin/reports', label: t('nav.reports'), icon: 'reports' as const, badge: typeof openReports === 'number' ? openReports : 0 }] : []),
         ...(canTeam ? [{ href: '/admin/staff', label: t('nav.staff'), icon: 'team' as const }] : []),
       ],
     },
