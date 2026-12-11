@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import { resolveRoute, type Session } from '@/lib/auth/routing';
 
-const s = (role: Session['role'], status: Session['status'] = 'active', aal: Session['aal'] = 'aal1'): Session => ({ role, status, aal });
-const anon: Session = { role: null, status: null, aal: 'aal1' };
+const s = (role: Session['role'], status: Session['status'] = 'active', aal: Session['aal'] = 'aal1', mfaEnrolled = false): Session => ({ role, status, aal, mfaEnrolled });
+const anon: Session = { role: null, status: null, aal: 'aal1', mfaEnrolled: false };
 
 describe('resolveRoute', () => {
   test.each<[string, Session, string | null]>([
@@ -27,10 +27,17 @@ describe('resolveRoute', () => {
     // staff
     ['/app', s('coadmin', 'active', 'aal2'), '/admin'],
     ['/activate', s('admin', 'active', 'aal2'), '/admin'],
-    ['/admin', s('admin', 'active', 'aal1'), '/admin/mfa'],
-    ['/admin/staff', s('super_admin', 'active', 'aal1'), '/admin/mfa'],
+    // segundo factor opcional: sin activarlo se entra con la contraseña
+    ['/admin', s('admin', 'active', 'aal1'), null],
+    ['/admin/staff', s('super_admin', 'active', 'aal1'), null],
+    ['/app', s('coadmin', 'active', 'aal1'), '/admin'],
+    // quien lo activó tiene que usarlo
+    ['/admin', s('admin', 'active', 'aal1', true), '/admin/mfa'],
+    ['/admin/staff', s('super_admin', 'active', 'aal1', true), '/admin/mfa'],
+    ['/admin', s('admin', 'active', 'aal2', true), null],
+    // la página del segundo factor siempre está disponible para el staff (activarlo o usarlo)
     ['/admin/mfa', s('coadmin', 'active', 'aal1'), null],
-    ['/admin/mfa', s('coadmin', 'active', 'aal2'), '/admin'],
+    ['/admin/mfa', s('coadmin', 'active', 'aal2', true), null],
     ['/admin', s('coadmin', 'active', 'aal2'), null],
     ['/login', s('admin', 'active', 'aal2'), '/admin'],
     ['/admin', s('coadmin', 'deactivated', 'aal2'), '/login?blocked=1'],

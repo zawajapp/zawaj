@@ -16,7 +16,26 @@ beforeEach(async () => {
   uNador = await db.seedAccount({ role: 'user', cityId: nador, status: 'active', email: 'u@x.ma' });
 });
 
-describe('el staff sin segundo factor no tiene ningún poder en la base de datos', () => {
+const enroll = (userId: string) => db.query(`insert into auth.mfa_factors (user_id, status) values ($1, 'verified')`, [userId]);
+
+describe('el segundo factor es opcional para el staff', () => {
+  test('un coadmin sin segundo factor activado trabaja con su contraseña (aal1)', async () => {
+    const rows = await db.as(coNador, (q) => q<{ id: string }>(`select id from accounts where role = 'user'`), aal1);
+    expect(rows.map((r) => r.id)).toEqual([uNador]);
+  });
+  test('un admin sin segundo factor puede gestionar (aal1)', async () => {
+    const rows = await db.as(admin, (q) => q(`select * from audit_log`), aal1);
+    expect(Array.isArray(rows)).toBe(true);
+    expect(await fails(db.as(admin, (q) => q(`select * from staff_list_team()`), aal1))).toBe(false);
+  });
+});
+
+describe('quien activó el segundo factor no tiene ningún poder sin usarlo', () => {
+  beforeEach(async () => {
+    await enroll(coNador);
+    await enroll(admin);
+    await enroll(superA);
+  });
   test('coadmin aal1 no ve a los usuarios de su ciudad', async () => {
     const rows = await db.as(coNador, (q) => q<{ id: string }>(`select id from accounts where role = 'user'`), aal1);
     expect(rows).toEqual([]);

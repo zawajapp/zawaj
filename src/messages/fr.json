@@ -53,13 +53,18 @@
     "signOut": "Se déconnecter"
   },
   "mfa": {
-    "title": "Deuxième vérification",
+    "title": "Sécurité",
     "leadEnroll": "Pour protéger les données des membres, l’équipe entre avec un code qui change toutes les 30 secondes. Scannez ce QR avec une application d’authentification (Google Authenticator, Microsoft Authenticator…).",
     "leadVerify": "Ouvrez votre application d’authentification et saisissez le code de Zawaj.",
     "secret": "Ou saisissez cette clé à la main :",
     "code": "Code à 6 chiffres",
     "submit": "Vérifier",
-    "wrong": "Ce code ne correspond pas. Attendez le suivant et réessayez."
+    "wrong": "Ce code ne correspond pas. Attendez le suivant et réessayez.",
+    "optionalLead": "Option facultative : ajoutez un code qui change toutes les 30 secondes (application d’authentification sur votre téléphone). Si vous l’activez, il vous sera demandé à chaque connexion.",
+    "enable": "Activer",
+    "later": "Retour au panneau",
+    "enabled": "Le deuxième code est activé sur votre compte.",
+    "disable": "Désactiver"
   },
   "admin": {
     "nav": {
@@ -67,7 +72,8 @@
       "staff": "Équipe",
       "cities": "Villes",
       "permissions": "Permissions",
-      "audit": "Historique"
+      "audit": "Historique",
+      "security": "Sécurité"
     },
     "roles": {
       "coadmin": "CoAdmin",

@@ -2,7 +2,7 @@ import { locales } from '@/i18n/config';
 
 export type Role = 'user' | 'coadmin' | 'admin' | 'super_admin';
 export type Status = 'pending' | 'active' | 'deactivated';
-export type Session = { role: Role | null; status: Status | null; aal: 'aal1' | 'aal2' };
+export type Session = { role: Role | null; status: Status | null; aal: 'aal1' | 'aal2'; mfaEnrolled: boolean };
 
 const PUBLIC = ['/login', '/register'];
 
@@ -26,8 +26,9 @@ export function resolveRoute(rawPath: string, s: Session): string | null {
 
   const staff = s.role !== 'user';
   if (staff) {
-    if (s.aal !== 'aal2') return under(path, '/admin/mfa') ? null : '/admin/mfa';
-    if (under(path, '/admin/mfa')) return '/admin';
+    // The second factor is optional; whoever turned it on must use it.
+    if (under(path, '/admin/mfa')) return null;
+    if (s.mfaEnrolled && s.aal !== 'aal2') return '/admin/mfa';
     return under(path, '/admin') ? null : '/admin';
   }
 

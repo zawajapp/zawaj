@@ -53,13 +53,18 @@
     "signOut": "Sign out"
   },
   "mfa": {
-    "title": "Second check",
+    "title": "Security",
     "leadEnroll": "To protect members’ data, staff sign in with a code that changes every 30 seconds. Scan this QR with an authenticator app (Google Authenticator, Microsoft Authenticator…).",
     "leadVerify": "Open your authenticator app and enter the Zawaj code.",
     "secret": "Or type this key by hand:",
     "code": "6-digit code",
     "submit": "Verify",
-    "wrong": "That code doesn’t match. Wait for the next one and try again."
+    "wrong": "That code doesn’t match. Wait for the next one and try again.",
+    "optionalLead": "Optional: add a code that changes every 30 seconds (an authenticator app on your phone). If you turn it on, it will be asked for every time you sign in.",
+    "enable": "Turn on",
+    "later": "Back to the panel",
+    "enabled": "The second code is on for your account.",
+    "disable": "Turn off"
   },
   "admin": {
     "nav": {
@@ -67,7 +72,8 @@
       "staff": "Team",
       "cities": "Cities",
       "permissions": "Permissions",
-      "audit": "History"
+      "audit": "History",
+      "security": "Security"
     },
     "roles": {
       "coadmin": "CoAdmin",

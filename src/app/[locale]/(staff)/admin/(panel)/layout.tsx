@@ -18,6 +18,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     ...(isAdmin ? [{ href: '/admin/cities', label: t('nav.cities') }] : []),
     ...(ctx.role === 'super_admin' ? [{ href: '/admin/permissions', label: t('nav.permissions') }] : []),
     ...(isAdmin ? [{ href: '/admin/audit', label: t('nav.audit') }] : []),
+    { href: '/admin/mfa', label: t('nav.security') },
   ];
   const where = ctx.role === 'coadmin' ? cityName(ctx.cities.find((c) => c.id === ctx.cityId), locale) : t('allCities');
 
