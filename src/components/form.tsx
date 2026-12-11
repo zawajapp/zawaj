@@ -13,13 +13,19 @@ export function Field({ label, hint, ...props }: InputHTMLAttributes<HTMLInputEl
   );
 }
 
-export function Select({ label, children, ...props }: SelectHTMLAttributes<HTMLSelectElement> & { label: string; children: ReactNode }) {
+export function Select({
+  label,
+  hint,
+  children,
+  ...props
+}: SelectHTMLAttributes<HTMLSelectElement> & { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block">
       <span className="text-sm font-medium text-ink">{label}</span>
       <select className={fieldClass} {...props}>
         {children}
       </select>
+      {hint && <span className="mt-1 block text-xs leading-relaxed text-ink-soft">{hint}</span>}
     </label>
   );
 }

@@ -31,13 +31,13 @@ export function RegisterForm({ cities }: { cities: { id: string; name: string }[
         required
         dir="ltr"
       />
-      <Select label={t('city')} name="cityId" required defaultValue="">
+      <Select label={t('city')} hint={t('cityHint')} name="cityId" required defaultValue="">
         <option value="" disabled>
           {t('cityPlaceholder')}
         </option>
         {cities.map((c) => (
           <option key={c.id} value={c.id}>
-            {c.name}
+            {t('cityOption', { city: c.name })}
           </option>
         ))}
       </Select>

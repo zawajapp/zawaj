@@ -16,16 +16,20 @@ export default async function ActivatePage({ params }: { params: Promise<{ local
     ? await supabase.from('accounts').select('city_id').eq('id', user.id).maybeSingle()
     : { data: null };
   const { data: city } = account?.city_id
-    ? await supabase.from('cities').select(`center_info_${locale}`).eq('id', account.city_id).maybeSingle()
+    ? await supabase.from('cities').select(`name_${locale}, center_info_${locale}`).eq('id', account.city_id).maybeSingle()
     : { data: null };
-  const centerInfo = (city as Record<string, string> | null)?.[`center_info_${locale}`];
+  const cityRow = city as Record<string, string> | null;
+  const centerName = cityRow?.[`name_${locale}`];
+  const centerInfo = cityRow?.[`center_info_${locale}`];
+  const ta = await getTranslations('auth');
 
   return (
     <Doorway title={t('title')} lead={t('lead')}>
-      {centerInfo && (
+      {centerName && (
         <div className="mb-7 rounded-2xl border border-mist px-5 py-4">
-          <p className="text-sm font-medium text-ink">{t('centerTitle')}</p>
-          <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-ink-soft">{centerInfo}</p>
+          <p className="text-sm text-ink-soft">{t('centerTitle')}</p>
+          <p className="mt-0.5 font-display text-lg text-ink">{ta('cityOption', { city: centerName })}</p>
+          {centerInfo && <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-ink-soft">{centerInfo}</p>}
         </div>
       )}
       <CodeForm />
