@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
-import { createBrowserClient } from '@/lib/supabase/browser';
+import { setOwnPassword } from './actions';
 import { Field, Notice, Submit } from '@/components/form';
 
 export function NewPasswordForm() {
@@ -14,9 +14,10 @@ export function NewPasswordForm() {
     const password = String(form.get('password') ?? '');
     if (password.length < 10) return setError(true);
     setPending(true);
-    const { error } = await createBrowserClient().auth.updateUser({ password });
+    const { ok } = await setOwnPassword(password);
     setPending(false);
-    if (error) return setError(true);
+    if (!ok) return setError(true);
+    // Signed in already: the router sends each person to their own home.
     router.replace('/login');
     router.refresh();
   }

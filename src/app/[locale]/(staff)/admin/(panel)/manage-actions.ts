@@ -1,12 +1,11 @@
 'use server';
-import { headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { createServerClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { Locale } from '@/i18n/config';
 
-export type ManageState = { ok?: boolean; error?: 'exists' | 'forbidden' | 'cityRequired' | 'generic' };
+export type ManageState = { ok?: boolean; error?: 'exists' | 'forbidden' | 'cityRequired' | 'password' | 'generic' };
 
 const forbidden = (m: string) => /forbidden|42501/i.test(m);
 
@@ -14,13 +13,20 @@ const InviteInput = z.object({
   email: z.string().trim().email(),
   role: z.enum(['coadmin', 'admin']),
   cityId: z.string().uuid().optional().or(z.literal('').transform(() => undefined)),
+  password: z.string().min(10),
 });
 
-/** Creates the staff account with the service key, then gives the role with the inviter's own session so SQL checks their permission. */
+/**
+ * Creates the staff account with the service key and a provisional password (no email is sent),
+ * then gives the role with the inviter's own session so SQL checks their permission.
+ * The new member must replace the password on first sign-in.
+ */
 export async function inviteStaff(locale: Locale, _prev: ManageState, form: FormData): Promise<ManageState> {
-  const parsed = InviteInput.safeParse({ email: form.get('email'), role: form.get('role'), cityId: form.get('cityId') ?? '' });
-  if (!parsed.success) return { error: 'generic' };
-  const { email, role, cityId } = parsed.data;
+  const parsed = InviteInput.safeParse({
+    email: form.get('email'), role: form.get('role'), cityId: form.get('cityId') ?? '', password: form.get('password'),
+  });
+  if (!parsed.success) return { error: parsed.error.issues.some((i) => i.path[0] === 'password') ? 'password' : 'generic' };
+  const { email, role, cityId, password } = parsed.data;
   if (role === 'coadmin' && !cityId) return { error: 'cityRequired' };
 
   const supabase = await createServerClient();
@@ -31,8 +37,9 @@ export async function inviteStaff(locale: Locale, _prev: ManageState, form: Form
   const admin = createAdminClient();
   const { data: created, error: createError } = await admin.auth.admin.createUser({
     email,
+    password,
     email_confirm: true,
-    app_metadata: { staff_invite: true },
+    app_metadata: { staff_invite: true, must_change_password: true },
     user_metadata: { lang: locale },
   });
   if (createError || !created.user) return { error: /already|exists|registered/i.test(createError?.message ?? '') ? 'exists' : 'generic' };
@@ -43,8 +50,6 @@ export async function inviteStaff(locale: Locale, _prev: ManageState, form: Form
     return { error: forbidden(roleError.message) ? 'forbidden' : 'generic' };
   }
 
-  const origin = (await headers()).get('origin') ?? '';
-  await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/auth/confirm?next=/${locale}/new-password` });
   revalidatePath('/[locale]/admin/staff', 'page');
   return { ok: true };
 }

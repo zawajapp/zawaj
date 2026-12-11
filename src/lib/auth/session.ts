@@ -15,5 +15,7 @@ export async function readSession(supabase: SupabaseClient): Promise<Session> {
     aal: aal?.currentLevel === 'aal2' ? 'aal2' : 'aal1',
     // nextLevel is aal2 only once a factor is verified for this account.
     mfaEnrolled: aal?.nextLevel === 'aal2',
+    // app_metadata can only be written with the service key, never by the user.
+    mustChangePassword: user.app_metadata?.must_change_password === true,
   };
 }

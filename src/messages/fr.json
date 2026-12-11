@@ -125,7 +125,7 @@
       "role": "Rôle",
       "city": "Ville",
       "submit": "Ajouter",
-      "invited": "C’est fait. La personne a reçu un email pour choisir son mot de passe.",
+      "invited": "C’est fait. Donnez-lui son email et le mot de passe provisoire : elle devra le changer à sa première connexion.",
       "remove": "Retirer",
       "removeConfirm": "Retirer cette personne de l’équipe ? Son accès sera coupé.",
       "you": "Vous",
@@ -134,8 +134,11 @@
         "exists": "Cet email a déjà un compte.",
         "forbidden": "Vous n’avez pas la permission de faire cela.",
         "cityRequired": "Choisissez une ville pour un CoAdmin.",
-        "generic": "Une erreur est survenue. Réessayez."
-      }
+        "generic": "Une erreur est survenue. Réessayez.",
+        "password": "Le mot de passe provisoire doit faire au moins 10 caractères."
+      },
+      "tempPassword": "Mot de passe provisoire",
+      "tempHint": "10 caractères minimum. Transmettez-le en main propre ou par message : il devra être remplacé à la première connexion."
     },
     "cities": {
       "title": "Centres",

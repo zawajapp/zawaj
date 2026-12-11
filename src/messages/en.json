@@ -125,7 +125,7 @@
       "role": "Role",
       "city": "City",
       "submit": "Add",
-      "invited": "Done. They got an email to choose their password.",
+      "invited": "Done. Give them their email and the provisional password: they’ll have to change it the first time they sign in.",
       "remove": "Remove",
       "removeConfirm": "Remove this person from the team? Their access ends now.",
       "you": "You",
@@ -134,8 +134,11 @@
         "exists": "This email already has an account.",
         "forbidden": "You don’t have permission to do that.",
         "cityRequired": "Choose a city for a CoAdmin.",
-        "generic": "Something went wrong. Try again."
-      }
+        "generic": "Something went wrong. Try again.",
+        "password": "The provisional password must be at least 10 characters."
+      },
+      "tempPassword": "Provisional password",
+      "tempHint": "At least 10 characters. Pass it on in person or by message: it must be replaced at first sign-in."
     },
     "cities": {
       "title": "Centres",

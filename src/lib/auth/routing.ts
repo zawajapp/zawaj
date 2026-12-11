@@ -2,7 +2,14 @@ import { locales } from '@/i18n/config';
 
 export type Role = 'user' | 'coadmin' | 'admin' | 'super_admin';
 export type Status = 'pending' | 'active' | 'deactivated';
-export type Session = { role: Role | null; status: Status | null; aal: 'aal1' | 'aal2'; mfaEnrolled: boolean };
+export type Session = {
+  role: Role | null;
+  status: Status | null;
+  aal: 'aal1' | 'aal2';
+  mfaEnrolled: boolean;
+  /** Set when a team member was given a provisional password: they must choose their own first. */
+  mustChangePassword?: boolean;
+};
 
 const PUBLIC = ['/login', '/register'];
 
@@ -23,6 +30,7 @@ export function resolveRoute(rawPath: string, s: Session): string | null {
   if (s.status === 'deactivated') return under(path, '/login') ? null : '/login?blocked=1';
   // Anyone signed in may set a new password (invitation or recovery link).
   if (under(path, '/new-password')) return null;
+  if (s.mustChangePassword) return '/new-password';
 
   const staff = s.role !== 'user';
   if (staff) {

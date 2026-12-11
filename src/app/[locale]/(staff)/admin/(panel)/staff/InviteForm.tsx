@@ -22,6 +22,10 @@ export function InviteForm({ roles, cities }: { roles: ('coadmin' | 'admin')[]; 
         <option value="">—</option>
         {cities.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
       </Select>
+      <div className="md:col-span-2">
+        <Field label={t('staff.tempPassword')} name="password" type="text" minLength={10} required dir="ltr" autoComplete="off" spellCheck={false} />
+        <p className="mt-1.5 text-sm text-ink-soft">{t('staff.tempHint')}</p>
+      </div>
       <div className="md:col-span-2 md:max-w-xs"><Submit pending={pending}>{t('staff.submit')}</Submit></div>
     </form>
   );

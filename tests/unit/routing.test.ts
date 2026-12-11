@@ -52,3 +52,23 @@ describe('resolveRoute', () => {
     expect(resolveRoute(path, session)).toBe(expected);
   });
 });
+
+describe('provisional password', () => {
+  const must = (role: Session['role'], extra: Partial<Session> = {}): Session =>
+    ({ role, status: 'active', aal: 'aal1', mfaEnrolled: false, mustChangePassword: true, ...extra });
+  test.each<[string, Session, string | null]>([
+    ['/admin', must('coadmin'), '/new-password'],
+    ['/admin/staff', must('admin'), '/new-password'],
+    ['/fr/admin', must('coadmin'), '/new-password'],
+    ['/admin/mfa', must('admin'), '/new-password'],
+    ['/app', must('user'), '/new-password'],
+    ['/new-password', must('coadmin'), null],
+    ['/ar/new-password', must('admin'), null],
+    // an expelled or deactivated account still goes to login first
+    ['/admin', must('coadmin', { status: 'deactivated' }), '/login?blocked=1'],
+    // once changed, normal routing
+    ['/admin', { ...must('coadmin'), mustChangePassword: false }, null],
+  ])('%s → %s', (path, session, expected) => {
+    expect(resolveRoute(path, session)).toBe(expected);
+  });
+});
