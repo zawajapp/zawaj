@@ -47,7 +47,7 @@ export async function register(locale: Locale, _prev: FormState, form: FormData)
   if (!city) return { error: 'cityRequired' };
 
   const origin = (await headers()).get('origin') ?? '';
-  const { error } = await supabase.auth.signUp({
+  const { data: signUp, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
@@ -56,6 +56,9 @@ export async function register(locale: Locale, _prev: FormState, form: FormData)
     },
   });
   if (error) return signUpErrorToState(error.message);
+  // With email confirmation turned off, Supabase signs the person in straight away:
+  // send them to the activation screen, which explains where to get their code.
+  if (signUp.session) redirect({ href: '/activate', locale });
   return { done: true };
 }
 
