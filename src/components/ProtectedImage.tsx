@@ -1,13 +1,16 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { WatermarkOverlay, useWatermarkLabel } from './WatermarkLabel';
 
 /**
  * Shows a member photo without the usual ways to save it: no right-click menu, no dragging,
  * no long-press "save image" on phones, and blurred while the page is in the background
- * (app switcher previews). A screenshot can't be blocked from a web page.
+ * (app switcher previews). A screenshot can't be blocked from a web page, so inside the member area and
+ * the panel every photo carries the viewer's name and code, visible in any screenshot.
  */
 export function ProtectedImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   const [hidden, setHidden] = useState(false);
+  const label = useWatermarkLabel();
   useEffect(() => {
     const update = () => setHidden(document.visibilityState !== 'visible');
     document.addEventListener('visibilitychange', update);
@@ -33,6 +36,7 @@ export function ProtectedImage({ src, alt, className = '' }: { src: string; alt:
         loading="lazy"
         className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-[filter] duration-200 ${hidden ? 'blur-xl' : ''}`}
       />
+      {label && <WatermarkOverlay label={label} />}
       <div className="absolute inset-0" aria-hidden="true" />
     </div>
   );

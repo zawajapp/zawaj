@@ -60,6 +60,7 @@ export default async function ReviewDetail({ params }: { params: Promise<{ local
       {p.show_real_name && <p className="mt-2 text-sm text-ink-soft">{t('showsRealName')}</p>}
 
       <h2 className="mt-8 font-display text-xl text-ink">{t('photos', { count: p.photos.length })}</h2>
+      <p className="mt-2 rounded-xl border border-henna/30 bg-henna/5 px-3 py-2 text-sm text-ink">{t('photoRule')}</p>
       <ul className="-mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
         {p.photos.map((photo) => (
           <li key={photo} className="relative w-[78%] shrink-0 snap-center sm:w-[45%] lg:w-auto">

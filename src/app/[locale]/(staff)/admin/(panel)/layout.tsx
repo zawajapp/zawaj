@@ -2,6 +2,9 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { getStaffContext, cityName } from '@/lib/auth/staff';
 import { SignOut } from '@/components/SignOut';
 import { createServerClient } from '@/lib/supabase/server';
+import { WatermarkProvider } from '@/components/WatermarkLabel';
+import { watermarkLabel } from '@/lib/photos/label';
+import { viewerCode } from '@/lib/photos/watermark';
 import { PanelChrome, type NavGroup } from './PanelChrome';
 
 export const dynamic = 'force-dynamic';
@@ -55,7 +58,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       closeLabel={t('close')}
       signOut={<SignOut />}
     >
-      {children}
+      <WatermarkProvider label={watermarkLabel(t('watermark'), viewerCode(ctx.userId))}>{children}</WatermarkProvider>
     </PanelChrome>
   );
 }

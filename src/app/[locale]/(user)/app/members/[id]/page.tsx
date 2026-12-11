@@ -44,7 +44,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
         {t('back')}
       </Link>
       <article className="overflow-hidden rounded-3xl border border-mist bg-surface">
-        <MemberPhotos photos={m.photos} albumLabel={mutual && m.photos.length > 1 ? t('album', { count: m.photos.length }) : null} />
+        <MemberPhotos photos={m.photos} albumLabel={mutual && m.photos.length > 1 ? t('album', { count: m.photos.length }) : null} albumNotice={t('albumNotice')} />
         <div className="space-y-4 p-6">
           <div>
             <h1 className="font-display text-3xl text-ink">

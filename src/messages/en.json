@@ -249,7 +249,8 @@
         "forbidden": "You’re not allowed to check this profile.",
         "not_in_review": "This profile is no longer waiting to be checked.",
         "generic": "Something went wrong."
-      }
+      },
+      "photoRule": "Reject any photo that shows a phone number, a social media account, a QR code or an address."
     },
     "reports": {
       "title": "Reports",
@@ -275,7 +276,8 @@
         "forbidden": "You can’t handle this report.",
         "generic": "Something went wrong."
       }
-    }
+    },
+    "watermark": "Zawaj team"
   },
   "newPassword": {
     "title": "Choose your password",
@@ -477,7 +479,8 @@
       },
       "album": "Album · {count} photos",
       "endedWait": "Conversation ended",
-      "endedWaitHint": "You can send this person a new request 24 hours after the conversation ended."
+      "endedWaitHint": "You can send this person a new request 24 hours after the conversation ended.",
+      "albumNotice": "These photos carry your name. Capturing or sharing them leads to permanent removal."
     },
     "requests": {
       "title": "Requests",

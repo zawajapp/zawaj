@@ -249,7 +249,8 @@
         "forbidden": "Vous n’avez pas le droit de vérifier ce profil.",
         "not_in_review": "Ce profil n’attend plus de vérification.",
         "generic": "Une erreur est survenue."
-      }
+      },
+      "photoRule": "Refusez toute photo qui montre un numéro de téléphone, un compte de réseau social, un QR code ou une adresse."
     },
     "reports": {
       "title": "Signalements",
@@ -275,7 +276,8 @@
         "forbidden": "Vous ne pouvez pas traiter ce signalement.",
         "generic": "Une erreur est survenue."
       }
-    }
+    },
+    "watermark": "Équipe Zawaj"
   },
   "newPassword": {
     "title": "Choisissez votre mot de passe",
@@ -477,7 +479,8 @@
       },
       "album": "Album · {count} photos",
       "endedWait": "Conversation terminée",
-      "endedWaitHint": "Vous pourrez de nouveau envoyer une demande à cette personne 24 heures après la fin de la conversation."
+      "endedWaitHint": "Vous pourrez de nouveau envoyer une demande à cette personne 24 heures après la fin de la conversation.",
+      "albumNotice": "Ces photos portent votre nom. Les capturer ou les partager entraîne l’exclusion définitive."
     },
     "requests": {
       "title": "Demandes",
