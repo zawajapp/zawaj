@@ -92,3 +92,42 @@ describe('ajustes', () => {
     expect(Object.values(s).every((v) => typeof v === 'number')).toBe(true);
   });
 });
+
+describe('aviso en tiempo real', () => {
+  let chat: string;
+  const listen = (who: string, topic: string) => db.as(who, (q) => q<{ ok: boolean }>(`select can_listen_chat($1) as ok`, [topic])).then((r) => r[0].ok);
+  const send = (who: string, text: string) => db.as(who, (q) => q(`select send_message($1, $2)`, [chat, text]));
+  const fakeRealtime = async (body: string) => {
+    await db.query(`create schema if not exists realtime`);
+    await db.query(`create table if not exists realtime.sent (payload jsonb, event text, topic text, private boolean)`);
+    await db.query(`create or replace function realtime.send(payload jsonb, event text, topic text, private boolean) returns void language plpgsql as $$ begin ${body} end $$`);
+  };
+
+  beforeEach(async () => {
+    chat = await intro(f, m);
+    await db.as(m, (q) => q(`select answer_intro($1, true)`, [chat]));
+  });
+
+  test('only participants can listen', async () => {
+    const other = await member('male', 'Omar');
+    expect(await listen(f, `chat:${chat}`)).toBe(true);
+    expect(await listen(m, `chat:${chat}`)).toBe(true);
+    expect(await listen(other, `chat:${chat}`)).toBe(false);
+    expect(await listen(f, 'chat:no-es-uuid')).toBe(false);
+    expect(await listen(f, 'otra cosa')).toBe(false);
+  });
+
+  test('a new message sends a notice without its text', async () => {
+    await fakeRealtime(`insert into realtime.sent values (payload, event, topic, private);`);
+    await send(f, 'Bonjour Karim, secret');
+    const rows = await db.query<{ payload: Record<string, unknown>; event: string; topic: string; private: boolean }>(`select * from realtime.sent`);
+    expect(rows).toEqual([{ payload: { intro: chat }, event: 'new', topic: `chat:${chat}`, private: true }]);
+  });
+
+  test('a failing notice never blocks the message', async () => {
+    await fakeRealtime(`raise exception 'realtime down';`);
+    expect(await errorOf(send(f, 'Bonjour Karim'))).toBeNull();
+    const msgs = await db.as(m, (q) => q<{ body: string }>(`select * from get_messages($1, null)`, [chat]));
+    expect(msgs.map((x) => x.body)).toEqual(['Bonjour Karim']);
+  });
+});

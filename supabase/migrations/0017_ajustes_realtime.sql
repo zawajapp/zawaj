@@ -172,3 +172,50 @@ end $$;
 
 revoke execute on function public.set_setting(text, int), public.public_settings() from public, anon;
 grant execute on function public.set_setting(text, int), public.public_settings() to authenticated;
+
+-- Aviso en tiempo real ---------------------------------------------------------------------
+-- ¿Puede quien llama escuchar este canal? Solo «chat:<id>» de una conversación suya.
+create function public.can_listen_chat(topic text) returns boolean
+language plpgsql stable security definer set search_path = public as $$
+declare
+  intro uuid;
+begin
+  if topic is null or topic !~* '^chat:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
+    return false;
+  end if;
+  intro := substring(topic from 6)::uuid;
+  return public.is_participant(intro, auth.uid());
+end $$;
+
+-- Cada mensaje nuevo avisa por el canal privado de su conversación, sin el texto.
+-- Si Realtime no está o falla, el mensaje se guarda igual.
+create function public.notify_new_message() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if exists (select 1 from pg_namespace where nspname = 'realtime') then
+    begin
+      execute 'select realtime.send($1, $2, $3, true)'
+        using jsonb_build_object('intro', new.intro_id), 'new', 'chat:' || new.intro_id;
+    exception when others then
+      null;
+    end;
+  end if;
+  return new;
+end $$;
+create trigger messages_notify after insert on public.messages
+  for each row execute function public.notify_new_message();
+
+revoke execute on function public.notify_new_message() from public, anon, authenticated;
+revoke execute on function public.can_listen_chat(text) from public, anon;
+grant execute on function public.can_listen_chat(text) to authenticated;
+
+-- Solo en Supabase: quién puede escuchar los canales privados de chat.
+do $$
+begin
+  if exists (select 1 from pg_namespace where nspname = 'realtime')
+     and exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'realtime' and c.relname = 'messages') then
+    execute 'drop policy if exists "chat participants receive" on realtime.messages';
+    execute 'create policy "chat participants receive" on realtime.messages for select to authenticated '
+         || 'using (realtime.messages.extension = ''broadcast'' and public.can_listen_chat(realtime.topic()))';
+  end if;
+end $$;
