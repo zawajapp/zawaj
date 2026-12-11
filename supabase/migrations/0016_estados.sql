@@ -1,0 +1,168 @@
+-- Fase 5 · Estados (requiere 0015_married_status): inactividad, «conociendo a alguien», bodas,
+-- borrado de cuenta que conserva solo las denuncias y la cifra de bodas.
+
+-- Inactividad ---------------------------------------------------------------------------
+-- Las cuentas existentes cuentan desde el despliegue: nadie desaparece ese día.
+alter table public.accounts add column last_seen_at timestamptz not null default now();
+insert into public.app_settings (key, value) values ('inactive_days', '30') on conflict (key) do nothing;
+
+-- Cada visita a la zona de miembros; como mucho una escritura por hora.
+create function public.touch_seen() returns void
+language sql security definer set search_path = public as $$
+  update public.accounts set last_seen_at = now()
+   where id = auth.uid() and last_seen_at < now() - interval '1 hour'
+$$;
+
+create function public.is_recent(uid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.accounts
+     where id = uid and last_seen_at > now() - make_interval(days => coalesce(public.setting_int('inactive_days'), 30))
+  )
+$$;
+
+-- Descubrir: solo miembros que han entrado en el plazo.
+drop function public.discover_members(int, int, uuid, timestamptz);
+create function public.discover_members(p_min_age int default null, p_max_age int default null, p_city uuid default null, p_before timestamptz default null)
+returns table (user_id uuid, name text, age int, city_id uuid, main_photo uuid, reviewed_at timestamptz)
+language plpgsql stable security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  my_sex public.sex;
+begin
+  if not public.is_visible_member(me) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  select sex into my_sex from public.profiles where profiles.user_id = me;
+  return query
+    select p.user_id, public.member_name(p.user_id), public.age_of(p.birth_date), a.city_id,
+           (select ph.id from public.photos ph where ph.user_id = p.user_id and ph.is_main), p.reviewed_at
+      from public.profiles p
+      join public.accounts a on a.id = p.user_id
+     where p.review_status = 'approved' and a.status = 'active' and a.role = 'user'
+       and a.last_seen_at > now() - make_interval(days => coalesce(public.setting_int('inactive_days'), 30))
+       and p.sex <> my_sex and p.user_id <> me
+       and (p_min_age is null or public.age_of(p.birth_date) >= p_min_age)
+       and (p_max_age is null or public.age_of(p.birth_date) <= p_max_age)
+       and (p_city is null or a.city_id = p_city)
+       and (p_before is null or p.reviewed_at < p_before)
+     order by p.reviewed_at desc nulls last
+     limit 20;
+end $$;
+
+-- Ver un miembro: un inactivo solo lo ve quien ya tiene interés mutuo con él.
+create or replace function public.get_member(target uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  rel text := 'none';
+  pending_id uuid;
+  mutual boolean;
+  result jsonb;
+begin
+  if not public.can_see_each_other(me, target) then
+    raise exception 'not_found';
+  end if;
+  mutual := public.is_mutual(me, target);
+  if not mutual and not public.is_recent(target) then
+    raise exception 'not_found';
+  end if;
+  if mutual then
+    rel := 'mutual';
+  else
+    select id into pending_id from public.intros where status = 'pending' and from_id = me and to_id = target;
+    if pending_id is not null then
+      rel := 'sent';
+    else
+      select id into pending_id from public.intros where status = 'pending' and from_id = target and to_id = me;
+      if pending_id is not null then
+        rel := 'received';
+      elsif exists (
+        select 1 from public.intros where status = 'ended'
+           and ((from_id = me and to_id = target) or (from_id = target and to_id = me))
+           and answered_at > now() - make_interval(hours => coalesce(public.setting_int('end_wait_hours'), 24))
+      ) then
+        rel := 'ended_wait';
+      elsif exists (
+        select 1 from public.intros where status = 'declined' and from_id = me and to_id = target
+           and answered_at > now() - interval '30 days'
+      ) then
+        rel := 'declined_wait';
+      end if;
+    end if;
+  end if;
+  select jsonb_build_object(
+           'user_id', p.user_id, 'name', public.member_name(p.user_id), 'age', public.age_of(p.birth_date), 'city_id', a.city_id,
+           'marital_past', p.marital_past, 'children_count', p.children_count, 'wants_children', p.wants_children,
+           'willing_to_move', p.willing_to_move, 'practice', p.practice, 'job', p.job, 'about', p.about,
+           'photos', case when mutual
+             then coalesce((select jsonb_agg(ph.id order by ph.position, ph.created_at) from public.photos ph where ph.user_id = target), '[]'::jsonb)
+             else coalesce((select jsonb_agg(ph.id) from public.photos ph where ph.user_id = target and ph.is_main), '[]'::jsonb)
+           end,
+           'relation', rel,
+           'intro_id', pending_id,
+           'conversation_id', case when mutual then (
+             select id from public.intros where status = 'accepted'
+                and ((from_id = me and to_id = target) or (from_id = target and to_id = me)) limit 1
+           ) end
+         )
+    into result
+    from public.profiles p join public.accounts a on a.id = p.user_id
+   where p.user_id = target;
+  return result;
+end $$;
+
+-- Enviar solicitud: no a quien lleva el plazo sin entrar.
+create or replace function public.send_intro(target uuid, message text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  msg text := regexp_replace(coalesce(message, ''), '^[[:space:]]+|[[:space:]]+$', '', 'g');
+  new_id uuid;
+begin
+  if not public.can_see_each_other(me, target) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  if not public.is_recent(target) then
+    raise exception 'unavailable';
+  end if;
+  if char_length(msg) < 20 or char_length(msg) > 300 then
+    raise exception 'message_length';
+  end if;
+  if public.contact_like(msg) then
+    raise exception 'message_contact';
+  end if;
+  if exists (select 1 from public.intros where status = 'pending' and from_id = target and to_id = me) then
+    raise exception 'they_asked_you';
+  end if;
+  if exists (
+    select 1 from public.intros
+     where status in ('pending', 'accepted')
+       and ((from_id = me and to_id = target) or (from_id = target and to_id = me))
+  ) then
+    raise exception 'already_open';
+  end if;
+  if exists (
+    select 1 from public.intros
+     where status = 'declined' and from_id = me and to_id = target and answered_at > now() - interval '30 days'
+  ) then
+    raise exception 'wait';
+  end if;
+  if exists (
+    select 1 from public.intros
+     where status = 'ended'
+       and ((from_id = me and to_id = target) or (from_id = target and to_id = me))
+       and answered_at > now() - make_interval(hours => coalesce(public.setting_int('end_wait_hours'), 24))
+  ) then
+    raise exception 'ended_wait';
+  end if;
+  if (select count(*) from public.intros where from_id = me and status = 'pending') >= 5 then
+    raise exception 'too_many_pending';
+  end if;
+  insert into public.intros (from_id, to_id, message) values (me, target, msg) returning id into new_id;
+  return new_id;
+end $$;
+
+revoke execute on function public.is_recent(uuid) from public, anon, authenticated;
+revoke execute on function public.touch_seen(), public.discover_members(int, int, uuid, timestamptz) from public, anon;
+grant execute on function public.touch_seen(), public.discover_members(int, int, uuid, timestamptz) to authenticated;
