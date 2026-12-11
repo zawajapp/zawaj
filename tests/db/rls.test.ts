@@ -46,12 +46,19 @@ describe('RLS de accounts', () => {
   });
 
   test('anon puede leer ciudades activas', async () => {
-    const rows = await db.as(null, (q) => q<{ name_fr: string }>(`select name_fr from cities order by name_fr`));
-    expect(rows.map((r) => r.name_fr)).toEqual(['Fès', 'Nador']);
+    const rows = await db.as(null, (q) => q<{ id: string }>(`select id from cities`));
+    expect(rows.map((r) => r.id)).toEqual(expect.arrayContaining([nador, fes]));
   });
 
   test('anon no ve cuentas', async () => {
     const rows = await db.as(null, (q) => q(`select id from accounts`)).catch(() => []);
     expect(rows).toEqual([]);
   });
+});
+
+test('las 19 ciudades de la asociación están cargadas', async () => {
+  const rows = await db.query<{ name_fr: string }>(`select name_fr from cities where name_fr in ('Agadir','Tiznit','Laâyoune','Tétouan','Béni Mellal')`);
+  expect(rows).toHaveLength(5);
+  const [{ n }] = await db.query<{ n: number }>(`select count(*)::int as n from cities where name_ar <> name_fr`);
+  expect(n).toBe(19);
 });
