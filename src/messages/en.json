@@ -92,12 +92,12 @@
       "searchSubmit": "Search",
       "filters": {
         "all": "All",
-        "pending": "Waiting",
+        "pending": "To activate",
         "active": "Active",
         "deactivated": "Deactivated"
       },
       "status": {
-        "pending": "Waiting",
+        "pending": "No code yet",
         "active": "Active",
         "deactivated": "Deactivated"
       },
@@ -121,7 +121,7 @@
       "done": "Done",
       "forbidden": "You don’t have permission to do that.",
       "foundElsewhere": "This waiting account is registered in another city.",
-      "lead": "Members in your area: activate waiting accounts and manage the others.",
+      "lead": "Members in your area. “To activate”: sign-ups waiting for their code at the centre. Profiles to check are under “To check”.",
       "editNames": "Fix name",
       "firstName": "First name",
       "lastName": "Last name",
@@ -371,7 +371,8 @@
       },
       "whatsapp": "WhatsApp number",
       "whatsappHint": "Nobody sees it, not even the team. It will only be shared if you and the other person both agree, later in the conversation.",
-      "settingsLink": "Settings"
+      "settingsLink": "Settings",
+      "consentTitle": "Your agreement"
     },
     "photos": {
       "lead": "Between 5 and 8 recent, real photos of you, face visible. Only the main photo (★) is visible to everyone; the full album only when the interest is mutual.",
@@ -445,7 +446,8 @@
         "forbidden": "This profile is no longer available.",
         "not_pending": "This request is no longer pending.",
         "generic": "Something went wrong. Try again."
-      }
+      },
+      "album": "Album · {count} photos"
     },
     "requests": {
       "title": "Requests",

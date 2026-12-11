@@ -2,10 +2,10 @@ import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Lock } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { ProtectedImage } from '@/components/ProtectedImage';
 import { cityName, type City } from '@/lib/auth/staff';
 import { createServerClient } from '@/lib/supabase/server';
 import { IntroActions } from './IntroActions';
+import { MemberPhotos } from './MemberPhotos';
 
 type Member = {
   user_id: string; name: string; age: number; city_id: string;
@@ -43,17 +43,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
         {t('back')}
       </Link>
       <article className="overflow-hidden rounded-3xl border border-mist bg-surface">
-        {mutual && m.photos.length > 1 ? (
-          <ul className="flex snap-x snap-mandatory overflow-x-auto">
-            {m.photos.map((p) => (
-              <li key={p} className="w-full shrink-0 snap-center">
-                <ProtectedImage src={`/api/photo/${p}`} alt="" className="aspect-[4/5] w-full bg-mist" />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          m.photos[0] && <ProtectedImage src={`/api/photo/${m.photos[0]}`} alt="" className="aspect-[4/5] w-full bg-mist" />
-        )}
+        <MemberPhotos photos={m.photos} albumLabel={mutual && m.photos.length > 1 ? t('album', { count: m.photos.length }) : null} />
         <div className="space-y-4 p-6">
           <div>
             <h1 className="font-display text-3xl text-ink">

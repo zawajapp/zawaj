@@ -146,24 +146,29 @@ export function ProfileForm({ profile, realName, photoCount, photos, whatsapp }:
 
       <Section title={t('sections.photos')}>{photos}</Section>
 
-      <div className="sticky bottom-20 z-10 space-y-3 rounded-3xl border border-mist bg-surface/95 p-4 shadow-[0_-8px_30px_rgba(18,53,47,0.08)] backdrop-blur md:bottom-4">
-        {state.error && <Notice tone="error">{t(`errors.${state.error}`)}</Notice>}
-        {state.ok && <Notice>{t(state.ok)}</Notice>}
-        {needsConsent && (
-          <label className="flex items-start gap-3 text-xs leading-relaxed text-ink-soft">
+      {needsConsent && (
+        <Section title={t('consentTitle')}>
+          <label className="flex items-start gap-3 text-sm leading-relaxed text-ink">
             <input type="checkbox" name="consent" className="mt-0.5 h-5 w-5 shrink-0 accent-[#12352F]" />
             {t('consent')}
           </label>
-        )}
+        </Section>
+      )}
+
+      {state.error && <Notice tone="error">{t(`errors.${state.error}`)}</Notice>}
+      {state.ok && <Notice>{t(state.ok)}</Notice>}
+
+      {/* Only the two buttons stay pinned above the menu, so the form keeps most of the screen. */}
+      <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 -mx-1 rounded-2xl border border-mist bg-surface/95 p-2 shadow-[0_-6px_24px_rgba(18,53,47,0.08)] backdrop-blur md:bottom-4">
         <div className="grid grid-cols-2 gap-2">
-          <button name="intent" value="save" disabled={pending} className="min-h-12 rounded-full border border-ink/25 px-4 text-[0.95rem] font-medium text-ink hover:border-ink disabled:opacity-60">
+          <button name="intent" value="save" disabled={pending} className="min-h-11 rounded-full border border-ink/25 px-3 text-sm font-medium text-ink hover:border-ink disabled:opacity-60">
             {t('save')}
           </button>
-          <button name="intent" value="submit" disabled={pending || !canSubmit} className="min-h-12 rounded-full bg-ink px-4 text-[0.95rem] font-medium text-plaster hover:bg-[#0c2622] disabled:opacity-40">
+          <button name="intent" value="submit" disabled={pending || !canSubmit} className="min-h-11 rounded-full bg-ink px-3 text-sm font-medium leading-tight text-plaster hover:bg-[#0c2622] disabled:opacity-40">
             {t('submit')}
           </button>
         </div>
-        {photoCount < MIN_PHOTOS && <p className="text-center text-xs text-ink-soft">{t('photosCount', { count: photoCount })}</p>}
+        {photoCount < MIN_PHOTOS && <p className="pt-1.5 text-center text-xs text-ink-soft">{t('photosCount', { count: photoCount })}</p>}
       </div>
     </form>
   );

@@ -92,12 +92,12 @@
       "searchSubmit": "Chercher",
       "filters": {
         "all": "Tous",
-        "pending": "En attente",
+        "pending": "À activer",
         "active": "Actifs",
         "deactivated": "Désactivés"
       },
       "status": {
-        "pending": "En attente",
+        "pending": "Sans code",
         "active": "Actif",
         "deactivated": "Désactivé"
       },
@@ -121,7 +121,7 @@
       "done": "C’est noté",
       "forbidden": "Vous n’avez pas la permission de faire cela.",
       "foundElsewhere": "Ce compte en attente est inscrit dans une autre ville.",
-      "lead": "Les membres de votre périmètre : activez les comptes en attente et gérez les autres.",
+      "lead": "Les membres de votre périmètre. « À activer » : inscrits qui attendent leur code au centre. Les profils à vérifier sont dans « À vérifier ».",
       "editNames": "Corriger le nom",
       "firstName": "Prénom",
       "lastName": "Nom",
@@ -371,7 +371,8 @@
       },
       "whatsapp": "Numéro WhatsApp",
       "whatsappHint": "Personne ne le voit, même pas l’équipe. Il ne sera partagé que si vous et l’autre personne l’acceptez tous les deux, plus tard dans la conversation.",
-      "settingsLink": "Réglages"
+      "settingsLink": "Réglages",
+      "consentTitle": "Votre accord"
     },
     "photos": {
       "lead": "Entre 5 et 8 photos récentes et réelles de vous, visage visible. Seule la photo principale (★) sera visible par tous ; l’album complet, seulement en cas d’intérêt mutuel.",
@@ -445,7 +446,8 @@
         "forbidden": "Ce profil n’est plus disponible.",
         "not_pending": "Cette demande n’est plus en attente.",
         "generic": "Une erreur est survenue. Réessayez."
-      }
+      },
+      "album": "Album · {count} photos"
     },
     "requests": {
       "title": "Demandes",
