@@ -433,7 +433,7 @@
       "received": "This person wrote to you",
       "seeRequest": "See the request",
       "mutual": "You’re interested in each other",
-      "mutualHint": "You can now see the whole album. Messages are coming soon.",
+      "mutualHint": "You can now see the whole album and write to each other.",
       "declined": "Not for now",
       "declinedHint": "This person didn’t go further. You can write again in 30 days.",
       "errors": {
@@ -468,6 +468,71 @@
       },
       "declineConfirm": "Politely decline this request? The person will only see that you didn’t go further.",
       "unavailable": "Profile unavailable for now"
+    },
+    "chat": {
+      "title": "Messages",
+      "empty": "You’ll be able to talk here with people when the interest is mutual.",
+      "emptyCta": "Discover profiles",
+      "ended": "Conversation ended",
+      "unavailable": "Profile unavailable",
+      "you": "You: ",
+      "noMessages": "Say hello 👋",
+      "placeholder": "Your message…",
+      "send": "Send",
+      "menu": "Options",
+      "closedEnded": "This conversation has ended.",
+      "closedUnavailable": "This profile is no longer available: you can’t write anymore.",
+      "firstHint": "Stay respectful. No number, link or email: use “Share my contact” when you’re both ready.",
+      "share": "Share my contact",
+      "unshare": "Withdraw my contact",
+      "shareNeedsNumber": "First add your WhatsApp number in My profile (Private contact).",
+      "goProfile": "My profile",
+      "sharedWaiting": "You shared your contact. It will appear when the other person shares theirs.",
+      "theyShared": "The other person shared their contact. Share yours so you both see the number.",
+      "bothShared": "Contact shared by both of you",
+      "openWhatsapp": "Open WhatsApp",
+      "report": "Report",
+      "end": "End the conversation",
+      "endConfirm": "End this conversation? You won’t be able to write to each other, and the album will no longer be visible. You can send a new request in 24 hours.",
+      "endedByYou": "You ended this conversation.",
+      "viewProfile": "View profile",
+      "back": "Messages",
+      "write": "Write",
+      "errors": {
+        "message_length": "Message empty or too long (1000 characters max).",
+        "message_contact": "Remove the number, link or email: use “Share my contact”.",
+        "slow_down": "You’re sending too many messages. Wait a moment.",
+        "closed": "This conversation is closed.",
+        "no_whatsapp": "First add your WhatsApp number in My profile.",
+        "already_shared": "You’ve already shared your contacts.",
+        "forbidden": "Not possible.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
+    "report": {
+      "title": "Report this member",
+      "lead": "The team of this person’s centre will only see what you send here. The person won’t be told.",
+      "reason": "Reason",
+      "reasons": {
+        "inappropriate": "Inappropriate behaviour",
+        "fake": "Fake profile",
+        "harassment": "Harassment",
+        "money": "Asking for money",
+        "other": "Other"
+      },
+      "note": "Explain in a few words (optional)",
+      "messages": "Messages to attach (optional, 20 max)",
+      "send": "Send the report",
+      "cancel": "Cancel",
+      "sent": "Thank you. The team received your report.",
+      "alsoEnd": "Also end the conversation",
+      "errors": {
+        "reason": "Choose a reason.",
+        "note_length": "500 characters max.",
+        "too_many_messages": "20 messages max.",
+        "forbidden": "Report not possible.",
+        "generic": "Something went wrong. Try again."
+      }
     }
   }
 }

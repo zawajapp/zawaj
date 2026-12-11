@@ -26,6 +26,9 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
   if (error || !data) notFound();
   const m = data as Member;
   const { data: city } = await supabase.from('cities').select('*').eq('id', m.city_id).maybeSingle();
+  const { data: convs } = m.relation === 'mutual' ? await supabase.rpc('my_conversations') : { data: null };
+  const conversationId = ((convs ?? []) as { intro_id: string; other_id: string; status: string }[])
+    .find((c) => c.other_id === m.user_id && c.status === 'accepted')?.intro_id ?? null;
   const rows: [string, string | null][] = [
     [tp('maritalPast'), m.marital_past && tp(`maritalOptions.${m.marital_past}` as 'maritalOptions.never')],
     [tp('childrenCount'), m.children_count === null ? null : String(m.children_count)],
@@ -76,7 +79,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
           )}
         </div>
       </article>
-      <IntroActions target={m.user_id} relation={m.relation} introId={m.intro_id} />
+      <IntroActions target={m.user_id} relation={m.relation} introId={m.intro_id} conversationId={conversationId} />
     </div>
   );
 }

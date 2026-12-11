@@ -5,11 +5,11 @@ import { Link, usePathname } from '@/i18n/navigation';
 type Item = { href: string; label: string; icon: LucideIcon; soon?: boolean; badge?: number; sideOnly?: boolean };
 export type MemberNavLabels = { home: string; profile: string; discover: string; requests: string; messages: string; settings: string; soon: string };
 
-const items = (l: MemberNavLabels, pending: number): Item[] => [
+const items = (l: MemberNavLabels, pending: number, unread: number): Item[] => [
   { href: '/app', label: l.home, icon: Home },
   { href: '/app/discover', label: l.discover, icon: Compass },
   { href: '/app/requests', label: l.requests, icon: HeartHandshake, badge: pending },
-  { href: '#messages', label: l.messages, icon: MessageCircle, soon: true },
+  { href: '/app/messages', label: l.messages, icon: MessageCircle, badge: unread },
   { href: '/app/profile', label: l.profile, icon: UserRound },
   { href: '/app/settings', label: l.settings, icon: Settings, sideOnly: true },
 ];
@@ -17,13 +17,13 @@ const items = (l: MemberNavLabels, pending: number): Item[] => [
 const isActive = (path: string, href: string) => (href === '/app' ? path === '/app' : path.startsWith(href));
 
 /** Bottom bar on phones, side list on larger screens. "Soon" entries are shown but can't be opened. */
-export function MemberNav({ labels, variant, pending = 0 }: { labels: MemberNavLabels; variant: 'bottom' | 'side'; pending?: number }) {
+export function MemberNav({ labels, variant, pending = 0, unread = 0 }: { labels: MemberNavLabels; variant: 'bottom' | 'side'; pending?: number; unread?: number }) {
   const path = usePathname();
   if (variant === 'bottom') {
     return (
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-mist bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
         <ul className="grid grid-cols-5">
-          {items(labels, pending).filter((i) => !i.sideOnly).map(({ href, label, icon: Icon, soon, badge }) => (
+          {items(labels, pending, unread).filter((i) => !i.sideOnly).map(({ href, label, icon: Icon, soon, badge }) => (
             <li key={href}>
               {soon ? (
                 <span aria-disabled="true" className="flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-ink-soft/45">
@@ -54,7 +54,7 @@ export function MemberNav({ labels, variant, pending = 0 }: { labels: MemberNavL
   return (
     <nav>
       <ul className="space-y-1">
-        {items(labels, pending).map(({ href, label, icon: Icon, soon, badge }) => (
+        {items(labels, pending, unread).map(({ href, label, icon: Icon, soon, badge }) => (
           <li key={href}>
             {soon ? (
               <span aria-disabled="true" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-[0.95rem] text-plaster/35">

@@ -433,7 +433,7 @@
       "received": "Cette personne vous a écrit",
       "seeRequest": "Voir sa demande",
       "mutual": "Vous vous intéressez l’un à l’autre",
-      "mutualHint": "Vous voyez maintenant tout son album. La discussion arrive bientôt.",
+      "mutualHint": "Vous voyez maintenant tout son album et vous pouvez vous écrire.",
       "declined": "Pas pour le moment",
       "declinedHint": "Cette personne n’a pas donné suite. Vous pourrez lui écrire à nouveau dans 30 jours.",
       "errors": {
@@ -468,6 +468,71 @@
       },
       "declineConfirm": "Refuser poliment cette demande ? La personne verra seulement que vous n’avez pas donné suite.",
       "unavailable": "Profil indisponible pour le moment"
+    },
+    "chat": {
+      "title": "Messages",
+      "empty": "Vous pourrez discuter ici avec les personnes avec qui l’intérêt est mutuel.",
+      "emptyCta": "Découvrir les profils",
+      "ended": "Conversation terminée",
+      "unavailable": "Profil indisponible",
+      "you": "Vous : ",
+      "noMessages": "Dites bonjour 👋",
+      "placeholder": "Votre message…",
+      "send": "Envoyer",
+      "menu": "Options",
+      "closedEnded": "Cette conversation est terminée.",
+      "closedUnavailable": "Ce profil n’est plus disponible : vous ne pouvez plus écrire.",
+      "firstHint": "Restez respectueux. Pas de numéro, de lien ni d’email : utilisez « Partager mon contact » quand vous serez prêts tous les deux.",
+      "share": "Partager mon contact",
+      "unshare": "Retirer mon contact",
+      "shareNeedsNumber": "Ajoutez d’abord votre numéro WhatsApp dans Mon profil (Contact privé).",
+      "goProfile": "Mon profil",
+      "sharedWaiting": "Vous avez partagé votre contact. Il apparaîtra quand l’autre personne partagera le sien.",
+      "theyShared": "L’autre personne a partagé son contact. Partagez le vôtre pour que vous voyiez tous les deux le numéro.",
+      "bothShared": "Contact partagé par vous deux",
+      "openWhatsapp": "Ouvrir WhatsApp",
+      "report": "Signaler",
+      "end": "Mettre fin à la conversation",
+      "endConfirm": "Mettre fin à cette conversation ? Vous ne pourrez plus vous écrire, et l’album ne sera plus visible. Vous pourrez de nouveau envoyer une demande dans 24 heures.",
+      "endedByYou": "Vous avez mis fin à cette conversation.",
+      "viewProfile": "Voir le profil",
+      "back": "Messages",
+      "write": "Écrire",
+      "errors": {
+        "message_length": "Message vide ou trop long (1000 caractères maximum).",
+        "message_contact": "Retirez le numéro, le lien ou l’email : utilisez « Partager mon contact ».",
+        "slow_down": "Vous envoyez trop de messages. Attendez un instant.",
+        "closed": "Cette conversation est fermée.",
+        "no_whatsapp": "Ajoutez d’abord votre numéro WhatsApp dans Mon profil.",
+        "already_shared": "Vous vous êtes déjà partagé vos contacts.",
+        "forbidden": "Action impossible.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "report": {
+      "title": "Signaler ce membre",
+      "lead": "L’équipe du centre de cette personne verra uniquement ce que vous envoyez ici. La personne ne sera pas prévenue.",
+      "reason": "Motif",
+      "reasons": {
+        "inappropriate": "Comportement inapproprié",
+        "fake": "Faux profil",
+        "harassment": "Harcèlement",
+        "money": "Demande d’argent",
+        "other": "Autre"
+      },
+      "note": "Expliquez en quelques mots (facultatif)",
+      "messages": "Messages à joindre (facultatif, 20 maximum)",
+      "send": "Envoyer le signalement",
+      "cancel": "Annuler",
+      "sent": "Merci. L’équipe a reçu votre signalement.",
+      "alsoEnd": "Mettre fin aussi à la conversation",
+      "errors": {
+        "reason": "Choisissez un motif.",
+        "note_length": "500 caractères maximum.",
+        "too_many_messages": "20 messages maximum.",
+        "forbidden": "Signalement impossible.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
     }
   }
 }

@@ -2,17 +2,21 @@
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter, Link } from '@/i18n/navigation';
-import { HeartHandshake, Hourglass, Send } from 'lucide-react';
+import { Flag, HeartHandshake, Hourglass, MessageCircle, Send } from 'lucide-react';
 import { containsContact, INTRO_MAX, INTRO_MIN } from '@/lib/intros/rules';
 import { sendIntro, withdrawIntro, type IntroResult } from '../../intro-actions';
+import { ReportSheet } from '../../ReportSheet';
 
 type Relation = 'none' | 'sent' | 'received' | 'mutual' | 'declined_wait';
 
 /** Bottom bar of a member's page: what you can do depends on where the two of you stand. */
-export function IntroActions({ target, relation, introId }: { target: string; relation: Relation; introId: string | null }) {
+export function IntroActions({ target, relation, introId, conversationId }: { target: string; relation: Relation; introId: string | null; conversationId: string | null }) {
   const t = useTranslations('member.member');
+  const tc = useTranslations('member.chat');
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [reporting, setReporting] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const [text, setText] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -64,10 +68,16 @@ export function IntroActions({ target, relation, introId }: { target: string; re
           {relation === 'mutual' && (
             <div className="flex items-center gap-3">
               <HeartHandshake className="h-6 w-6 shrink-0 text-saffron" aria-hidden="true" />
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="font-medium text-ink">{t('mutual')}</p>
                 <p className="text-xs text-ink-soft">{t('mutualHint')}</p>
               </div>
+              {conversationId && (
+                <Link href={`/app/messages/${conversationId}`} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-plaster">
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  {tc('write')}
+                </Link>
+              )}
             </div>
           )}
           {relation === 'declined_wait' && (
@@ -77,8 +87,19 @@ export function IntroActions({ target, relation, introId }: { target: string; re
             </div>
           )}
           {error && !open && <p role="alert" className="mt-2 text-sm text-henna">{error}</p>}
+          {notice && <p role="status" className="mt-2 text-sm text-ink">{notice}</p>}
         </div>
       </div>
+
+      <div className="flex justify-center">
+        <button type="button" onClick={() => setReporting(true)} className="inline-flex min-h-11 items-center gap-2 px-4 text-sm text-ink-soft hover:text-henna">
+          <Flag className="h-4 w-4" aria-hidden="true" />
+          {tc('report')}
+        </button>
+      </div>
+      {reporting && (
+        <ReportSheet target={target} intro={null} messages={[]} canEnd={false} onClose={() => setReporting(false)} onDone={(msg) => { setReporting(false); setNotice(msg); }} />
+      )}
 
       {open && (
         <div className="fixed inset-0 z-40 flex items-end justify-center bg-ink/40 sm:items-center" onClick={() => setOpen(false)}>
