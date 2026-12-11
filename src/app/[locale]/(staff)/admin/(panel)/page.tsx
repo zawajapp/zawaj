@@ -2,6 +2,7 @@ import { getFormatter, getLocale, getTranslations, setRequestLocale } from 'next
 import { Link } from '@/i18n/navigation';
 import { createServerClient } from '@/lib/supabase/server';
 import { getStaffContext, cityName } from '@/lib/auth/staff';
+import { Search } from 'lucide-react';
 import { UserActions } from './UserActions';
 
 const FILTERS = ['all', 'pending', 'active', 'deactivated'] as const;
@@ -38,31 +39,34 @@ export default async function UsersPage({
 
   return (
     <div className="mx-auto max-w-5xl">
-      <h1 className="mt-4 font-display text-4xl text-ink">{t('title')}</h1>
+      <h1 className="font-display text-3xl text-ink lg:text-4xl">{t('title')}</h1>
+      <p className="mt-2 max-w-2xl text-sm text-ink-soft">{t('lead')}</p>
 
-      <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <nav className="flex flex-wrap gap-1.5">
+      <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <nav className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0">
           {FILTERS.map((f) => (
             <Link
               key={f}
               href={{ pathname: '/admin', query: { status: f, ...(q ? { q } : {}) } }}
               aria-current={f === filter ? 'true' : undefined}
-              className="rounded-full border border-mist px-4 py-1.5 text-sm text-ink-soft aria-[current]:border-ink aria-[current]:bg-ink aria-[current]:text-plaster"
+              className="whitespace-nowrap rounded-full border border-mist bg-surface px-4 py-2 text-sm text-ink-soft transition-colors hover:border-ink/40 aria-[current]:border-ink aria-[current]:bg-ink aria-[current]:text-plaster"
             >
               {t(`filters.${f}`)}
             </Link>
           ))}
         </nav>
-        <form className="flex gap-2" action="">
+        <form className="relative md:w-72" action="" role="search">
           <input type="hidden" name="status" value={filter} />
+          <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" aria-hidden="true" />
           <input
             name="q"
+            type="search"
+            inputMode="email"
             defaultValue={q ?? ''}
             placeholder={t('search')}
-            dir="ltr"
-            className="w-full rounded-full border border-mist bg-surface px-4 py-2 text-sm md:w-64"
+            aria-label={t('search')}
+            className="h-11 w-full rounded-full border border-mist bg-surface ps-10 pe-4 text-sm text-ink placeholder:text-ink-soft/70 focus:border-ink focus:outline-none"
           />
-          <button className="rounded-full bg-ink px-4 py-2 text-sm text-plaster">{t('searchSubmit')}</button>
         </form>
       </div>
 

@@ -20,7 +20,7 @@ export default async function AuditPage({ params }: { params: Promise<{ locale: 
 
   return (
     <div className="mx-auto max-w-4xl">
-      <h1 className="mt-4 font-display text-4xl text-ink">{t('title')}</h1>
+      <h1 className="font-display text-3xl text-ink lg:text-4xl">{t('title')}</h1>
       {entries.length === 0 ? (
         <p className="mt-16 text-center text-ink-soft">{t('empty')}</p>
       ) : (

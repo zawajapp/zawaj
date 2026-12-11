@@ -70,7 +70,7 @@
     "nav": {
       "users": "Membres",
       "staff": "Équipe",
-      "cities": "Villes",
+      "cities": "Centres",
       "permissions": "Permissions",
       "audit": "Historique",
       "security": "Sécurité"
@@ -115,7 +115,8 @@
       "codeHelp": "Notez ce code sur l’engagement signé et donnez-le à la personne. Il ne sera plus affiché. Il expire dans 7 jours.",
       "done": "C’est noté",
       "forbidden": "Vous n’avez pas la permission de faire cela.",
-      "foundElsewhere": "Ce compte en attente est inscrit dans une autre ville."
+      "foundElsewhere": "Ce compte en attente est inscrit dans une autre ville.",
+      "lead": "Les membres de votre périmètre : activez les comptes en attente et gérez les autres."
     },
     "staff": {
       "title": "Équipe",
@@ -137,21 +138,23 @@
       }
     },
     "cities": {
-      "title": "Villes",
-      "add": "Ajouter une ville",
+      "title": "Centres",
+      "add": "Ajouter un centre",
       "edit": "Modifier",
       "save": "Enregistrer",
       "cancel": "Annuler",
-      "nameAr": "Nom en arabe",
-      "nameFr": "Nom en français",
-      "nameEn": "Nom en anglais",
-      "centerAr": "Centre (arabe)",
-      "centerFr": "Centre (français)",
-      "centerEn": "Centre (anglais)",
+      "nameAr": "Ville du centre (arabe)",
+      "nameFr": "Ville du centre (français)",
+      "nameEn": "Ville du centre (anglais)",
+      "centerAr": "Adresse et horaires (arabe)",
+      "centerFr": "Adresse et horaires (français)",
+      "centerEn": "Adresse et horaires (anglais)",
       "centerHint": "Adresse et horaires du centre. Ce texte apparaît dans l’email d’inscription.",
       "active": "Visible à l’inscription",
-      "inactive": "Masquée",
-      "saved": "Enregistré."
+      "inactive": "Masqué",
+      "saved": "Enregistré.",
+      "lead": "Les centres de l’association. Ajoutez-en un quand un nouveau centre ouvre.",
+      "noAddress": "Adresse pas encore indiquée"
     },
     "permissions": {
       "title": "Permissions",
@@ -181,7 +184,14 @@
         "set_role_permission": "Permission changée",
         "upsert_city": "Ville enregistrée"
       }
-    }
+    },
+    "groups": {
+      "people": "Personnes",
+      "setup": "Configuration",
+      "account": "Compte"
+    },
+    "menu": "Menu",
+    "close": "Fermer le menu"
   },
   "newPassword": {
     "title": "Choisissez votre mot de passe",

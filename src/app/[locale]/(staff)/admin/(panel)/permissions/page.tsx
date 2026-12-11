@@ -16,7 +16,7 @@ export default async function PermissionsPage({ params }: { params: Promise<{ lo
 
   return (
     <div className="mx-auto max-w-4xl">
-      <h1 className="mt-4 font-display text-4xl text-ink">{t('permissions.title')}</h1>
+      <h1 className="font-display text-3xl text-ink lg:text-4xl">{t('permissions.title')}</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">{t('permissions.lead')}</p>
       <div className="mt-8 overflow-x-auto rounded-3xl border border-mist bg-surface">
         <table className="w-full text-start">

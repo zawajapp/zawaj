@@ -70,7 +70,7 @@
     "nav": {
       "users": "Members",
       "staff": "Team",
-      "cities": "Cities",
+      "cities": "Centres",
       "permissions": "Permissions",
       "audit": "History",
       "security": "Security"
@@ -115,7 +115,8 @@
       "codeHelp": "Write this code on the signed commitment and give it to the person. It won’t be shown again. It expires in 7 days.",
       "done": "Done",
       "forbidden": "You don’t have permission to do that.",
-      "foundElsewhere": "This waiting account is registered in another city."
+      "foundElsewhere": "This waiting account is registered in another city.",
+      "lead": "Members in your area: activate waiting accounts and manage the others."
     },
     "staff": {
       "title": "Team",
@@ -137,21 +138,23 @@
       }
     },
     "cities": {
-      "title": "Cities",
-      "add": "Add a city",
+      "title": "Centres",
+      "add": "Add a centre",
       "edit": "Edit",
       "save": "Save",
       "cancel": "Cancel",
-      "nameAr": "Name in Arabic",
-      "nameFr": "Name in French",
-      "nameEn": "Name in English",
-      "centerAr": "Centre (Arabic)",
-      "centerFr": "Centre (French)",
-      "centerEn": "Centre (English)",
+      "nameAr": "Centre city (Arabic)",
+      "nameFr": "Centre city (French)",
+      "nameEn": "Centre city (English)",
+      "centerAr": "Address and hours (Arabic)",
+      "centerFr": "Address and hours (French)",
+      "centerEn": "Address and hours (English)",
       "centerHint": "Address and opening hours of the centre. This text appears in the sign-up email.",
       "active": "Shown at sign-up",
       "inactive": "Hidden",
-      "saved": "Saved."
+      "saved": "Saved.",
+      "lead": "The association’s centres. Add one when a new centre opens.",
+      "noAddress": "No address yet"
     },
     "permissions": {
       "title": "Permissions",
@@ -181,7 +184,14 @@
         "set_role_permission": "Permission changed",
         "upsert_city": "City saved"
       }
-    }
+    },
+    "groups": {
+      "people": "People",
+      "setup": "Setup",
+      "account": "Account"
+    },
+    "menu": "Menu",
+    "close": "Close menu"
   },
   "newPassword": {
     "title": "Choose your password",

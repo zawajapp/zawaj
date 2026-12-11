@@ -25,7 +25,7 @@ export default async function StaffPage({ params }: { params: Promise<{ locale: 
 
   return (
     <div className="mx-auto max-w-5xl space-y-10">
-      <h1 className="mt-4 font-display text-4xl text-ink">{t('staff.title')}</h1>
+      <h1 className="font-display text-3xl text-ink lg:text-4xl">{t('staff.title')}</h1>
       <InviteForm roles={roles} cities={cities} />
       <ul className="divide-y divide-mist rounded-3xl border border-mist bg-surface">
         {team.map((m) => {
