@@ -21,10 +21,18 @@ language sql stable security definer set search_path = public as $$
   )
 $$;
 
+-- Conociendo a alguien: la conversación elegida. Se borra sola si se borra esa conversación.
+alter table public.profiles add column dating_intro uuid references public.intros (id) on delete set null;
+
+create function public.is_dating(uid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.profiles where user_id = uid and dating_intro is not null)
+$$;
+
 -- Descubrir: solo miembros que han entrado en el plazo.
 drop function public.discover_members(int, int, uuid, timestamptz);
 create function public.discover_members(p_min_age int default null, p_max_age int default null, p_city uuid default null, p_before timestamptz default null)
-returns table (user_id uuid, name text, age int, city_id uuid, main_photo uuid, reviewed_at timestamptz)
+returns table (user_id uuid, name text, age int, city_id uuid, main_photo uuid, reviewed_at timestamptz, dating boolean)
 language plpgsql stable security definer set search_path = public as $$
 declare
   me uuid := auth.uid();
@@ -36,7 +44,8 @@ begin
   select sex into my_sex from public.profiles where profiles.user_id = me;
   return query
     select p.user_id, public.member_name(p.user_id), public.age_of(p.birth_date), a.city_id,
-           (select ph.id from public.photos ph where ph.user_id = p.user_id and ph.is_main), p.reviewed_at
+           (select ph.id from public.photos ph where ph.user_id = p.user_id and ph.is_main), p.reviewed_at,
+           p.dating_intro is not null
       from public.profiles p
       join public.accounts a on a.id = p.user_id
      where p.review_status = 'approved' and a.status = 'active' and a.role = 'user'
@@ -101,6 +110,8 @@ begin
            end,
            'relation', rel,
            'intro_id', pending_id,
+           'dating', p.dating_intro is not null,
+           'me_dating', public.is_dating(me),
            'conversation_id', case when mutual then (
              select id from public.intros where status = 'accepted'
                 and ((from_id = me and to_id = target) or (from_id = target and to_id = me)) limit 1
@@ -125,6 +136,12 @@ begin
   end if;
   if not public.is_recent(target) then
     raise exception 'unavailable';
+  end if;
+  if public.is_dating(me) then
+    raise exception 'you_dating';
+  end if;
+  if public.is_dating(target) then
+    raise exception 'dating';
   end if;
   if char_length(msg) < 20 or char_length(msg) > 300 then
     raise exception 'message_length';
@@ -163,6 +180,136 @@ begin
   return new_id;
 end $$;
 
-revoke execute on function public.is_recent(uuid) from public, anon, authenticated;
+-- Aceptar: no mientras uno de los dos está conociendo a alguien. Rechazar, siempre.
+create or replace function public.answer_intro(intro uuid, accept boolean) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  i public.intros;
+begin
+  select * into i from public.intros where id = intro for update;
+  if not found or i.to_id <> auth.uid() then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  if i.status <> 'pending' then
+    raise exception 'not_pending';
+  end if;
+  if accept and not public.can_see_each_other(i.to_id, i.from_id) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  if accept and public.is_dating(i.to_id) then
+    raise exception 'you_dating';
+  end if;
+  if accept and public.is_dating(i.from_id) then
+    raise exception 'dating';
+  end if;
+  update public.intros
+     set status = case when accept then 'accepted'::public.intro_status else 'declined'::public.intro_status end,
+         answered_at = now()
+   where id = intro;
+end $$;
+
+-- Abierta = aceptada, los dos visibles y ninguno está conociendo a otra persona.
+create or replace function public.is_open_chat(intro uuid, me uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.intros i
+     where i.id = intro and i.status = 'accepted' and (i.from_id = me or i.to_id = me)
+       and public.is_visible_member(i.from_id) and public.is_visible_member(i.to_id)
+       and not exists (
+         select 1 from public.profiles p
+          where p.user_id in (i.from_id, i.to_id) and p.dating_intro is not null and p.dating_intro <> i.id
+       )
+  )
+$$;
+
+create or replace function public.conversation_state(intro uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  other uuid;
+  i_shared boolean;
+  they_shared boolean;
+  is_open boolean;
+  result jsonb;
+begin
+  if not public.is_active_member(me) or not public.is_participant(intro, me) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  other := public.other_of(intro, me);
+  is_open := public.is_open_chat(intro, me);
+  i_shared := exists (select 1 from public.contact_shares where intro_id = intro and user_id = me);
+  they_shared := exists (select 1 from public.contact_shares where intro_id = intro and user_id = other);
+  result := jsonb_build_object(
+    'other_id', other,
+    'other_name', case when public.is_visible_member(other) then public.member_name(other) end,
+    'other_main_photo', case when public.is_visible_member(other) then (select id from public.photos where user_id = other and is_main) end,
+    'status', (select status from public.intros where id = intro),
+    'ended_by_me', (select ended_by = me from public.intros where id = intro),
+    'open', is_open,
+    -- Congelada por «conociendo a alguien», sin decir quién: el aviso es el mismo para los dos.
+    'paused', not is_open
+       and (select status from public.intros where id = intro) = 'accepted'
+       and public.is_visible_member(me) and public.is_visible_member(other),
+    'i_dating_here', exists (select 1 from public.profiles where user_id = me and dating_intro = intro),
+    'i_shared', i_shared,
+    'they_shared', they_shared,
+    'my_whatsapp_set', exists (select 1 from public.member_contacts where user_id = me and whatsapp is not null)
+  );
+  if is_open and i_shared and they_shared then
+    result := result || jsonb_build_object('other_whatsapp', (select whatsapp from public.member_contacts where user_id = other));
+  end if;
+  return result;
+end $$;
+
+create or replace function public.end_conversation(intro uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+begin
+  if not public.is_participant(intro, me) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  update public.intros set status = 'ended', ended_by = me, answered_at = now()
+   where id = intro and status = 'accepted';
+  update public.profiles set dating_intro = null where dating_intro = intro;
+end $$;
+
+create function public.set_dating(intro uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  current_intro uuid;
+begin
+  if not public.is_active_member(me) or not public.is_participant(intro, me) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  select dating_intro into current_intro from public.profiles where user_id = me for update;
+  if current_intro = intro then
+    return;
+  end if;
+  if current_intro is not null then
+    raise exception 'already_dating';
+  end if;
+  if not public.is_open_chat(intro, me) then
+    raise exception 'closed';
+  end if;
+  update public.profiles set dating_intro = intro where user_id = me;
+end $$;
+
+create function public.stop_dating() returns void
+language sql security definer set search_path = public as $$
+  update public.profiles set dating_intro = null where user_id = auth.uid()
+$$;
+
+create function public.my_dating() returns table (intro_id uuid, other_name text)
+language sql stable security definer set search_path = public as $$
+  select p.dating_intro, public.member_name(public.other_of(p.dating_intro, auth.uid()))
+    from public.profiles p
+   where p.user_id = auth.uid() and p.dating_intro is not null
+$$;
+
+revoke execute on function public.is_recent(uuid), public.is_dating(uuid) from public, anon, authenticated;
+revoke execute on function public.set_dating(uuid), public.stop_dating(), public.my_dating() from public, anon;
+grant execute on function public.set_dating(uuid), public.stop_dating(), public.my_dating() to authenticated;
 revoke execute on function public.touch_seen(), public.discover_members(int, int, uuid, timestamptz) from public, anon;
 grant execute on function public.touch_seen(), public.discover_members(int, int, uuid, timestamptz) to authenticated;

@@ -94,3 +94,88 @@ describe('inactividad', () => {
     expect((await discover(f)).map((r) => r.user_id)).not.toContain(m);
   });
 });
+
+describe('conociendo a alguien', () => {
+  const setDating = (who: string, i: string) => db.as(who, (q) => q(`select set_dating($1)`, [i]));
+  const stopDating = (who: string) => db.as(who, (q) => q(`select stop_dating()`));
+  const state = (who: string, i: string) => db.as(who, (q) => q<{ s: Record<string, unknown> }>(`select conversation_state($1) as s`, [i])).then((r) => r[0].s);
+  const myDating = (who: string) => db.as(who, (q) => q<{ intro_id: string; other_name: string }>(`select * from my_dating()`));
+
+  test('dating freezes the other chats both ways, and stopping unfreezes them', async () => {
+    const fm = await mutual(f, m);
+    const fo = await mutual(f, other);
+    await setDating(f, fm);
+    expect(await errorOf(send(f, fo))).toMatch(/closed/);
+    expect(await errorOf(send(other, fo))).toMatch(/closed/);
+    expect(await errorOf(send(f, fm))).toBeNull();
+    const s = await state(other, fo);
+    expect([s.paused, s.open]).toEqual([true, false]);
+    expect((await state(f, fm)).i_dating_here).toBe(true);
+    expect(await errorOf(db.as(other, (q) => q(`select share_contact($1, true)`, [fo])))).toMatch(/closed/);
+    await stopDating(f);
+    expect(await errorOf(send(other, fo))).toBeNull();
+    expect((await state(other, fo)).paused).toBe(false);
+  });
+
+  test('only one at a time', async () => {
+    const fm = await mutual(f, m);
+    const fo = await mutual(f, other);
+    await setDating(f, fm);
+    expect(await errorOf(setDating(f, fo))).toMatch(/already_dating/);
+    expect((await myDating(f)).map((r) => [r.intro_id, r.other_name])).toEqual([[fm, 'Karim']]);
+  });
+
+  test('no new requests while dating, both ways', async () => {
+    const d = await member(nador, 'male', 'Driss');
+    const fm = await mutual(f, m);
+    await setDating(f, fm);
+    expect(await errorOf(intro(d, f))).toMatch(/[^_]dating|^dating/);
+    const f2 = await member(nador, 'female', 'Salma');
+    const o2 = await mutual(other, f2);
+    await setDating(other, o2);
+    expect(await errorOf(intro(f, d))).toMatch(/you_dating/);
+    const seen = (await discover(d)).find((r) => r.user_id === f);
+    expect(seen?.dating).toBe(true);
+    const [{ g }] = await db.as(d, (q) => q<{ g: Record<string, unknown> }>(`select get_member($1) as g`, [f]));
+    expect([g.dating, g.me_dating]).toEqual([true, false]);
+  });
+
+  test('pending received requests can be declined but not accepted while dating', async () => {
+    const d = await member(nador, 'male', 'Driss');
+    const pending = await intro(d, f);
+    const fm = await mutual(f, m);
+    await setDating(f, fm);
+    expect(await errorOf(db.as(f, (q) => q(`select answer_intro($1, true)`, [pending])))).toMatch(/you_dating/);
+    const [{ st }] = await db.query<{ st: string }>(`select status::text as st from intros where id = $1`, [pending]);
+    expect(st).toBe('pending');
+    expect(await errorOf(db.as(f, (q) => q(`select answer_intro($1, false)`, [pending])))).toBeNull();
+  });
+
+  test('ending the dating conversation clears it', async () => {
+    const fm = await mutual(f, m);
+    const fo = await mutual(f, other);
+    await setDating(f, fm);
+    await db.as(m, (q) => q(`select end_conversation($1)`, [fm]));
+    expect(await myDating(f)).toEqual([]);
+    expect(await errorOf(send(other, fo))).toBeNull();
+  });
+
+  test('deleting the partner clears it', async () => {
+    const fm = await mutual(f, m);
+    const fo = await mutual(f, other);
+    await setDating(f, fm);
+    await db.query(`delete from auth.users where id = $1`, [m]);
+    const [{ di }] = await db.query<{ di: string | null }>(`select dating_intro as di from profiles where user_id = $1`, [f]);
+    expect(di).toBeNull();
+    expect(await errorOf(send(other, fo))).toBeNull();
+  });
+
+  test('cannot date in a closed or foreign conversation', async () => {
+    const fm = await mutual(f, m);
+    const fo = await mutual(f, other);
+    await db.as(f, (q) => q(`select end_conversation($1)`, [fo]));
+    expect(await errorOf(setDating(f, fo))).toMatch(/closed/);
+    const f2 = await member(nador, 'female', 'Salma');
+    expect(await errorOf(setDating(f2, fm))).toMatch(/forbidden/);
+  });
+});
