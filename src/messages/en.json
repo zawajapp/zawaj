@@ -77,7 +77,8 @@
       "cities": "Centres",
       "permissions": "Permissions",
       "audit": "History",
-      "security": "Security"
+      "security": "Security",
+      "review": "To check"
     },
     "roles": {
       "coadmin": "CoAdmin",
@@ -125,7 +126,13 @@
       "firstName": "First name",
       "lastName": "Last name",
       "save": "Save",
-      "namesError": "First and last name: at least 2 characters."
+      "namesError": "First and last name: at least 2 characters.",
+      "profileStatus": {
+        "draft": "Profile in progress",
+        "in_review": "To check",
+        "approved": "Profile verified",
+        "returned": "Correction needed"
+      }
     },
     "staff": {
       "title": "Team",
@@ -194,7 +201,9 @@
         "assign_staff_role": "Role given",
         "remove_staff": "Removed from the team",
         "set_role_permission": "Permission changed",
-        "upsert_city": "City saved"
+        "upsert_city": "City saved",
+        "review_profile": "Profile approved or returned",
+        "set_names": "Name corrected"
       }
     },
     "groups": {
@@ -203,7 +212,41 @@
       "account": "Account"
     },
     "menu": "Menu",
-    "close": "Close menu"
+    "close": "Close menu",
+    "review": {
+      "title": "Profiles to check",
+      "lead": "Check that the photos and details match the person you met at the centre.",
+      "empty": "Nothing to check right now.",
+      "waiting": "Sent {when}",
+      "open": "Check",
+      "back": "Profiles to check",
+      "realName": "Real name",
+      "displayName": "Display name",
+      "sex": "Sex",
+      "birth": "Born",
+      "age": "{age} years old",
+      "email": "Email",
+      "centre": "Centre",
+      "showsRealName": "Shows real name to members",
+      "photos": "Photos ({count})",
+      "main": "Main",
+      "details": "Details",
+      "none": "—",
+      "approve": "Approve",
+      "return": "Ask for a correction",
+      "returnTitle": "What needs fixing?",
+      "returnHint": "This message will be shown to the person.",
+      "send": "Send",
+      "cancel": "Cancel",
+      "approved": "Profile approved.",
+      "returned": "Correction requested.",
+      "errors": {
+        "note_required": "Write what needs fixing.",
+        "forbidden": "You’re not allowed to check this profile.",
+        "not_in_review": "This profile is no longer waiting to be checked.",
+        "generic": "Something went wrong."
+      }
+    }
   },
   "newPassword": {
     "title": "Choose your password",

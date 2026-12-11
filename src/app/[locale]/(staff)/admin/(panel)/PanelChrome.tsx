@@ -1,17 +1,18 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { History, KeyRound, Landmark, Menu, ShieldCheck, UserCog, Users, X, type LucideIcon } from 'lucide-react';
+import { BadgeCheck, History, KeyRound, Landmark, Menu, ShieldCheck, UserCog, Users, X, type LucideIcon } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { LangSwitch } from '@/components/LangSwitch';
 import { LogoMark } from '@/components/Logo';
 
 export type NavGroup = {
   label: string;
-  items: { href: string; label: string; icon: 'users' | 'team' | 'centres' | 'permissions' | 'history' | 'security' }[];
+  items: { href: string; label: string; icon: 'users' | 'review' | 'team' | 'centres' | 'permissions' | 'history' | 'security'; badge?: number }[];
 };
 
 const ICONS: Record<NavGroup['items'][number]['icon'], LucideIcon> = {
   users: Users,
+  review: BadgeCheck,
   team: UserCog,
   centres: Landmark,
   permissions: KeyRound,
@@ -59,6 +60,9 @@ function Nav({ groups, onNavigate }: { groups: NavGroup[]; onNavigate?: () => vo
                   >
                     <Icon className="h-5 w-5 shrink-0 opacity-80 group-aria-[current=page]:text-saffron group-aria-[current=page]:opacity-100" aria-hidden="true" />
                     {item.label}
+                    {!!item.badge && (
+                      <span className="ms-auto min-w-6 rounded-full bg-saffron px-2 py-0.5 text-center text-xs font-semibold text-ink">{item.badge}</span>
+                    )}
                   </Link>
                 </li>
               );

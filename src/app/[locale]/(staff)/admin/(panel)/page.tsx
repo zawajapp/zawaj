@@ -99,6 +99,11 @@ export default async function UsersPage({
                 >
                   {t(`status.${u.status}`)}
                 </span>
+                {u.profile_status && (
+                  <span className={`ms-1.5 rounded-full px-3 py-1 text-xs ${u.profile_status === 'in_review' ? 'bg-saffron text-ink' : 'bg-mist/70 text-ink'}`}>
+                    {t(`profileStatus.${u.profile_status as 'draft'}`)}
+                  </span>
+                )}
               </p>
               <UserActions
                 id={u.id}

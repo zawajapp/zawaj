@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { getStaffContext, cityName } from '@/lib/auth/staff';
 import { SignOut } from '@/components/SignOut';
+import { createServerClient } from '@/lib/supabase/server';
 import { PanelChrome, type NavGroup } from './PanelChrome';
 
 export const dynamic = 'force-dynamic';
@@ -11,12 +12,16 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const ctx = await getStaffContext();
   const isAdmin = ctx.role === 'admin' || ctx.role === 'super_admin';
   const canTeam = ctx.permissions.has('manage_coadmins') || ctx.permissions.has('manage_admins');
+  const canReview = ctx.permissions.has('review_photos');
+  const supabase = await createServerClient();
+  const { data: queue } = canReview ? await supabase.rpc('staff_review_queue') : { data: null };
 
   const groups: NavGroup[] = [
     {
       label: t('groups.people'),
       items: [
         { href: '/admin', label: t('nav.users'), icon: 'users' },
+        ...(canReview ? [{ href: '/admin/review', label: t('nav.review'), icon: 'review' as const, badge: (queue as unknown[] | null)?.length ?? 0 }] : []),
         ...(canTeam ? [{ href: '/admin/staff', label: t('nav.staff'), icon: 'team' as const }] : []),
       ],
     },

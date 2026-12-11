@@ -77,7 +77,8 @@
       "cities": "Centres",
       "permissions": "Permissions",
       "audit": "Historique",
-      "security": "Sécurité"
+      "security": "Sécurité",
+      "review": "À vérifier"
     },
     "roles": {
       "coadmin": "CoAdmin",
@@ -125,7 +126,13 @@
       "firstName": "Prénom",
       "lastName": "Nom",
       "save": "Enregistrer",
-      "namesError": "Prénom et nom : 2 caractères minimum."
+      "namesError": "Prénom et nom : 2 caractères minimum.",
+      "profileStatus": {
+        "draft": "Profil en cours",
+        "in_review": "À vérifier",
+        "approved": "Profil vérifié",
+        "returned": "Correction demandée"
+      }
     },
     "staff": {
       "title": "Équipe",
@@ -194,7 +201,9 @@
         "assign_staff_role": "Rôle attribué",
         "remove_staff": "Retiré de l’équipe",
         "set_role_permission": "Permission changée",
-        "upsert_city": "Ville enregistrée"
+        "upsert_city": "Ville enregistrée",
+        "review_profile": "Profil vérifié ou renvoyé",
+        "set_names": "Nom corrigé"
       }
     },
     "groups": {
@@ -203,7 +212,41 @@
       "account": "Compte"
     },
     "menu": "Menu",
-    "close": "Fermer le menu"
+    "close": "Fermer le menu",
+    "review": {
+      "title": "Profils à vérifier",
+      "lead": "Vérifiez que les photos et les informations correspondent bien à la personne que vous avez rencontrée au centre.",
+      "empty": "Rien à vérifier pour le moment.",
+      "waiting": "Envoyé {when}",
+      "open": "Vérifier",
+      "back": "Profils à vérifier",
+      "realName": "Nom réel",
+      "displayName": "Nom affiché",
+      "sex": "Sexe",
+      "birth": "Naissance",
+      "age": "{age} ans",
+      "email": "Email",
+      "centre": "Centre",
+      "showsRealName": "Montre son nom réel aux membres",
+      "photos": "Photos ({count})",
+      "main": "Principale",
+      "details": "Informations",
+      "none": "—",
+      "approve": "Approuver",
+      "return": "Demander une correction",
+      "returnTitle": "Que faut-il corriger ?",
+      "returnHint": "Ce message sera montré à la personne.",
+      "send": "Envoyer",
+      "cancel": "Annuler",
+      "approved": "Profil approuvé.",
+      "returned": "Correction demandée.",
+      "errors": {
+        "note_required": "Écrivez ce qu’il faut corriger.",
+        "forbidden": "Vous n’avez pas le droit de vérifier ce profil.",
+        "not_in_review": "Ce profil n’attend plus de vérification.",
+        "generic": "Une erreur est survenue."
+      }
+    }
   },
   "newPassword": {
     "title": "Choisissez votre mot de passe",
