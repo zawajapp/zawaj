@@ -555,7 +555,7 @@
         "already_open": "Une demande est déjà en cours avec cette personne.",
         "they_asked_you": "Cette personne vous a déjà écrit : regardez vos demandes reçues.",
         "wait": "{days, plural, =0 {Vous pouvez lui écrire à nouveau dès maintenant.} one {Vous pourrez lui écrire à nouveau # jour après sa réponse.} other {Vous pourrez lui écrire à nouveau # jours après sa réponse.}}",
-        "too_many_pending": "Vous avez déjà {count, plural, one {# demande} other {# demandes}} en attente. Attendez une réponse ou retirez-en une.",
+        "too_many_pending": "Vous avez atteint le maximum de {count, plural, one {# demande} other {# demandes}} en attente. Attendez une réponse ou retirez-en une.",
         "forbidden": "Ce profil n’est plus disponible.",
         "not_pending": "Cette demande n’est plus en attente.",
         "generic": "Une erreur est survenue. Réessayez.",

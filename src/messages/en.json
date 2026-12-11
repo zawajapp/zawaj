@@ -555,7 +555,7 @@
         "already_open": "There’s already a request with this person.",
         "they_asked_you": "This person already wrote to you: check your received requests.",
         "wait": "{days, plural, =0 {You can write again right away.} one {You can write again # day after their answer.} other {You can write again # days after their answer.}}",
-        "too_many_pending": "You already have {count, plural, one {# pending request} other {# pending requests}}. Wait for an answer or withdraw one.",
+        "too_many_pending": "You have reached the maximum of {count, plural, one {# pending request} other {# pending requests}}. Wait for an answer or withdraw one.",
         "forbidden": "This profile is no longer available.",
         "not_pending": "This request is no longer pending.",
         "generic": "Something went wrong. Try again.",
