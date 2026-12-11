@@ -7,7 +7,7 @@ Diseño: `docs/superpowers/specs/2026-12-09-zawaj-design.md` · Plan de la fase 
 
 ### 1. Supabase
 1. Entra en tu proyecto de Supabase.
-2. **SQL Editor** → pega y ejecuta, **en orden**, los archivos de `supabase/migrations/` (`0001` … `0006`).
+2. **SQL Editor** → pega y ejecuta, **en orden**, los archivos de `supabase/migrations/` (`0001` … `0007`) — ya aplicadas en el proyecto zawajapp.
 3. **Authentication → Providers → Email**: deja activado «Confirm email».
 4. **Authentication → Multi-Factor** (o «MFA»): activa **TOTP**.
 5. **Authentication → Email Templates**:
