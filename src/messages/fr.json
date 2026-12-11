@@ -210,5 +210,139 @@
     "password": "Nouveau mot de passe",
     "submit": "Enregistrer",
     "error": "Le mot de passe doit avoir au moins 10 caractères."
+  },
+  "member": {
+    "nav": {
+      "home": "Accueil",
+      "profile": "Mon profil",
+      "discover": "Découvrir",
+      "messages": "Messages",
+      "settings": "Réglages",
+      "soon": "Bientôt"
+    },
+    "home": {
+      "hello": "Bonjour {name}",
+      "none": {
+        "title": "Créez votre profil",
+        "body": "Présentez-vous et ajoutez au moins 5 photos de vous. L’équipe de votre centre le vérifiera avant que d’autres membres puissent le voir.",
+        "cta": "Créer mon profil"
+      },
+      "draft": {
+        "title": "Votre profil n’est pas encore envoyé",
+        "body": "Complétez-le et ajoutez vos photos, puis envoyez-le pour vérification.",
+        "cta": "Continuer"
+      },
+      "in_review": {
+        "title": "Profil en vérification",
+        "body": "L’équipe de votre centre vérifie que vos photos et vos informations sont exactes. Vous serez prévenu ici dès que c’est fait.",
+        "cta": "Voir mon profil"
+      },
+      "returned": {
+        "title": "Une correction est demandée",
+        "body": "L’équipe de votre centre vous demande de modifier ceci :",
+        "cta": "Corriger mon profil"
+      },
+      "approved": {
+        "title": "Profil vérifié",
+        "body": "Votre profil est prêt. Bientôt, vous pourrez découvrir les autres membres et échanger avec eux.",
+        "cta": "Voir mon profil"
+      },
+      "next": "Prochainement : découvrir les profils et discuter en toute discrétion."
+    },
+    "profile": {
+      "title": "Mon profil",
+      "lead": "Ce que vous écrivez ici sera vérifié par l’équipe de votre centre. Restez simple et sincère.",
+      "status": {
+        "draft": "Brouillon",
+        "in_review": "En vérification",
+        "approved": "Vérifié",
+        "returned": "Correction demandée"
+      },
+      "returnedNote": "Correction demandée :",
+      "sections": {
+        "you": "Vous",
+        "family": "Situation familiale",
+        "life": "Votre vie",
+        "photos": "Vos photos"
+      },
+      "optional": "facultatif",
+      "displayName": "Nom affiché",
+      "displayNameHint": "Votre prénom ou un surnom. C’est ce que verront les autres membres.",
+      "realName": "Votre nom réel",
+      "showRealName": "Montrer mon nom réel aux autres membres",
+      "showRealNameHint": "Sinon, seule l’équipe de votre centre le voit.",
+      "sex": "Je suis",
+      "sexOptions": {
+        "male": "Un homme",
+        "female": "Une femme"
+      },
+      "birthDate": "Date de naissance",
+      "birthHint": "Les autres membres verront seulement votre âge.",
+      "locked": "Vérifié par votre centre : ne peut plus être modifié.",
+      "maritalPast": "Avez-vous déjà été marié(e) ?",
+      "maritalOptions": {
+        "never": "Jamais marié(e)",
+        "divorced": "Divorcé(e)",
+        "widowed": "Veuf / veuve"
+      },
+      "childrenCount": "Nombre d’enfants",
+      "wantsChildren": "Souhaitez-vous avoir des enfants ?",
+      "willingToMove": "Prêt(e) à déménager ?",
+      "yesNoMaybe": {
+        "yes": "Oui",
+        "no": "Non",
+        "maybe": "Peut-être"
+      },
+      "practice": "Pratique religieuse",
+      "practiceOptions": {
+        "practising": "Pratiquant(e)",
+        "moderate": "Modérée",
+        "little": "Peu"
+      },
+      "job": "Travail",
+      "about": "À propos de moi",
+      "aboutHint": "Quelques lignes sur vous et ce que vous cherchez (500 caractères maximum).",
+      "choose": "Choisir…",
+      "consent": "J’accepte que mes informations et mes photos soient enregistrées et vérifiées par l’équipe de mon centre, et montrées uniquement aux membres vérifiés. Je peux tout supprimer quand je veux.",
+      "save": "Enregistrer",
+      "saved": "Enregistré.",
+      "submit": "Envoyer pour vérification",
+      "submitted": "Envoyé. L’équipe de votre centre va le vérifier.",
+      "photosCount": "{count} / 5 photos minimum",
+      "preview": "Aperçu : comment les autres vous verront",
+      "years": "{age} ans",
+      "errors": {
+        "invalid": "Vérifiez les champs en rouge.",
+        "photos_required": "Ajoutez au moins 5 photos avant d’envoyer.",
+        "too_young": "Vous devez avoir au moins 18 ans.",
+        "consent": "Cochez la case d’accord pour envoyer votre profil.",
+        "locked_field": "Le sexe et la date de naissance ne peuvent plus être modifiés.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "photos": {
+      "lead": "Entre 5 et 8 photos récentes et réelles de vous, visage visible. Seule la photo principale (★) sera visible par tous ; l’album complet, seulement en cas d’intérêt mutuel.",
+      "add": "Ajouter une photo",
+      "uploading": "Envoi…",
+      "main": "Photo principale",
+      "makeMain": "Choisir comme photo principale",
+      "moveBefore": "Déplacer avant",
+      "moveAfter": "Déplacer après",
+      "delete": "Supprimer",
+      "deleteConfirm": "Supprimer cette photo ?",
+      "protected": "Vos photos sont protégées : impossible de les télécharger, et chaque affichage porte une marque invisible.",
+      "errors": {
+        "format": "Ce fichier n’est pas une photo acceptée (JPEG, PNG ou WebP).",
+        "size": "Cette photo est trop lourde.",
+        "too_many": "8 photos maximum.",
+        "generic": "L’envoi a échoué. Réessayez."
+      }
+    },
+    "settings": {
+      "title": "Réglages",
+      "language": "Langue",
+      "account": "Compte",
+      "signOut": "Se déconnecter"
+    }
   }
 }

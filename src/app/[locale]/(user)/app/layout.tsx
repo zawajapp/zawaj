@@ -1,0 +1,36 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { LangSwitch } from '@/components/LangSwitch';
+import { LogoMark } from '@/components/Logo';
+import { MemberNav, type MemberNavLabels } from '@/components/member/MemberNav';
+
+/** Member area frame: top bar with language, bottom menu on phones, side menu on larger screens. */
+export default async function MemberLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations('member.nav');
+  const labels: MemberNavLabels = {
+    home: t('home'), profile: t('profile'), discover: t('discover'), messages: t('messages'), settings: t('settings'), soon: t('soon'),
+  };
+  return (
+    <div className="min-h-dvh bg-plaster md:grid md:grid-cols-[16rem_1fr]">
+      <aside className="sticky top-0 hidden h-dvh flex-col gap-8 bg-ink px-4 py-6 md:flex">
+        <div className="flex items-center gap-3 px-2">
+          <LogoMark className="h-9 w-10" animate={false} />
+          <span className="font-display text-2xl text-plaster">Zawaj</span>
+        </div>
+        <MemberNav labels={labels} variant="side" />
+      </aside>
+      <div className="flex min-w-0 flex-col">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-mist/70 bg-plaster/90 px-4 backdrop-blur md:justify-end md:px-10">
+          <div className="flex items-center gap-2 md:hidden">
+            <LogoMark className="h-7 w-8" animate={false} />
+            <span className="font-display text-xl text-ink">Zawaj</span>
+          </div>
+          <LangSwitch compact />
+        </header>
+        <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-28 pt-6 md:px-10 md:pb-12 md:pt-10">{children}</main>
+      </div>
+      <MemberNav labels={labels} variant="bottom" />
+    </div>
+  );
+}

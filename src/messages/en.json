@@ -210,5 +210,139 @@
     "password": "New password",
     "submit": "Save",
     "error": "The password needs at least 10 characters."
+  },
+  "member": {
+    "nav": {
+      "home": "Home",
+      "profile": "My profile",
+      "discover": "Discover",
+      "messages": "Messages",
+      "settings": "Settings",
+      "soon": "Soon"
+    },
+    "home": {
+      "hello": "Hello {name}",
+      "none": {
+        "title": "Create your profile",
+        "body": "Introduce yourself and add at least 5 photos of you. Your centre’s team will check it before other members can see it.",
+        "cta": "Create my profile"
+      },
+      "draft": {
+        "title": "Your profile hasn’t been sent yet",
+        "body": "Finish it, add your photos, then send it for checking.",
+        "cta": "Continue"
+      },
+      "in_review": {
+        "title": "Profile being checked",
+        "body": "Your centre’s team is checking that your photos and details are accurate. You’ll see it here as soon as it’s done.",
+        "cta": "See my profile"
+      },
+      "returned": {
+        "title": "A correction is needed",
+        "body": "Your centre’s team asks you to change this:",
+        "cta": "Fix my profile"
+      },
+      "approved": {
+        "title": "Profile verified",
+        "body": "Your profile is ready. Soon you’ll be able to discover other members and talk with them.",
+        "cta": "See my profile"
+      },
+      "next": "Coming soon: discover profiles and talk privately."
+    },
+    "profile": {
+      "title": "My profile",
+      "lead": "What you write here will be checked by your centre’s team. Keep it simple and honest.",
+      "status": {
+        "draft": "Draft",
+        "in_review": "Being checked",
+        "approved": "Verified",
+        "returned": "Correction needed"
+      },
+      "returnedNote": "Correction needed:",
+      "sections": {
+        "you": "You",
+        "family": "Family",
+        "life": "Your life",
+        "photos": "Your photos"
+      },
+      "optional": "optional",
+      "displayName": "Display name",
+      "displayNameHint": "Your first name or a nickname. This is what other members will see.",
+      "realName": "Your real name",
+      "showRealName": "Show my real name to other members",
+      "showRealNameHint": "Otherwise only your centre’s team sees it.",
+      "sex": "I am",
+      "sexOptions": {
+        "male": "A man",
+        "female": "A woman"
+      },
+      "birthDate": "Date of birth",
+      "birthHint": "Other members will only see your age.",
+      "locked": "Verified by your centre: can no longer be changed.",
+      "maritalPast": "Have you been married before?",
+      "maritalOptions": {
+        "never": "Never married",
+        "divorced": "Divorced",
+        "widowed": "Widowed"
+      },
+      "childrenCount": "Number of children",
+      "wantsChildren": "Would you like to have children?",
+      "willingToMove": "Willing to move?",
+      "yesNoMaybe": {
+        "yes": "Yes",
+        "no": "No",
+        "maybe": "Maybe"
+      },
+      "practice": "Religious practice",
+      "practiceOptions": {
+        "practising": "Practising",
+        "moderate": "Moderate",
+        "little": "Little"
+      },
+      "job": "Work",
+      "about": "About me",
+      "aboutHint": "A few lines about you and what you’re looking for (500 characters max).",
+      "choose": "Choose…",
+      "consent": "I agree that my details and photos are stored and checked by my centre’s team, and shown only to verified members. I can delete everything whenever I want.",
+      "save": "Save",
+      "saved": "Saved.",
+      "submit": "Send for checking",
+      "submitted": "Sent. Your centre’s team will check it.",
+      "photosCount": "{count} / 5 photos minimum",
+      "preview": "Preview: how others will see you",
+      "years": "{age} years old",
+      "errors": {
+        "invalid": "Check the fields in red.",
+        "photos_required": "Add at least 5 photos before sending.",
+        "too_young": "You must be at least 18.",
+        "consent": "Tick the agreement box to send your profile.",
+        "locked_field": "Sex and date of birth can no longer be changed.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
+    "photos": {
+      "lead": "Between 5 and 8 recent, real photos of you, face visible. Only the main photo (★) is visible to everyone; the full album only when the interest is mutual.",
+      "add": "Add a photo",
+      "uploading": "Uploading…",
+      "main": "Main photo",
+      "makeMain": "Make main photo",
+      "moveBefore": "Move earlier",
+      "moveAfter": "Move later",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this photo?",
+      "protected": "Your photos are protected: they can’t be downloaded, and every view carries an invisible mark.",
+      "errors": {
+        "format": "This file isn’t an accepted photo (JPEG, PNG or WebP).",
+        "size": "This photo is too large.",
+        "too_many": "8 photos maximum.",
+        "generic": "Upload failed. Try again."
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "language": "Language",
+      "account": "Account",
+      "signOut": "Sign out"
+    }
   }
 }
