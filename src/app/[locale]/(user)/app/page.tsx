@@ -18,7 +18,7 @@ export default async function MemberHome({ params }: { params: Promise<{ locale:
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-3xl text-ink md:text-4xl">{t('hello', { name })}</h1>
+      <h1 className="font-display text-3xl text-ink md:text-4xl">{t.rich('hello', { name: () => <bdi className="inline-block px-2">{name}</bdi> })}</h1>
       <section className={`rounded-3xl border p-6 ${tone}`}>
         <Icon className={`h-8 w-8 ${state === 'returned' ? 'text-henna' : 'text-saffron'}`} aria-hidden="true" />
         <h2 className="mt-4 font-display text-2xl text-ink">{t(`${state}.title`)}</h2>

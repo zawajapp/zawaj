@@ -38,9 +38,9 @@ export default async function ReviewQueue({ params, searchParams }: { params: Pr
             <li key={r.user_id}>
               <Link href={`/admin/review/${r.user_id}`} className="flex min-h-16 items-center gap-4 rounded-2xl border border-mist bg-surface px-5 py-4 transition-colors hover:border-ink/40">
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-medium text-ink">{r.first_name} {r.last_name}</span>
+                  <span className="block truncate font-medium text-ink"><bdi>{r.first_name} {r.last_name}</bdi></span>
                   <span className="block truncate text-sm text-ink-soft">
-                    « {r.display_name} » · {cityName(ctx.cities.find((c) => c.id === r.city_id), loc)}
+                    « <bdi>{r.display_name}</bdi> » · {cityName(ctx.cities.find((c) => c.id === r.city_id), loc)}
                   </span>
                   {r.submitted_at && (
                     <span className="block text-xs text-ink-soft">{t('waiting', { when: format.relativeTime(new Date(r.submitted_at)) })}</span>

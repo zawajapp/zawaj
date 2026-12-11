@@ -31,7 +31,7 @@ export function ProtectedImage({ src, alt, className = '' }: { src: string; alt:
         alt={alt}
         draggable={false}
         loading="lazy"
-        className={`pointer-events-none h-full w-full object-cover transition-[filter] duration-200 ${hidden ? 'blur-xl' : ''}`}
+        className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-[filter] duration-200 ${hidden ? 'blur-xl' : ''}`}
       />
       <div className="absolute inset-0" aria-hidden="true" />
     </div>

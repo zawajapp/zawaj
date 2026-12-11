@@ -264,7 +264,7 @@
       "soon": "Bientôt"
     },
     "home": {
-      "hello": "Bonjour {name}",
+      "hello": "Bonjour <name></name>",
       "none": {
         "title": "Créez votre profil",
         "body": "Présentez-vous et ajoutez au moins 5 photos de vous. L’équipe de votre centre le vérifiera avant que d’autres membres puissent le voir.",

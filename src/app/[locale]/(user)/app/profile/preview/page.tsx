@@ -39,12 +39,12 @@ export default async function Preview({ params }: { params: Promise<{ locale: st
         <div className="space-y-4 p-6">
           <div>
             <h1 className="font-display text-3xl text-ink">
-              {p.show_real_name ? `${me.firstName} ${me.lastName}` : p.display_name}
-              <span className="ms-2 font-sans text-xl font-normal text-ink-soft">{t('years', { age: ageFrom(p.birth_date) })}</span>
+              <bdi>{p.show_real_name ? `${me.firstName} ${me.lastName}` : p.display_name}</bdi>
+              <span className="ms-2 font-sans text-xl font-normal text-ink-soft"><bdi>{t('years', { age: ageFrom(p.birth_date) })}</bdi></span>
             </h1>
             {city && <p className="mt-1 text-ink-soft">{cityName(city as City, locale)}</p>}
           </div>
-          {p.about && <p className="whitespace-pre-line leading-relaxed text-ink">{p.about}</p>}
+          {p.about && <p dir="auto" className="whitespace-pre-line text-start leading-relaxed text-ink">{p.about}</p>}
           <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
             {rows.filter(([, v]) => v).map(([k, v]) => (
               <div key={k} className="border-t border-mist pt-3">

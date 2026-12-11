@@ -3,6 +3,8 @@ import { LangSwitch } from '@/components/LangSwitch';
 import { LogoMark } from '@/components/Logo';
 import { MemberNav, type MemberNavLabels } from '@/components/member/MemberNav';
 
+export const dynamic = 'force-dynamic';
+
 /** Member area frame: top bar with language, bottom menu on phones, side menu on larger screens. */
 export default async function MemberLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;

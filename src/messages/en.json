@@ -264,7 +264,7 @@
       "soon": "Soon"
     },
     "home": {
-      "hello": "Hello {name}",
+      "hello": "Hello <name></name>",
       "none": {
         "title": "Create your profile",
         "body": "Introduce yourself and add at least 5 photos of you. Your centre’s team will check it before other members can see it.",

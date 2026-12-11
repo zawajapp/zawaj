@@ -50,7 +50,7 @@ export default async function ReviewDetail({ params }: { params: Promise<{ local
         <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
         {t('back')}
       </Link>
-      <h1 className="mt-2 font-display text-3xl text-ink lg:text-4xl">{p.first_name} {p.last_name}</h1>
+      <h1 className="mt-2 font-display text-3xl text-ink lg:text-4xl"><bdi>{p.first_name} {p.last_name}</bdi></h1>
       {p.show_real_name && <p className="mt-1 text-sm text-ink-soft">{t('showsRealName')}</p>}
 
       <h2 className="mt-8 font-display text-xl text-ink">{t('photos', { count: p.photos.length })}</h2>
@@ -73,14 +73,14 @@ export default async function ReviewDetail({ params }: { params: Promise<{ local
         {facts.map(([k, v]) => (
           <div key={k} className="border-b border-mist py-3 last:border-0 sm:[&:nth-last-child(2)]:border-0">
             <dt className="text-xs text-ink-soft">{k}</dt>
-            <dd className="break-words text-ink" dir={k === t('email') ? 'ltr' : undefined}>{v}</dd>
+            <dd className="break-words text-ink">{k === t('email') ? <bdi dir="ltr">{v}</bdi> : v}</dd>
           </div>
         ))}
       </dl>
       {p.about && (
         <div className="mt-4 rounded-3xl border border-mist bg-surface px-5 py-4">
           <p className="text-xs text-ink-soft">{tp('about')}</p>
-          <p className="mt-1 whitespace-pre-line text-ink">{p.about}</p>
+          <p dir="auto" className="mt-1 whitespace-pre-line text-start text-ink">{p.about}</p>
         </div>
       )}
 
