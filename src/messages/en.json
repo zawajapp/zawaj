@@ -629,5 +629,8 @@
       "body": "The whole team wishes you every happiness.",
       "note": "Your profile is no longer visible. Your account is kept; for any question, contact your centre."
     }
+  },
+  "marriages": {
+    "title": "{count, plural, one {# marriage made through Zawaj} other {# marriages made through Zawaj}}"
   }
 }

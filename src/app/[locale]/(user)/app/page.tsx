@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CheckCircle2, Clock3, PencilLine, Sparkles, UserRoundPlus } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { loadMe } from '@/lib/profile/load';
+import { MarriageStats } from '@/components/MarriageStats';
 
 const ICON = { none: UserRoundPlus, draft: PencilLine, in_review: Clock3, returned: PencilLine, approved: CheckCircle2 };
 
@@ -33,6 +34,7 @@ export default async function MemberHome({ params }: { params: Promise<{ locale:
           {state === 'approved' ? t('approved.discover') : t(`${state}.cta`)}
         </Link>
       </section>
+      <MarriageStats />
       <p className="flex items-start gap-3 rounded-2xl border border-dashed border-mist px-5 py-4 text-sm text-ink-soft">
         <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-saffron" aria-hidden="true" />
         {t('next')}

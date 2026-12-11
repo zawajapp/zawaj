@@ -629,5 +629,8 @@
       "body": "Toute l’équipe vous souhaite beaucoup de bonheur.",
       "note": "Votre profil n’est plus visible. Votre compte est conservé ; pour toute question, adressez-vous à votre centre."
     }
+  },
+  "marriages": {
+    "title": "{count, plural, one {# mariage célébré grâce à Zawaj} other {# mariages célébrés grâce à Zawaj}}"
   }
 }

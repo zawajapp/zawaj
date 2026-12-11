@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Doorway } from '@/components/Doorway';
 import { Link } from '@/i18n/navigation';
 import { LoginForm } from './LoginForm';
+import { MarriageStats } from '@/components/MarriageStats';
 
 export default async function LoginPage({
   params,
@@ -26,6 +27,7 @@ export default async function LoginPage({
           {t('createAccount')}
         </Link>
       </p>
+      <MarriageStats className="mt-6" />
     </Doorway>
   );
 }
