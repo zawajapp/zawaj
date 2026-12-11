@@ -41,7 +41,7 @@ Que dos personas con interés mutuo puedan conocerse hablando dentro de la app, 
   - Cualquiera de los dos puede terminar la conversación.
   - Se cierra el chat y el álbum deja de verse para los dos.
   - La otra persona ve «Cette conversation est terminée».
-  - No se puede volver a pedir presentación a esa persona durante 30 días.
+  - No se puede volver a pedir presentación a esa persona durante **24 horas** (decidido por la usuaria).
   - Es necesario para que alguien incómodo pueda cortar sin depender del equipo.
 - **Denuncia:**
   - Hay que elegir un motivo: comportement inapproprié, faux profil, harcèlement, demande d’argent, autre.
@@ -55,6 +55,14 @@ Que dos personas con interés mutuo puedan conocerse hablando dentro de la app, 
   - botón «Classer» con nota interna obligatoria;
   - desactivar o expulsar se hace desde Membres, con lo que ya existe;
   - cada acción queda en el historial.
+
+- **Ajustes guardados en la base de datos (usuaria):**
+  - Plazos como este se guardan en una tabla de ajustes (`app_settings`), no en el código.
+  - En una fase futura, el panel de administración tendrá una pantalla para cambiarlos.
+  - En esta fase entran:
+    - `end_wait_hours` = 24 (espera tras terminar una conversación);
+    - `messages_per_minute` = 30.
+  - El plazo de 30 días tras un rechazo, de la fase 3, se migrará a esta tabla cuando se haga esa pantalla.
 
 ## 4. Pantallas
 
