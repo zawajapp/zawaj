@@ -567,6 +567,11 @@
         "forbidden": "Report not possible.",
         "generic": "Something went wrong. Try again."
       }
+    },
+    "married": {
+      "title": "Congratulations on your marriage",
+      "body": "The whole team wishes you every happiness.",
+      "note": "Your profile is no longer visible. Your account is kept; for any question, contact your centre."
     }
   }
 }

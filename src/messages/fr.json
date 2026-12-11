@@ -567,6 +567,11 @@
         "forbidden": "Signalement impossible.",
         "generic": "Une erreur est survenue. Réessayez."
       }
+    },
+    "married": {
+      "title": "Félicitations pour votre mariage",
+      "body": "Toute l’équipe vous souhaite beaucoup de bonheur.",
+      "note": "Votre profil n’est plus visible. Votre compte est conservé ; pour toute question, adressez-vous à votre centre."
     }
   }
 }

@@ -23,6 +23,13 @@ describe('resolveRoute', () => {
     ['/activate', s('user', 'pending'), null],
     ['/app', s('user', 'deactivated'), '/login?blocked=1'],
     ['/app', s('user', 'active'), null],
+    // casados: solo la pantalla de felicitación
+    ['/fr/app', s('user', 'married'), '/married'],
+    ['/app/messages', s('user', 'married'), '/married'],
+    ['/fr/married', s('user', 'married'), null],
+    ['/fr/login', s('user', 'married'), '/married'],
+    ['/married', s('user', 'active'), '/app'],
+    ['/married', anon, '/login'],
     ['/login', s('user', 'active'), '/app'],
     // staff
     ['/app', s('coadmin', 'active', 'aal2'), '/admin'],

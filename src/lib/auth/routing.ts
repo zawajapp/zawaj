@@ -1,7 +1,7 @@
 import { locales } from '@/i18n/config';
 
 export type Role = 'user' | 'coadmin' | 'admin' | 'super_admin';
-export type Status = 'pending' | 'active' | 'deactivated';
+export type Status = 'pending' | 'active' | 'deactivated' | 'married';
 export type Session = {
   role: Role | null;
   status: Status | null;
@@ -28,6 +28,8 @@ export function resolveRoute(rawPath: string, s: Session): string | null {
 
   if (!s.role) return isPublic ? null : '/login';
   if (s.status === 'deactivated') return under(path, '/login') ? null : '/login?blocked=1';
+  // A married member only sees the congratulations page.
+  if (s.status === 'married') return under(path, '/married') ? null : '/married';
   // Anyone signed in may set a new password (invitation or recovery link).
   if (under(path, '/new-password')) return null;
   if (s.mustChangePassword) return '/new-password';

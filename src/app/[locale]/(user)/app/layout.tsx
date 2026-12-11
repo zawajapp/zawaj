@@ -20,9 +20,10 @@ export default async function MemberLayout({ children, params }: { children: Rea
   };
   const supabase = await createServerClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const [{ data: pendingCount }, { data: unreadCount }, { data: profile }, { data: account }] = await Promise.all([
+  const [{ data: pendingCount }, { data: unreadCount }, , { data: profile }, { data: account }] = await Promise.all([
     supabase.rpc('pending_received_count'),
     supabase.rpc('unread_count'),
+    supabase.rpc('touch_seen'),
     supabase.from('profiles').select('display_name').eq('user_id', user?.id ?? '').maybeSingle(),
     supabase.from('accounts').select('first_name').eq('id', user?.id ?? '').maybeSingle(),
   ]);
