@@ -65,6 +65,12 @@ describe('nombre real en el registro', () => {
     expect((await names(id)).first_name).toBe('Fatima');
   });
 
+  test('find pending by email (other city) shows the names', async () => {
+    const id = await signUp({ first_name: 'Fatima', last_name: 'Bennani' });
+    const rows = await db.as(coRabat, (q) => q<{ id: string; first_name: string; last_name: string }>(`select * from public.staff_find_pending_by_email($1)`, [`${id}@x.ma`]));
+    expect(rows).toEqual([expect.objectContaining({ id, first_name: 'Fatima', last_name: 'Bennani' })]);
+  });
+
   test('staff search by name', async () => {
     const id = await signUp({ first_name: 'Fatima', last_name: 'Bennani' });
     const rows = await db.as(coNador, (q) => q<{ id: string; first_name: string }>(`select * from public.staff_list_accounts(null, 'fati')`));

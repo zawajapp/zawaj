@@ -4,6 +4,8 @@ import sharp from 'sharp';
 export const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
 const MAX_SIDE = 1600;
 const ALLOWED = new Set(['jpeg', 'png', 'webp']);
+// A small file can decode into a gigantic picture; refuse anything above 40 megapixels.
+const MAX_PIXELS = 40_000_000;
 
 export class PhotoError extends Error {
   constructor(public code: 'format' | 'size') {
@@ -17,14 +19,15 @@ export class PhotoError extends Error {
  */
 export async function processUpload(input: Buffer): Promise<{ data: Buffer; width: number; height: number }> {
   if (input.byteLength > MAX_UPLOAD_BYTES) throw new PhotoError('size');
-  let format: string | undefined;
+  let meta: sharp.Metadata;
   try {
-    format = (await sharp(input).metadata()).format;
+    meta = await sharp(input).metadata();
   } catch {
     throw new PhotoError('format');
   }
-  if (!format || !ALLOWED.has(format)) throw new PhotoError('format');
-  const { data, info } = await sharp(input)
+  if (!meta.format || !ALLOWED.has(meta.format)) throw new PhotoError('format');
+  if ((meta.width ?? 0) * (meta.height ?? 0) > MAX_PIXELS) throw new PhotoError('size');
+  const { data, info } = await sharp(input, { limitInputPixels: MAX_PIXELS })
     .rotate()
     .resize(MAX_SIDE, MAX_SIDE, { fit: 'inside', withoutEnlargement: true })
     .webp({ quality: 82 })

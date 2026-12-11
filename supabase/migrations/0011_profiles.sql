@@ -87,6 +87,14 @@ begin
         new.review_status := 'in_review';
         new.submitted_at := now();
       end if;
+      -- Lo que el equipo está revisando no puede cambiar a sus espaldas: hay que volver a enviarlo.
+      if old.review_status = 'in_review' and (
+        new.display_name is distinct from old.display_name
+        or new.sex is distinct from old.sex
+        or new.birth_date is distinct from old.birth_date
+      ) then
+        new.review_status := 'draft';
+      end if;
     end if;
   end if;
   new.display_name := btrim(new.display_name);
@@ -120,14 +128,19 @@ end $$;
 create trigger photos_guard before insert or update on public.photos
   for each row execute function public.photos_guard();
 
--- Añadir o quitar fotos de un perfil aprobado lo devuelve a revisión.
+-- Añadir o quitar fotos:
+--  * de un perfil aprobado lo devuelve a revisión (o a borrador si quedan menos de 5);
+--  * de un perfil en revisión lo devuelve a borrador: el equipo no aprueba fotos que no ha visto.
 create function public.photos_changed() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare
   owner uuid := coalesce(new.user_id, old.user_id);
+  n int := (select count(*) from public.photos where user_id = owner);
 begin
-  update public.profiles set review_status = 'in_review', submitted_at = now()
-   where user_id = owner and review_status = 'approved';
+  update public.profiles
+     set review_status = case when review_status = 'approved' and n >= 5 then 'in_review'::public.profile_review else 'draft'::public.profile_review end,
+         submitted_at = case when review_status = 'approved' and n >= 5 then now() else submitted_at end
+   where user_id = owner and review_status in ('approved', 'in_review');
   return null;
 end $$;
 
@@ -238,6 +251,9 @@ begin
     raise exception 'not_in_review';
   end if;
   if approve then
+    if (select count(*) from public.photos where user_id = target) not between 5 and 8 then
+      raise exception 'photos_required';
+    end if;
     update public.profiles
        set review_status = 'approved', approved_once = true, review_note = null,
            reviewed_by = auth.uid(), reviewed_at = now()

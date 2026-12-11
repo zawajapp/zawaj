@@ -22,6 +22,12 @@ describe('processUpload', () => {
   test('rejects oversize', async () => {
     expect(await errorCode(processUpload(Buffer.alloc(13 * 1024 * 1024, 1)))).toBe('size');
   });
+  test('rejects a small file that decodes to a huge picture', async () => {
+    const bomb = await sharp({ create: { width: 9000, height: 9000, channels: 3, background: '#000' } }).png({ compressionLevel: 9 }).toBuffer();
+    expect(bomb.byteLength).toBeLessThan(4 * 1024 * 1024);
+    expect(await errorCode(processUpload(bomb))).toBe('size');
+  });
+
   test('resizes and strips metadata', async () => {
     const input = await jpeg(3000, 2000);
     expect((await sharp(input).metadata()).exif).toBeDefined();

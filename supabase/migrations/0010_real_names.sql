@@ -94,6 +94,22 @@ begin
      order by a.created_at desc;
 end $$;
 
+-- Al encontrar por email una cuenta pendiente de otro centro, el equipo también ve su nombre.
+drop function public.staff_find_pending_by_email(text);
+create function public.staff_find_pending_by_email(p_email text)
+returns table (id uuid, email text, first_name text, last_name text, city_id uuid, status public.account_status, created_at timestamptz)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  perform public.require_permission('generate_codes');
+  return query
+    select a.id, u.email::text, a.first_name, a.last_name, a.city_id, a.status, a.created_at
+      from public.accounts a join auth.users u on u.id = a.id
+     where a.role = 'user' and a.status = 'pending'
+       and lower(u.email) = lower(trim(coalesce(p_email, '')));
+end $$;
+revoke execute on function public.staff_find_pending_by_email(text) from public, anon;
+grant execute on function public.staff_find_pending_by_email(text) to authenticated;
+
 revoke execute on function public.staff_list_accounts(public.account_status, text) from public, anon;
 revoke execute on function public.staff_set_names(uuid, text, text) from public, anon;
 revoke execute on function public.clean_name(text), public.valid_name(text) from anon;

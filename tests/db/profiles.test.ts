@@ -192,11 +192,55 @@ describe('después de aprobar', () => {
     expect(await status(u)).toBe('in_review');
   });
 
-  test('deleting photos sends back to in_review and 4 cannot be resubmitted', async () => {
+  test('deleting photos below 5 sends back to draft and 4 cannot be resubmitted', async () => {
     const [first] = await db.query<{ id: string }>(`select id from photos where user_id = $1 order by position limit 1`, [u]);
     await db.as(u, (q) => q(`delete from photos where id = $1`, [first.id]));
-    expect(await status(u)).toBe('in_review');
+    expect(await status(u)).toBe('draft');
     expect(await errorOf(submit(u))).toMatch(/photos_required/);
+  });
+});
+
+describe('lo que revisa el equipo es lo que se aprueba', () => {
+  test('approval refuses fewer than 5 photos', async () => {
+    await readyToReview(u);
+    const [first] = await db.query<{ id: string }>(`select id from photos where user_id = $1 order by position limit 1`, [u]);
+    await db.query(`delete from photos where id = $1`, [first.id]);
+    await db.query(`update profiles set review_status = 'in_review' where user_id = $1`, [u]);
+    expect(await errorOf(approve(ca, u))).toMatch(/photos_required/);
+  });
+
+  test('approved profile dropping below 5 photos goes back to draft, not to the queue', async () => {
+    await readyToReview(u);
+    await approve(ca, u);
+    const [first] = await db.query<{ id: string }>(`select id from photos where user_id = $1 order by position limit 1`, [u]);
+    await db.as(u, (q) => q(`delete from photos where id = $1`, [first.id]));
+    expect(await status(u)).toBe('draft');
+    expect(await db.as(ca, (q) => q(`select * from staff_review_queue()`))).toEqual([]);
+  });
+
+  test('changing birth date while in review sends it back to draft', async () => {
+    await readyToReview(u);
+    await db.as(u, (q) => q(`update profiles set birth_date = '1990-01-01' where user_id = $1`, [u]));
+    expect(await status(u)).toBe('draft');
+    expect(await errorOf(approve(ca, u))).toMatch(/not_in_review/);
+  });
+
+  test('changing sex or display name while in review sends it back to draft', async () => {
+    await readyToReview(u);
+    await db.as(u, (q) => q(`update profiles set display_name = 'Autre' where user_id = $1`, [u]));
+    expect(await status(u)).toBe('draft');
+  });
+
+  test('adding or deleting a photo while in review sends it back to draft', async () => {
+    await readyToReview(u);
+    await addPhotos(u, 1);
+    expect(await status(u)).toBe('draft');
+  });
+
+  test('changing job while in review keeps it in review', async () => {
+    await readyToReview(u);
+    await db.as(u, (q) => q(`update profiles set job = 'Infirmière' where user_id = $1`, [u]));
+    expect(await status(u)).toBe('in_review');
   });
 });
 
