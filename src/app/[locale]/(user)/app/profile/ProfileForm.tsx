@@ -32,13 +32,14 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 type Props = {
+  whatsapp: string;
   profile: MyProfile | null;
   realName: string;
   photoCount: number;
   photos: React.ReactNode;
 };
 
-export function ProfileForm({ profile, realName, photoCount, photos }: Props) {
+export function ProfileForm({ profile, realName, photoCount, photos, whatsapp }: Props) {
   const t = useTranslations('member.profile');
   const [state, action, pending] = useActionState<ProfileState, FormData>(saveProfile, {});
   const locked = !!profile?.approved_once;
@@ -133,6 +134,13 @@ export function ProfileForm({ profile, realName, photoCount, photos }: Props) {
         <Label text={t('about')} optional={opt}>
           <textarea name="about" maxLength={500} rows={5} defaultValue={profile?.about ?? ''} className={`${input} resize-y`} aria-invalid={bad('about')} />
           <span className="mt-1 block text-xs text-ink-soft">{t('aboutHint')}</span>
+        </Label>
+      </Section>
+
+      <Section title={t('sections.contact')}>
+        <Label text={t('whatsapp')} optional={opt}>
+          <input name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" defaultValue={whatsapp} placeholder="+212 6…" className={`${input} text-start`} aria-invalid={bad('whatsapp')} />
+          <span className="mt-1 block text-xs text-ink-soft">{t('whatsappHint')}</span>
         </Label>
       </Section>
 

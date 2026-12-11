@@ -3,6 +3,7 @@ import { LangSwitch } from '@/components/LangSwitch';
 import { LogoMark } from '@/components/Logo';
 import { MemberNav, type MemberNavLabels } from '@/components/member/MemberNav';
 import { RefreshOnReturn } from '@/components/member/RefreshOnReturn';
+import { createServerClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,8 +13,11 @@ export default async function MemberLayout({ children, params }: { children: Rea
   setRequestLocale(locale);
   const t = await getTranslations('member.nav');
   const labels: MemberNavLabels = {
-    home: t('home'), profile: t('profile'), discover: t('discover'), messages: t('messages'), settings: t('settings'), soon: t('soon'),
+    home: t('home'), profile: t('profile'), discover: t('discover'), requests: t('requests'), messages: t('messages'), settings: t('settings'), soon: t('soon'),
   };
+  const supabase = await createServerClient();
+  const { data: pendingCount } = await supabase.rpc('pending_received_count');
+  const pending = typeof pendingCount === 'number' ? pendingCount : 0;
   return (
     <div className="min-h-dvh bg-plaster md:grid md:grid-cols-[16rem_1fr]">
       <aside className="sticky top-0 hidden h-dvh flex-col gap-8 bg-ink px-4 py-6 md:flex">
@@ -21,7 +25,7 @@ export default async function MemberLayout({ children, params }: { children: Rea
           <LogoMark className="h-9 w-10" animate={false} />
           <span className="font-display text-2xl text-plaster">Zawaj</span>
         </div>
-        <MemberNav labels={labels} variant="side" />
+        <MemberNav labels={labels} variant="side" pending={pending} />
       </aside>
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-mist/70 bg-plaster/90 px-4 backdrop-blur md:justify-end md:px-10">
@@ -33,7 +37,7 @@ export default async function MemberLayout({ children, params }: { children: Rea
         </header>
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-28 pt-6 md:px-10 md:pb-12 md:pt-10">{children}</main>
       </div>
-      <MemberNav labels={labels} variant="bottom" />
+      <MemberNav labels={labels} variant="bottom" pending={pending} />
       <RefreshOnReturn />
     </div>
   );

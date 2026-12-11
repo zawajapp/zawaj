@@ -26,10 +26,11 @@ export async function loadMe() {
   const supabase = await createServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
-  const [{ data: account }, { data: profile }, { data: photos }] = await Promise.all([
+  const [{ data: account }, { data: profile }, { data: photos }, { data: contact }] = await Promise.all([
     supabase.from('accounts').select('first_name, last_name, city_id').eq('id', user.id).maybeSingle(),
     supabase.from('profiles').select('*').eq('user_id', user.id).maybeSingle(),
     supabase.from('photos').select('id, position, is_main').eq('user_id', user.id).order('position'),
+    supabase.from('member_contacts').select('whatsapp').eq('user_id', user.id).maybeSingle(),
   ]);
   return {
     userId: user.id,
@@ -38,5 +39,6 @@ export async function loadMe() {
     cityId: (account?.city_id as string | null) ?? null,
     profile: (profile as MyProfile | null) ?? null,
     photos: (photos as MyPhoto[] | null) ?? [],
+    whatsapp: (contact?.whatsapp as string | null) ?? '',
   };
 }

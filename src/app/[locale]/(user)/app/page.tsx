@@ -27,10 +27,10 @@ export default async function MemberHome({ params }: { params: Promise<{ locale:
           <p className="mt-3 rounded-2xl bg-surface px-4 py-3 text-ink">{me.profile.review_note}</p>
         )}
         <Link
-          href="/app/profile"
+          href={state === 'approved' ? '/app/discover' : '/app/profile'}
           className="mt-6 inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-[0.95rem] font-medium text-plaster hover:bg-[#0c2622]"
         >
-          {t(`${state}.cta`)}
+          {state === 'approved' ? t('approved.discover') : t(`${state}.cta`)}
         </Link>
       </section>
       <p className="flex items-start gap-3 rounded-2xl border border-dashed border-mist px-5 py-4 text-sm text-ink-soft">

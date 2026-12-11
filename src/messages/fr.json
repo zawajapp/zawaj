@@ -263,7 +263,8 @@
       "discover": "Découvrir",
       "messages": "Messages",
       "settings": "Réglages",
-      "soon": "Bientôt"
+      "soon": "Bientôt",
+      "requests": "Demandes"
     },
     "home": {
       "hello": "Bonjour <name></name>",
@@ -290,7 +291,8 @@
       "approved": {
         "title": "Profil vérifié",
         "body": "Votre profil est prêt. Bientôt, vous pourrez découvrir les autres membres et échanger avec eux.",
-        "cta": "Voir mon profil"
+        "cta": "Voir mon profil",
+        "discover": "Découvrir les profils"
       },
       "next": "Prochainement : découvrir les profils et discuter en toute discrétion."
     },
@@ -308,7 +310,8 @@
         "you": "Vous",
         "family": "Situation familiale",
         "life": "Votre vie",
-        "photos": "Vos photos"
+        "photos": "Vos photos",
+        "contact": "Contact privé"
       },
       "optional": "facultatif",
       "displayName": "Nom affiché",
@@ -362,8 +365,12 @@
         "too_young": "Vous devez avoir au moins 18 ans.",
         "consent": "Cochez la case d’accord pour envoyer votre profil.",
         "locked_field": "Le sexe et la date de naissance ne peuvent plus être modifiés.",
-        "generic": "Une erreur est survenue. Réessayez."
-      }
+        "generic": "Une erreur est survenue. Réessayez.",
+        "whatsapp": "Ce numéro WhatsApp n’est pas valide (8 à 15 chiffres)."
+      },
+      "whatsapp": "Numéro WhatsApp",
+      "whatsappHint": "Personne ne le voit, même pas l’équipe. Il ne sera partagé que si vous et l’autre personne l’acceptez tous les deux, plus tard dans la conversation.",
+      "settingsLink": "Réglages"
     },
     "photos": {
       "lead": "Entre 5 et 8 photos récentes et réelles de vous, visage visible. Seule la photo principale (★) sera visible par tous ; l’album complet, seulement en cas d’intérêt mutuel.",
@@ -388,6 +395,76 @@
       "language": "Langue",
       "account": "Compte",
       "signOut": "Se déconnecter"
+    },
+    "discover": {
+      "title": "Découvrir",
+      "lead": "Des membres vérifiés par leur centre, qui cherchent eux aussi à se marier.",
+      "age": "Âge",
+      "from": "de",
+      "to": "à",
+      "city": "Ville",
+      "anyCity": "Toutes les villes",
+      "any": "Tous",
+      "apply": "Filtrer",
+      "reset": "Effacer",
+      "empty": "Personne ne correspond pour l’instant.",
+      "emptyHint": "Essayez d’élargir l’âge ou la ville.",
+      "more": "Voir plus",
+      "years": "{age} ans",
+      "notVisible": "Votre profil doit être vérifié par votre centre avant de pouvoir découvrir les autres membres.",
+      "goProfile": "Mon profil"
+    },
+    "member": {
+      "back": "Découvrir",
+      "years": "{age} ans",
+      "about": "À propos",
+      "details": "Informations",
+      "albumLocked": "Les autres photos s’ouvriront si vous vous intéressez l’un à l’autre.",
+      "ask": "Demander une présentation",
+      "askTitle": "Votre message",
+      "askHint": "Présentez-vous en quelques mots (20 à 300 caractères). Pas de numéro, de lien ni d’email : vous pourrez échanger vos contacts plus tard, si vous le souhaitez tous les deux.",
+      "send": "Envoyer",
+      "cancel": "Annuler",
+      "sent": "Demande envoyée",
+      "sentHint": "Vous serez prévenu ici de sa réponse.",
+      "withdraw": "Retirer ma demande",
+      "received": "Cette personne vous a écrit",
+      "seeRequest": "Voir sa demande",
+      "mutual": "Vous vous intéressez l’un à l’autre",
+      "mutualHint": "Vous voyez maintenant tout son album. La discussion arrive bientôt.",
+      "declined": "Pas pour le moment",
+      "declinedHint": "Cette personne n’a pas donné suite. Vous pourrez lui écrire à nouveau dans 30 jours.",
+      "errors": {
+        "message_length": "Le message doit faire entre 20 et 300 caractères.",
+        "message_contact": "Retirez le numéro, le lien ou l’email de votre message.",
+        "already_open": "Une demande est déjà en cours avec cette personne.",
+        "they_asked_you": "Cette personne vous a déjà écrit : regardez vos demandes reçues.",
+        "wait": "Vous pourrez lui écrire à nouveau 30 jours après sa réponse.",
+        "too_many_pending": "Vous avez déjà 5 demandes en attente. Attendez une réponse ou retirez-en une.",
+        "forbidden": "Ce profil n’est plus disponible.",
+        "not_pending": "Cette demande n’est plus en attente.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "requests": {
+      "title": "Demandes",
+      "received": "Reçues",
+      "sent": "Envoyées",
+      "mutual": "Intérêt mutuel",
+      "emptyReceived": "Aucune demande reçue pour l’instant.",
+      "emptySent": "Vous n’avez envoyé aucune demande.",
+      "emptyMutual": "Pas encore d’intérêt mutuel.",
+      "accept": "Accepter",
+      "decline": "Non merci",
+      "withdraw": "Retirer",
+      "view": "Voir le profil",
+      "status": {
+        "pending": "En attente",
+        "accepted": "Acceptée",
+        "declined": "N’a pas donné suite"
+      },
+      "declineConfirm": "Refuser poliment cette demande ? La personne verra seulement que vous n’avez pas donné suite.",
+      "unavailable": "Profil indisponible pour le moment"
     }
   }
 }

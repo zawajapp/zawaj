@@ -2,10 +2,11 @@
 import { revalidatePath } from 'next/cache';
 import { createServerClient } from '@/lib/supabase/server';
 import { ProfileInput } from '@/lib/profile/schema';
+import { normalizeWhatsapp } from '@/lib/intros/rules';
 
 export type ProfileState = {
   ok?: 'saved' | 'submitted';
-  error?: 'invalid' | 'photos_required' | 'too_young' | 'consent' | 'locked_field' | 'generic';
+  error?: 'invalid' | 'photos_required' | 'too_young' | 'consent' | 'locked_field' | 'whatsapp' | 'generic';
   fields?: string[];
 };
 
@@ -34,6 +35,9 @@ export async function saveProfile(_prev: ProfileState, form: FormData): Promise<
   const parsed = ProfileInput.safeParse(raw);
   if (!parsed.success) return { error: 'invalid', fields: [...new Set(parsed.error.issues.map((i) => String(i.path[0])))] };
   const p = parsed.data;
+  const rawPhone = String(form.get('whatsapp') ?? '').trim();
+  const whatsapp = rawPhone ? normalizeWhatsapp(rawPhone) : null;
+  if (rawPhone && !whatsapp) return { error: 'whatsapp', fields: ['whatsapp'] };
   const intent = form.get('intent') === 'submit' ? 'submit' : 'save';
   if (intent === 'submit' && !existing?.consent_at && form.get('consent') !== 'on') return { error: 'consent' };
 
@@ -54,6 +58,11 @@ export async function saveProfile(_prev: ProfileState, form: FormData): Promise<
     ? await supabase.from('profiles').update(row).eq('user_id', user.id)
     : await supabase.from('profiles').insert({ user_id: user.id, ...row });
   if (error) return { error: dbError(error.message) };
+  // The number lives in its own table that only its owner can read.
+  const { error: contactError } = await supabase
+    .from('member_contacts')
+    .upsert({ user_id: user.id, whatsapp, updated_at: new Date().toISOString() });
+  if (contactError) return { error: 'generic' };
 
   if (intent === 'submit') {
     const { error: submitError } = await supabase.rpc('submit_profile');

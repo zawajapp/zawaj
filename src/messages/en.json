@@ -263,7 +263,8 @@
       "discover": "Discover",
       "messages": "Messages",
       "settings": "Settings",
-      "soon": "Soon"
+      "soon": "Soon",
+      "requests": "Requests"
     },
     "home": {
       "hello": "Hello <name></name>",
@@ -290,7 +291,8 @@
       "approved": {
         "title": "Profile verified",
         "body": "Your profile is ready. Soon you’ll be able to discover other members and talk with them.",
-        "cta": "See my profile"
+        "cta": "See my profile",
+        "discover": "Discover profiles"
       },
       "next": "Coming soon: discover profiles and talk privately."
     },
@@ -308,7 +310,8 @@
         "you": "You",
         "family": "Family",
         "life": "Your life",
-        "photos": "Your photos"
+        "photos": "Your photos",
+        "contact": "Private contact"
       },
       "optional": "optional",
       "displayName": "Display name",
@@ -362,8 +365,12 @@
         "too_young": "You must be at least 18.",
         "consent": "Tick the agreement box to send your profile.",
         "locked_field": "Sex and date of birth can no longer be changed.",
-        "generic": "Something went wrong. Try again."
-      }
+        "generic": "Something went wrong. Try again.",
+        "whatsapp": "This WhatsApp number isn’t valid (8 to 15 digits)."
+      },
+      "whatsapp": "WhatsApp number",
+      "whatsappHint": "Nobody sees it, not even the team. It will only be shared if you and the other person both agree, later in the conversation.",
+      "settingsLink": "Settings"
     },
     "photos": {
       "lead": "Between 5 and 8 recent, real photos of you, face visible. Only the main photo (★) is visible to everyone; the full album only when the interest is mutual.",
@@ -388,6 +395,76 @@
       "language": "Language",
       "account": "Account",
       "signOut": "Sign out"
+    },
+    "discover": {
+      "title": "Discover",
+      "lead": "Members verified by their centre, who are also looking to marry.",
+      "age": "Age",
+      "from": "from",
+      "to": "to",
+      "city": "City",
+      "anyCity": "All cities",
+      "any": "Any",
+      "apply": "Filter",
+      "reset": "Clear",
+      "empty": "Nobody matches yet.",
+      "emptyHint": "Try a wider age range or another city.",
+      "more": "See more",
+      "years": "{age} years old",
+      "notVisible": "Your profile must be verified by your centre before you can discover other members.",
+      "goProfile": "My profile"
+    },
+    "member": {
+      "back": "Discover",
+      "years": "{age} years old",
+      "about": "About",
+      "details": "Details",
+      "albumLocked": "The other photos will open if you are both interested.",
+      "ask": "Ask for an introduction",
+      "askTitle": "Your message",
+      "askHint": "Introduce yourself in a few words (20 to 300 characters). No number, link or email: you can share contacts later if you both want to.",
+      "send": "Send",
+      "cancel": "Cancel",
+      "sent": "Request sent",
+      "sentHint": "You’ll see the answer here.",
+      "withdraw": "Withdraw my request",
+      "received": "This person wrote to you",
+      "seeRequest": "See the request",
+      "mutual": "You’re interested in each other",
+      "mutualHint": "You can now see the whole album. Messages are coming soon.",
+      "declined": "Not for now",
+      "declinedHint": "This person didn’t go further. You can write again in 30 days.",
+      "errors": {
+        "message_length": "The message must be 20 to 300 characters.",
+        "message_contact": "Remove the number, link or email from your message.",
+        "already_open": "There’s already a request with this person.",
+        "they_asked_you": "This person already wrote to you: check your received requests.",
+        "wait": "You can write again 30 days after their answer.",
+        "too_many_pending": "You already have 5 pending requests. Wait for an answer or withdraw one.",
+        "forbidden": "This profile is no longer available.",
+        "not_pending": "This request is no longer pending.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
+    "requests": {
+      "title": "Requests",
+      "received": "Received",
+      "sent": "Sent",
+      "mutual": "Mutual interest",
+      "emptyReceived": "No requests received yet.",
+      "emptySent": "You haven’t sent any requests.",
+      "emptyMutual": "No mutual interest yet.",
+      "accept": "Accept",
+      "decline": "No thanks",
+      "withdraw": "Withdraw",
+      "view": "View profile",
+      "status": {
+        "pending": "Pending",
+        "accepted": "Accepted",
+        "declined": "Didn’t go further"
+      },
+      "declineConfirm": "Politely decline this request? The person will only see that you didn’t go further.",
+      "unavailable": "Profile unavailable for now"
     }
   }
 }

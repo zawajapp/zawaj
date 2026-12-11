@@ -1,0 +1,116 @@
+'use client';
+import { useState, useTransition } from 'react';
+import { useTranslations } from 'next-intl';
+import { useRouter, Link } from '@/i18n/navigation';
+import { HeartHandshake, Hourglass, Send } from 'lucide-react';
+import { containsContact, INTRO_MAX, INTRO_MIN } from '@/lib/intros/rules';
+import { sendIntro, withdrawIntro, type IntroResult } from '../../intro-actions';
+
+type Relation = 'none' | 'sent' | 'received' | 'mutual' | 'declined_wait';
+
+/** Bottom bar of a member's page: what you can do depends on where the two of you stand. */
+export function IntroActions({ target, relation, introId }: { target: string; relation: Relation; introId: string | null }) {
+  const t = useTranslations('member.member');
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+
+  const run = (fn: () => Promise<IntroResult>) =>
+    start(async () => {
+      setError(null);
+      const res = await fn();
+      if (res.ok) {
+        setOpen(false);
+        router.refresh();
+      } else setError(t(`errors.${res.error}`));
+    });
+
+  const length = text.trim().length;
+  const localError =
+    length > 0 && containsContact(text) ? t('errors.message_contact') : length > INTRO_MAX ? t('errors.message_length') : null;
+
+  const bar = 'fixed inset-x-0 bottom-16 z-20 border-t border-mist bg-surface/95 px-4 py-3 backdrop-blur md:bottom-0 md:start-64';
+  const primary = 'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-5 font-medium text-plaster hover:bg-[#0c2622] disabled:opacity-50';
+
+  return (
+    <>
+      <div className={bar}>
+        <div className="mx-auto max-w-3xl">
+          {relation === 'none' && (
+            <button type="button" className={primary} onClick={() => setOpen(true)}>
+              <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+              {t('ask')}
+            </button>
+          )}
+          {relation === 'sent' && (
+            <div className="flex items-center gap-3">
+              <Hourglass className="h-5 w-5 shrink-0 text-saffron" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <p className="font-medium text-ink">{t('sent')}</p>
+                <p className="text-xs text-ink-soft">{t('sentHint')}</p>
+              </div>
+              {introId && (
+                <button type="button" disabled={pending} onClick={() => run(() => withdrawIntro(introId))} className="min-h-11 shrink-0 rounded-full border border-mist px-4 text-sm text-ink">
+                  {t('withdraw')}
+                </button>
+              )}
+            </div>
+          )}
+          {relation === 'received' && (
+            <Link href="/app/requests" className={primary}>{t('received')} · {t('seeRequest')}</Link>
+          )}
+          {relation === 'mutual' && (
+            <div className="flex items-center gap-3">
+              <HeartHandshake className="h-6 w-6 shrink-0 text-saffron" aria-hidden="true" />
+              <div>
+                <p className="font-medium text-ink">{t('mutual')}</p>
+                <p className="text-xs text-ink-soft">{t('mutualHint')}</p>
+              </div>
+            </div>
+          )}
+          {relation === 'declined_wait' && (
+            <div>
+              <p className="font-medium text-ink">{t('declined')}</p>
+              <p className="text-xs text-ink-soft">{t('declinedHint')}</p>
+            </div>
+          )}
+          {error && !open && <p role="alert" className="mt-2 text-sm text-henna">{error}</p>}
+        </div>
+      </div>
+
+      {open && (
+        <div className="fixed inset-0 z-40 flex items-end justify-center bg-ink/40 sm:items-center" onClick={() => setOpen(false)}>
+          <form
+            onClick={(e) => e.stopPropagation()}
+            action={() => run(() => sendIntro(target, text))}
+            className="sheet-in w-full max-w-lg space-y-3 rounded-t-3xl bg-surface p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-3xl"
+          >
+            <p className="font-display text-xl text-ink">{t('askTitle')}</p>
+            <textarea
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              rows={5}
+              maxLength={INTRO_MAX + 20}
+              autoFocus
+              dir="auto"
+              className="block w-full rounded-xl border border-mist bg-plaster/60 px-4 py-3 text-base text-ink focus:border-ink focus:outline-none"
+            />
+            <div className="flex justify-between gap-3 text-xs text-ink-soft">
+              <span>{t('askHint')}</span>
+              <span className={`shrink-0 tabular-nums ${length > INTRO_MAX ? 'text-henna' : ''}`}>{length}/{INTRO_MAX}</span>
+            </div>
+            {(localError || error) && <p role="alert" className="text-sm text-henna">{localError ?? error}</p>}
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => setOpen(false)} className="min-h-12 rounded-full border border-mist px-4 text-ink">{t('cancel')}</button>
+              <button disabled={pending || length < INTRO_MIN || !!localError} className="min-h-12 rounded-full bg-ink px-4 font-medium text-plaster disabled:opacity-40">
+                {t('send')}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </>
+  );
+}
