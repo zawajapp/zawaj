@@ -6,12 +6,12 @@ import { normalizeWhatsapp } from '@/lib/intros/rules';
 
 export type ProfileState = {
   ok?: 'saved' | 'submitted';
-  error?: 'invalid' | 'photos_required' | 'too_young' | 'consent' | 'locked_field' | 'whatsapp' | 'generic';
+  error?: 'invalid' | 'photos_required' | 'too_young' | 'consent' | 'locked_field' | 'whatsapp' | 'contact_in_profile' | 'generic';
   fields?: string[];
 };
 
 const dbError = (message: string): ProfileState['error'] => {
-  for (const code of ['photos_required', 'too_young', 'locked_field'] as const) if (message.includes(code)) return code;
+  for (const code of ['photos_required', 'too_young', 'locked_field', 'contact_in_profile'] as const) if (message.includes(code)) return code;
   return 'generic';
 };
 

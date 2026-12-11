@@ -45,12 +45,63 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- ¿El texto intenta pasar un teléfono, un enlace o un email?
+-- Las cifras árabes (٠-٩ y ۰-۹) cuentan como cifras, y cualquier cosa que no sea letra o cifra
+-- entre dos cifras (espacio, coma, guion bajo, asterisco…) se ignora al buscar un número.
 create function public.contact_like(t text) returns boolean
 language sql immutable set search_path = public as $$
-  select regexp_replace(coalesce(t, ''), '([0-9])[[:space:].()/-]+(?=[0-9])', '\1', 'g') ~ '[0-9]{6,}'
+  select regexp_replace(
+           translate(coalesce(t, ''), '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'),
+           '([0-9])[^[:alnum:]]+(?=[0-9])', '\1', 'g') ~ '[0-9]{6,}'
       or coalesce(t, '') ~* '(https?|www\.|@)'
       or coalesce(t, '') ~* '[[:alnum:]_]+\.(com|ma|net|org|fr|me|io|ly|co)([^[:alnum:]]|$)'
 $$;
+
+-- «Sobre mí», «Trabajo» y el nombre visible tampoco pueden llevar un contacto:
+-- los ve cualquier miembro antes de que se acepte una presentación.
+create or replace function public.profiles_guard() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  if public.is_direct_call() then
+    if public.contact_like(new.about) or public.contact_like(new.job) or public.contact_like(new.display_name) then
+      raise exception 'contact_in_profile';
+    end if;
+    if tg_op = 'INSERT' then
+      new.review_status := 'draft';
+      new.review_note := null;
+      new.submitted_at := null;
+      new.reviewed_by := null;
+      new.reviewed_at := null;
+      new.approved_once := false;
+      new.consent_at := null;
+    else
+      new.user_id := old.user_id;
+      new.review_status := old.review_status;
+      new.review_note := old.review_note;
+      new.submitted_at := old.submitted_at;
+      new.reviewed_by := old.reviewed_by;
+      new.reviewed_at := old.reviewed_at;
+      new.approved_once := old.approved_once;
+      new.consent_at := old.consent_at;
+      if old.approved_once and (new.sex is distinct from old.sex or new.birth_date is distinct from old.birth_date) then
+        raise exception 'locked_field';
+      end if;
+      if old.review_status = 'approved' and new.display_name is distinct from old.display_name then
+        new.review_status := 'in_review';
+        new.submitted_at := now();
+      end if;
+      if old.review_status = 'in_review' and (
+        new.display_name is distinct from old.display_name
+        or new.sex is distinct from old.sex
+        or new.birth_date is distinct from old.birth_date
+      ) then
+        new.review_status := 'draft';
+      end if;
+    end if;
+  end if;
+  new.display_name := btrim(new.display_name);
+  new.updated_at := now();
+  return new;
+end $$;
 
 create function public.is_mutual(a uuid, b uuid) returns boolean
 language sql stable security definer set search_path = public as $$
@@ -162,7 +213,7 @@ create function public.send_intro(target uuid, message text) returns uuid
 language plpgsql security definer set search_path = public as $$
 declare
   me uuid := auth.uid();
-  msg text := btrim(coalesce(message, ''));
+  msg text := regexp_replace(coalesce(message, ''), '^[[:space:]]+|[[:space:]]+$', '', 'g');
   new_id uuid;
 begin
   if not public.can_see_each_other(me, target) then
@@ -242,7 +293,8 @@ language plpgsql stable security definer set search_path = public as $$
 declare
   me uuid := auth.uid();
 begin
-  if not public.is_visible_member(me) then
+  -- Un miembro cuyo perfil vuelve a revisión sigue viendo y retirando sus solicitudes.
+  if not public.is_active_member(me) then
     raise exception 'forbidden' using errcode = '42501';
   end if;
   return query
@@ -251,8 +303,12 @@ begin
            i.status,
            case when i.from_id = me and i.status = 'declined' then null else i.message end,
            i.created_at,
-           o.user_id, public.member_name(o.user_id), public.age_of(o.birth_date), a.city_id,
-           (select ph.id from public.photos ph where ph.user_id = o.user_id and ph.is_main),
+           o.user_id,
+           -- De quien ya no está visible (desactivado, expulsado, en revisión) no se muestra nada.
+           case when public.is_visible_member(o.user_id) then public.member_name(o.user_id) end,
+           case when public.is_visible_member(o.user_id) then public.age_of(o.birth_date) end,
+           case when public.is_visible_member(o.user_id) then a.city_id end,
+           case when public.is_visible_member(o.user_id) then (select ph.id from public.photos ph where ph.user_id = o.user_id and ph.is_main) end,
            public.is_visible_member(o.user_id)
       from public.intros i
       join public.profiles o on o.user_id = case when i.from_id = me then i.to_id else i.from_id end
@@ -297,3 +353,5 @@ grant execute on function
   public.answer_intro(uuid, boolean), public.withdraw_intro(uuid), public.my_intros(), public.pending_received_count(),
   public.contact_like(text), public.age_of(date)
 to authenticated;
+
+revoke execute on function public.profiles_guard() from public, anon, authenticated;

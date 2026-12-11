@@ -366,7 +366,8 @@
         "consent": "Cochez la case d’accord pour envoyer votre profil.",
         "locked_field": "Le sexe et la date de naissance ne peuvent plus être modifiés.",
         "generic": "Une erreur est survenue. Réessayez.",
-        "whatsapp": "Ce numéro WhatsApp n’est pas valide (8 à 15 chiffres)."
+        "whatsapp": "Ce numéro WhatsApp n’est pas valide (8 à 15 chiffres).",
+        "contact_in_profile": "Pas de numéro, de lien ni d’email dans votre nom, votre travail ou « À propos de moi »."
       },
       "whatsapp": "Numéro WhatsApp",
       "whatsappHint": "Personne ne le voit, même pas l’équipe. Il ne sera partagé que si vous et l’autre personne l’acceptez tous les deux, plus tard dans la conversation.",

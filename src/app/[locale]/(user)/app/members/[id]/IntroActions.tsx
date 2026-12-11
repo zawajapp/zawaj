@@ -31,7 +31,7 @@ export function IntroActions({ target, relation, introId }: { target: string; re
   const localError =
     length > 0 && containsContact(text) ? t('errors.message_contact') : length > INTRO_MAX ? t('errors.message_length') : null;
 
-  const bar = 'fixed inset-x-0 bottom-16 z-20 border-t border-mist bg-surface/95 px-4 py-3 backdrop-blur md:bottom-0 md:start-64';
+  const bar = 'fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-mist bg-surface/95 px-4 py-3 backdrop-blur md:bottom-0 md:start-64';
   const primary = 'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-5 font-medium text-plaster hover:bg-[#0c2622] disabled:opacity-50';
 
   return (

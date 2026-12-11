@@ -5,7 +5,11 @@ export const INTRO_MAX = 300;
 
 /** True when the text tries to pass a phone number, a link or an email. */
 export function containsContact(text: string): boolean {
-  const joined = text.replace(/([0-9])[\s.()/-]+(?=[0-9])/g, '$1');
+  // Arabic digits count as digits; anything that isn't a letter or digit between two digits is ignored.
+  const latin = text
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+  const joined = latin.replace(/([0-9])[^\p{L}\p{N}]+(?=[0-9])/gu, '$1');
   return (
     /[0-9]{6,}/.test(joined) ||
     /(https?|www\.|@)/i.test(text) ||

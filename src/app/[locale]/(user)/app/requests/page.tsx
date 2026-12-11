@@ -7,7 +7,7 @@ import { RequestActions } from './RequestActions';
 
 type Row = {
   id: string; direction: 'sent' | 'received'; status: 'pending' | 'accepted' | 'declined'; message: string | null; created_at: string;
-  other_id: string; other_name: string; other_age: number; other_city: string; other_main_photo: string | null; other_visible: boolean;
+  other_id: string; other_name: string | null; other_age: number | null; other_city: string | null; other_main_photo: string | null; other_visible: boolean;
 };
 type Tab = 'received' | 'sent' | 'mutual';
 
@@ -74,13 +74,18 @@ export default async function Requests({ params, searchParams }: { params: Promi
                   <div className="h-24 w-20 shrink-0 rounded-xl bg-mist" />
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium text-ink"><bdi>{r.other_name}</bdi></p>
-                  <p className="truncate text-sm text-ink-soft">{td('years', { age: r.other_age })} · {city(r.other_city)}</p>
+                  {r.other_visible ? (
+                    <>
+                      <p className="truncate font-medium text-ink"><bdi>{r.other_name}</bdi></p>
+                      <p className="truncate text-sm text-ink-soft">{td('years', { age: r.other_age ?? 0 })} · {city(r.other_city ?? '')}</p>
+                    </>
+                  ) : (
+                    <p className="font-medium text-ink-soft">{t('unavailable')}</p>
+                  )}
                   <p className="mt-1 text-xs text-ink-soft">
                     {fmt.format(new Date(r.created_at))}
                     {tab === 'sent' && <> · {t(`status.${r.status}`)}</>}
                   </p>
-                  {!r.other_visible && <p className="mt-1 text-xs text-henna">{t('unavailable')}</p>}
                 </div>
               </div>
               {r.message && (
@@ -92,7 +97,10 @@ export default async function Requests({ params, searchParams }: { params: Promi
                     {t('view')}
                   </Link>
                 )}
-                <RequestActions id={r.id} mode={tab === 'received' ? 'answer' : tab === 'sent' && r.status === 'pending' ? 'withdraw' : 'none'} />
+                <RequestActions
+                  id={r.id}
+                  mode={tab === 'received' ? (r.other_visible ? 'answer' : 'none') : tab === 'sent' && r.status === 'pending' ? 'withdraw' : 'none'}
+                />
               </div>
             </li>
           ))}

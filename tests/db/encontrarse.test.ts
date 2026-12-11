@@ -230,9 +230,33 @@ describe('contacto oculto', () => {
 
 describe('contact_like agrees with the browser rules', () => {
   test('same samples', async () => {
-    const refused = ['Appelle moi au 06 12 34 56 78 stp merci', 'mon numero 0.6.1.2.3.4.5.6 je t attends', '+212-612-345-678', 'ecris moi sur wa.me/212600000000 merci beaucoup', 'mon email x@y.ma pour parler tranquillement', 'regarde www.site.com pour mieux me connaitre', 'regarde monsite.ma pour mieux me connaitre', 'HTTP://exemple'];
+    const refused = ['06,12,34,56,78', '06_12_34_56_78', '06*12*34*56*78', '06|12|34|56|78', '٠٦١٢٣٤٥٦٧٨', '06\u00a012\u00a034\u00a056\u00a078', 'Appelle moi au 06 12 34 56 78 stp merci', 'mon numero 0.6.1.2.3.4.5.6 je t attends', '+212-612-345-678', 'ecris moi sur wa.me/212600000000 merci beaucoup', 'mon email x@y.ma pour parler tranquillement', 'regarde www.site.com pour mieux me connaitre', 'regarde monsite.ma pour mieux me connaitre', 'HTTP://exemple'];
     const accepted = ['Bonjour, je suis né en 1990, j’ai 35 ans et je cherche une personne sérieuse.', 'مرحبا، أبحث عن شخص جاد للزواج إن شاء الله', 'J’habite à Nador depuis 2015. Je travaille dans l’enseignement.'];
     for (const t of refused) expect((await db.query<{ c: boolean }>(`select contact_like($1) as c`, [t]))[0].c, t).toBe(true);
     for (const t of accepted) expect((await db.query<{ c: boolean }>(`select contact_like($1) as c`, [t]))[0].c, t).toBe(false);
+  });
+});
+
+describe('arreglos de la revisión', () => {
+  test('about and job cannot carry contact details', async () => {
+    expect(await errorOf(db.as(f1, (q) => q(`update profiles set about = 'WhatsApp 0612345678' where user_id = $1`, [f1])))).toMatch(/contact_in_profile/);
+    expect(await errorOf(db.as(f1, (q) => q(`update profiles set job = 'insta x@y.ma' where user_id = $1`, [f1])))).toMatch(/contact_in_profile/);
+    await db.as(f1, (q) => q(`update profiles set about = 'Je suis née en 1990, j’aime la lecture.' where user_id = $1`, [f1]));
+  });
+
+  test('my_intros hides people who are no longer visible', async () => {
+    const id = await send(f1, m2);
+    await answer(m2, id, false);
+    await db.query(`update accounts set status = 'deactivated' where id = $1`, [m2]);
+    const [row] = await db.as(f1, (q) => q<{ other_name: string | null; other_age: number | null; other_city: string | null; other_main_photo: string | null; other_visible: boolean }>(`select * from my_intros()`));
+    expect(row).toMatchObject({ other_name: null, other_age: null, other_city: null, other_main_photo: null, other_visible: false });
+  });
+
+  test('a member back in review still sees and withdraws their intros', async () => {
+    const id = await send(f1, m2);
+    await db.query(`update profiles set review_status = 'in_review' where user_id = $1`, [f1]);
+    const rows = await db.as(f1, (q) => q(`select * from my_intros()`));
+    expect(rows).toHaveLength(1);
+    await db.as(f1, (q) => q(`select withdraw_intro($1)`, [id]));
   });
 });

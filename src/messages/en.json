@@ -366,7 +366,8 @@
         "consent": "Tick the agreement box to send your profile.",
         "locked_field": "Sex and date of birth can no longer be changed.",
         "generic": "Something went wrong. Try again.",
-        "whatsapp": "This WhatsApp number isn’t valid (8 to 15 digits)."
+        "whatsapp": "This WhatsApp number isn’t valid (8 to 15 digits).",
+        "contact_in_profile": "No number, link or email in your name, work or “About me”."
       },
       "whatsapp": "WhatsApp number",
       "whatsappHint": "Nobody sees it, not even the team. It will only be shared if you and the other person both agree, later in the conversation.",
