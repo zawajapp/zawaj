@@ -35,67 +35,69 @@ export function IntroActions({ target, relation, introId, conversationId }: { ta
   const localError =
     length > 0 && containsContact(text) ? t('errors.message_contact') : length > INTRO_MAX ? t('errors.message_length') : null;
 
+  const floating = relation === 'none' || relation === 'sent' || relation === 'received' || (relation === 'mutual' && !!conversationId);
   const bar = 'fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-mist bg-surface/95 px-4 py-3 backdrop-blur md:bottom-0 md:start-64';
   const primary = 'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-5 font-medium text-plaster hover:bg-[#0c2622] disabled:opacity-50';
 
   return (
     <>
-      <div className={bar}>
-        <div className="mx-auto max-w-3xl">
-          {relation === 'none' && (
-            <button type="button" className={primary} onClick={() => setOpen(true)}>
-              <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
-              {t('ask')}
-            </button>
-          )}
-          {relation === 'sent' && (
-            <div className="flex items-center gap-3">
-              <Hourglass className="h-5 w-5 shrink-0 text-saffron" aria-hidden="true" />
-              <div className="min-w-0 flex-1">
-                <p className="font-medium text-ink">{t('sent')}</p>
-                <p className="text-xs text-ink-soft">{t('sentHint')}</p>
+      {/* Only an action floats over the profile; information stays in the page so it never hides the album. */}
+      {floating && (
+        <div className={bar}>
+          <div className="mx-auto max-w-3xl">
+            {relation === 'none' && (
+              <button type="button" className={primary} onClick={() => setOpen(true)}>
+                <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+                {t('ask')}
+              </button>
+            )}
+            {relation === 'sent' && (
+              <div className="flex items-center gap-3">
+                <Hourglass className="h-5 w-5 shrink-0 text-saffron" aria-hidden="true" />
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium text-ink">{t('sent')}</p>
+                  <p className="text-xs text-ink-soft">{t('sentHint')}</p>
+                </div>
+                {introId && (
+                  <button type="button" disabled={pending} onClick={() => run(() => withdrawIntro(introId))} className="min-h-11 shrink-0 rounded-full border border-mist px-4 text-sm text-ink">
+                    {t('withdraw')}
+                  </button>
+                )}
               </div>
-              {introId && (
-                <button type="button" disabled={pending} onClick={() => run(() => withdrawIntro(introId))} className="min-h-11 shrink-0 rounded-full border border-mist px-4 text-sm text-ink">
-                  {t('withdraw')}
-                </button>
-              )}
-            </div>
-          )}
-          {relation === 'received' && (
-            <Link href="/app/requests" className={primary}>{t('received')} · {t('seeRequest')}</Link>
-          )}
-          {relation === 'mutual' && (
-            <div className="flex items-center gap-3">
-              <HeartHandshake className="h-6 w-6 shrink-0 text-saffron" aria-hidden="true" />
-              <div className="min-w-0 flex-1">
-                <p className="font-medium text-ink">{t('mutual')}</p>
-                <p className="text-xs text-ink-soft">{t('mutualHint')}</p>
-              </div>
-              {conversationId && (
-                <Link href={`/app/messages/${conversationId}`} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-plaster">
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  {tc('write')}
-                </Link>
-              )}
-            </div>
-          )}
-          {relation === 'ended_wait' && (
-            <div>
-              <p className="font-medium text-ink">{t('endedWait')}</p>
-              <p className="text-xs text-ink-soft">{t('endedWaitHint')}</p>
-            </div>
-          )}
-          {relation === 'declined_wait' && (
-            <div>
-              <p className="font-medium text-ink">{t('declined')}</p>
-              <p className="text-xs text-ink-soft">{t('declinedHint')}</p>
-            </div>
-          )}
-          {error && !open && <p role="alert" className="mt-2 text-sm text-henna">{error}</p>}
-          {notice && <p role="status" className="mt-2 text-sm text-ink">{notice}</p>}
+            )}
+            {relation === 'received' && (
+              <Link href="/app/requests" className={primary}>{t('received')} · {t('seeRequest')}</Link>
+            )}
+            {relation === 'mutual' && conversationId && (
+              <Link href={`/app/messages/${conversationId}`} className={primary}>
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                {tc('write')}
+              </Link>
+            )}
+            {error && !open && <p role="alert" className="mt-2 text-sm text-henna">{error}</p>}
+            {notice && <p role="status" className="mt-2 text-sm text-ink">{notice}</p>}
+          </div>
         </div>
-      </div>
+      )}
+      {!floating && (error || notice) && (
+        <p role={error ? 'alert' : 'status'} className={`text-sm ${error ? 'text-henna' : 'text-ink'}`}>{error ?? notice}</p>
+      )}
+
+      {relation === 'mutual' && (
+        <div className="flex items-center gap-3 rounded-2xl border border-saffron/40 bg-saffron/10 px-4 py-3">
+          <HeartHandshake className="h-6 w-6 shrink-0 text-saffron" aria-hidden="true" />
+          <div className="min-w-0 flex-1">
+            <p className="font-medium text-ink">{t('mutual')}</p>
+            <p className="text-sm text-ink-soft">{t('mutualHint')}</p>
+          </div>
+        </div>
+      )}
+      {(relation === 'ended_wait' || relation === 'declined_wait') && (
+        <div className="rounded-2xl bg-surface px-4 py-3">
+          <p className="font-medium text-ink">{relation === 'ended_wait' ? t('endedWait') : t('declined')}</p>
+          <p className="text-sm text-ink-soft">{relation === 'ended_wait' ? t('endedWaitHint') : t('declinedHint')}</p>
+        </div>
+      )}
 
       <div className="flex justify-center">
         <button type="button" onClick={() => setReporting(true)} className="inline-flex min-h-11 items-center gap-2 px-4 text-sm text-ink-soft hover:text-henna">
