@@ -422,3 +422,75 @@ grant execute on function public.marriage_partners(uuid), public.mark_married(uu
   public.staff_marriage_info(uuid) to authenticated;
 revoke execute on function public.marriage_stats() from public;
 grant execute on function public.marriage_stats() to anon, authenticated;
+
+-- Borrar la cuenta ---------------------------------------------------------------------
+-- Todo lo del miembro se va en cascada desde auth.users. Las denuncias contra él se quedan,
+-- sin la persona, para el equipo de la ciudad en la que estaba.
+alter table public.reports add column reported_city uuid references public.cities (id);
+update public.reports r set reported_city = a.city_id from public.accounts a where a.id = r.reported_id;
+alter table public.reports alter column reported_id drop not null;
+alter table public.reports drop constraint reports_reported_id_fkey;
+alter table public.reports add constraint reports_reported_id_fkey
+  foreign key (reported_id) references public.accounts (id) on delete set null;
+
+create function public.reports_set_city() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  new.reported_city := (select city_id from public.accounts where id = new.reported_id);
+  return new;
+end $$;
+create trigger reports_set_city before insert on public.reports
+  for each row execute function public.reports_set_city();
+
+create function public.report_in_my_scope(city uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.my_role() in ('admin', 'super_admin') or (public.my_role() = 'coadmin' and city = public.my_city())
+$$;
+
+drop function public.staff_list_reports(text);
+create function public.staff_list_reports(p_status text default 'open')
+returns table (
+  id uuid, reported_id uuid, reported_first text, reported_last text, reported_city uuid,
+  reason text, note text, snapshot jsonb, status text, created_at timestamptz, closed_note text
+)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  perform public.require_permission('view_reports');
+  return query
+    select r.id, a.id, a.first_name, a.last_name, r.reported_city, r.reason, r.note, r.snapshot, r.status, r.created_at, r.closed_note
+      from public.reports r
+      left join public.accounts a on a.id = r.reported_id
+     where public.report_in_my_scope(r.reported_city) and (p_status is null or r.status = p_status)
+     order by r.created_at desc;
+end $$;
+
+create or replace function public.open_reports_count() returns int
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.has_permission('view_reports') then
+    return 0;
+  end if;
+  return (select count(*)::int from public.reports r where r.status = 'open' and public.report_in_my_scope(r.reported_city));
+end $$;
+
+create or replace function public.close_report(report uuid, p_note text) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  r public.reports;
+begin
+  perform public.require_permission('view_reports');
+  select * into r from public.reports where id = report and status = 'open';
+  if not found or not public.report_in_my_scope(r.reported_city) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  if char_length(btrim(coalesce(p_note, ''))) < 3 then
+    raise exception 'note_required';
+  end if;
+  update public.reports set status = 'closed', closed_by = auth.uid(), closed_note = btrim(p_note), closed_at = now()
+   where id = report;
+  perform public.log_action('close_report', r.reported_id, '{}'::jsonb);
+end $$;
+
+revoke execute on function public.reports_set_city(), public.report_in_my_scope(uuid) from public, anon, authenticated;
+revoke execute on function public.staff_list_reports(text) from public, anon;
+grant execute on function public.staff_list_reports(text) to authenticated;

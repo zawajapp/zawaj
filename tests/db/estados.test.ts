@@ -258,3 +258,46 @@ describe('bodas', () => {
     expect(rows.map((r) => r.di)).toEqual([null, null]);
   });
 });
+
+describe('borrar la cuenta', () => {
+  const count = async (sql: string, id: string) => Number((await db.query<{ n: number }>(sql, [id]))[0].n);
+
+  test('deleting a member erases all of it, both sides', async () => {
+    const fm = await mutual(f, m);
+    await db.as(f, (q) => q(`insert into member_contacts (user_id, whatsapp) values ($1, '+212600000000')`, [f]));
+    await send(f, fm, 'Bonjour Karim');
+    await send(m, fm, 'Bonjour Fatima');
+    await db.as(f, (q) => q(`select share_contact($1, true)`, [fm]));
+    await db.query(`delete from auth.users where id = $1`, [f]);
+    for (const table of ['accounts where id', 'profiles where user_id', 'photos where user_id', 'member_contacts where user_id']) {
+      expect(await count(`select count(*) as n from ${table} = $1`, f)).toBe(0);
+    }
+    expect(await count(`select count(*) as n from intros where from_id = $1 or to_id = $1`, f)).toBe(0);
+    expect(await count(`select count(*) as n from messages where intro_id = $1`, fm)).toBe(0);
+    expect(await count(`select count(*) as n from chat_reads where intro_id = $1`, fm)).toBe(0);
+    expect(await count(`select count(*) as n from contact_shares where intro_id = $1`, fm)).toBe(0);
+    expect(await db.as(m, (q) => q(`select * from my_conversations()`))).toEqual([]);
+  });
+
+  test('reports against a deleted member stay for the city team', async () => {
+    const fm = await mutual(f, m);
+    await db.as(m, (q) => q(`select report_member($1, $2, 'fake', null, '{}')`, [f, fm]));
+    await db.query(`delete from auth.users where id = $1`, [f]);
+    const rows = await db.as(ca, (q) => q<{ id: string; reported_id: string | null }>(`select * from staff_list_reports('open')`));
+    expect(rows.length).toBe(1);
+    expect(rows[0].reported_id).toBeNull();
+    const [{ n }] = await db.as(ca, (q) => q<{ n: number }>(`select open_reports_count() as n`));
+    expect(Number(n)).toBe(1);
+    expect(await db.as(caRabat, (q) => q(`select * from staff_list_reports('open')`))).toEqual([]);
+    await db.as(ca, (q) => q(`select close_report($1, 'Compte supprimé')`, [rows[0].id]));
+    expect(await db.as(ca, (q) => q(`select * from staff_list_reports('open')`))).toEqual([]);
+  });
+
+  test('marriage count survives deletion', async () => {
+    await mutual(f, m);
+    await db.as(ca, (q) => q(`select mark_married($1, $2)`, [f, m]));
+    await db.query(`delete from auth.users where id = $1`, [f]);
+    const rows = await db.as(null, (q) => q<{ n: number }>(`select * from marriage_stats()`));
+    expect(rows.map((r) => Number(r.n))).toEqual([1]);
+  });
+});
