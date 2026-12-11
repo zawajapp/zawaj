@@ -37,6 +37,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           items: [
             { href: '/admin/cities', label: t('nav.cities'), icon: 'centres' as const },
             ...(ctx.role === 'super_admin' ? [{ href: '/admin/permissions', label: t('nav.permissions'), icon: 'permissions' as const }] : []),
+            ...(ctx.role === 'super_admin' ? [{ href: '/admin/settings', label: t('nav.settings'), icon: 'settings' as const }] : []),
           ],
         }]
       : []),

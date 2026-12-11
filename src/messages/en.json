@@ -80,7 +80,8 @@
       "audit": "History",
       "security": "Security",
       "review": "To check",
-      "reports": "Reports"
+      "reports": "Reports",
+      "settings": "Settings"
     },
     "roles": {
       "coadmin": "CoAdmin",
@@ -210,7 +211,8 @@
         "upsert_city": "City saved",
         "review_profile": "Profile approved or returned",
         "set_names": "Name corrected",
-        "close_report": "Report closed"
+        "close_report": "Report closed",
+        "set_setting": "Setting changed"
       }
     },
     "groups": {
@@ -299,6 +301,45 @@
         "not_married": "This member is not marked as married.",
         "forbidden": "You are not allowed to do this.",
         "generic": "Something went wrong."
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "lead": "The rules you can change at any time. Every change is noted in the history.",
+      "save": "Save",
+      "saved": "Saved.",
+      "range": "Between {min} and {max}.",
+      "errors": {
+        "out_of_range": "Choose a value between {min} and {max}.",
+        "forbidden": "Only the Super Admin can change settings.",
+        "generic": "Saving failed. Try again."
+      },
+      "keys": {
+        "end_wait_hours": {
+          "label": "Wait after a conversation ends",
+          "hint": "Time before the two people can send each other a request again.",
+          "unit": "hours"
+        },
+        "messages_per_minute": {
+          "label": "Messages per minute",
+          "hint": "Most messages one person can send in a minute, to curb abuse.",
+          "unit": "messages"
+        },
+        "inactive_days": {
+          "label": "Days before becoming inactive",
+          "hint": "With no visit in this time, the profile no longer shows in Discover.",
+          "unit": "days"
+        },
+        "declined_wait_days": {
+          "label": "Wait after a decline",
+          "hint": "Time before someone can send a new request to a person who declined.",
+          "unit": "days"
+        },
+        "max_pending": {
+          "label": "Most pending requests",
+          "hint": "How many requests a member can have waiting at the same time.",
+          "unit": "requests"
+        }
       }
     }
   },

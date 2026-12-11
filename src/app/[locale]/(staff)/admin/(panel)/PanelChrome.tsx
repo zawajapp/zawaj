@@ -1,13 +1,13 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { BadgeCheck, Flag, History, KeyRound, Landmark, Menu, ShieldCheck, UserCog, Users, X, type LucideIcon } from 'lucide-react';
+import { BadgeCheck, Flag, History, KeyRound, Landmark, Menu, ShieldCheck, SlidersHorizontal, UserCog, Users, X, type LucideIcon } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { LangSwitch } from '@/components/LangSwitch';
 import { LogoMark } from '@/components/Logo';
 
 export type NavGroup = {
   label: string;
-  items: { href: string; label: string; icon: 'users' | 'review' | 'reports' | 'team' | 'centres' | 'permissions' | 'history' | 'security'; badge?: number }[];
+  items: { href: string; label: string; icon: 'users' | 'review' | 'reports' | 'team' | 'centres' | 'permissions' | 'history' | 'security' | 'settings'; badge?: number }[];
 };
 
 const ICONS: Record<NavGroup['items'][number]['icon'], LucideIcon> = {
@@ -19,6 +19,7 @@ const ICONS: Record<NavGroup['items'][number]['icon'], LucideIcon> = {
   permissions: KeyRound,
   history: History,
   security: ShieldCheck,
+  settings: SlidersHorizontal,
 };
 
 type Props = {

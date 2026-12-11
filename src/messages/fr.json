@@ -80,7 +80,8 @@
       "audit": "Historique",
       "security": "Sécurité",
       "review": "À vérifier",
-      "reports": "Signalements"
+      "reports": "Signalements",
+      "settings": "Réglages"
     },
     "roles": {
       "coadmin": "CoAdmin",
@@ -210,7 +211,8 @@
         "upsert_city": "Ville enregistrée",
         "review_profile": "Profil vérifié ou renvoyé",
         "set_names": "Nom corrigé",
-        "close_report": "Signalement classé"
+        "close_report": "Signalement classé",
+        "set_setting": "Réglage modifié"
       }
     },
     "groups": {
@@ -299,6 +301,45 @@
         "not_married": "Ce membre n’est pas marqué comme marié.",
         "forbidden": "Vous n’avez pas le droit de faire cela.",
         "generic": "Une erreur est survenue."
+      }
+    },
+    "settings": {
+      "title": "Réglages",
+      "lead": "Les règles que vous pouvez changer à tout moment. Chaque changement est noté dans l’historique.",
+      "save": "Enregistrer",
+      "saved": "Enregistré.",
+      "range": "Entre {min} et {max}.",
+      "errors": {
+        "out_of_range": "Choisissez une valeur entre {min} et {max}.",
+        "forbidden": "Seul le Super Admin peut changer les réglages.",
+        "generic": "L’enregistrement a échoué. Réessayez."
+      },
+      "keys": {
+        "end_wait_hours": {
+          "label": "Attente après la fin d’une conversation",
+          "hint": "Délai avant que les deux personnes puissent se renvoyer une demande.",
+          "unit": "heures"
+        },
+        "messages_per_minute": {
+          "label": "Messages par minute",
+          "hint": "Maximum de messages qu’une personne peut envoyer en une minute, pour freiner les abus.",
+          "unit": "messages"
+        },
+        "inactive_days": {
+          "label": "Jours avant de passer inactif",
+          "hint": "Sans visite pendant ce temps, le profil n’apparaît plus dans Découvrir.",
+          "unit": "jours"
+        },
+        "declined_wait_days": {
+          "label": "Attente après un refus",
+          "hint": "Délai avant de pouvoir renvoyer une demande à quelqu’un qui a refusé.",
+          "unit": "jours"
+        },
+        "max_pending": {
+          "label": "Demandes en attente au maximum",
+          "hint": "Nombre de demandes qu’un membre peut avoir en attente en même temps.",
+          "unit": "demandes"
+        }
       }
     }
   },

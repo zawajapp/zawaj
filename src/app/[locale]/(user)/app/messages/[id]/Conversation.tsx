@@ -8,6 +8,7 @@ import { containsContact } from '@/lib/intros/rules';
 import { endConversation, pollConversation, sendMessage, setDating, shareContact, stopDating, type ChatMessage, type ChatResult, type ChatState } from '../../chat-actions';
 import { ReportSheet } from '../../ReportSheet';
 import { useRuleParams } from '@/components/SettingsContext';
+import { createBrowserClient } from '@/lib/supabase/browser';
 
 const POLL_MS = 5000;
 
@@ -26,6 +27,31 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
   const [pending, start] = useTransition();
   const bottom = useRef<HTMLDivElement>(null);
   const last = messages.at(-1)?.created_at ?? null;
+
+  // Instant: the database announces each new message on this conversation's private channel
+  // (no text in the notice); we then fetch it like the poll does. The poll below stays as a fallback.
+  const lastRef = useRef(last);
+  lastRef.current = last;
+  useEffect(() => {
+    const supabase = createBrowserClient();
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+    let cancelled = false;
+    const fetchNew = async () => {
+      const res = await pollConversation(intro, lastRef.current).catch(() => null);
+      if (!res || cancelled) return;
+      if (res.state) setState(res.state);
+      if (res.messages.length) setMessages((m) => [...m, ...res.messages.filter((n) => !m.some((x) => x.id === n.id))]);
+    };
+    (async () => {
+      await supabase.realtime.setAuth();
+      if (cancelled) return;
+      channel = supabase.channel(`chat:${intro}`, { config: { private: true } }).on('broadcast', { event: 'new' }, () => void fetchNew()).subscribe();
+    })().catch(() => undefined);
+    return () => {
+      cancelled = true;
+      if (channel) void supabase.removeChannel(channel);
+    };
+  }, [intro]);
 
   // Every few seconds: new messages and the latest state (shared contacts, ended…).
   useEffect(() => {
