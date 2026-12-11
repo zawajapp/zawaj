@@ -1,6 +1,7 @@
 'use client';
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { useRuleParams } from '@/components/SettingsContext';
 import { useRouter, Link } from '@/i18n/navigation';
 import { Flag, HeartHandshake, Hourglass, MessageCircle, Send } from 'lucide-react';
 import { containsContact, INTRO_MAX, INTRO_MIN } from '@/lib/intros/rules';
@@ -14,6 +15,7 @@ export function IntroActions({ target, relation, introId, conversationId, dating
   target: string; relation: Relation; introId: string | null; conversationId: string | null; dating?: boolean; meDating?: boolean;
 }) {
   const t = useTranslations('member.member');
+  const rules = useRuleParams();
   const tc = useTranslations('member.chat');
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -30,7 +32,7 @@ export function IntroActions({ target, relation, introId, conversationId, dating
       if (res.ok) {
         setOpen(false);
         router.refresh();
-      } else setError(t(`errors.${res.error}`));
+      } else setError(t(`errors.${res.error}`, rules));
     });
 
   const length = text.trim().length;
@@ -104,7 +106,7 @@ export function IntroActions({ target, relation, introId, conversationId, dating
       {(relation === 'ended_wait' || relation === 'declined_wait') && (
         <div className="rounded-2xl bg-surface px-4 py-3">
           <p className="font-medium text-ink">{relation === 'ended_wait' ? t('endedWait') : t('declined')}</p>
-          <p className="text-sm text-ink-soft">{relation === 'ended_wait' ? t('endedWaitHint') : t('declinedHint')}</p>
+          <p className="text-sm text-ink-soft">{relation === 'ended_wait' ? t('endedWaitHint', rules) : t('declinedHint', rules)}</p>
         </div>
       )}
 

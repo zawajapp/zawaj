@@ -7,11 +7,13 @@ import { ProtectedImage } from '@/components/ProtectedImage';
 import { containsContact } from '@/lib/intros/rules';
 import { endConversation, pollConversation, sendMessage, setDating, shareContact, stopDating, type ChatMessage, type ChatResult, type ChatState } from '../../chat-actions';
 import { ReportSheet } from '../../ReportSheet';
+import { useRuleParams } from '@/components/SettingsContext';
 
 const POLL_MS = 5000;
 
 export function Conversation({ intro, initialState, initialMessages }: { intro: string; initialState: ChatState; initialMessages: ChatMessage[] }) {
   const t = useTranslations('member.chat');
+  const rules = useRuleParams();
   const locale = useLocale();
   const router = useRouter();
   const [state, setState] = useState(initialState);
@@ -212,7 +214,7 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
               {t('report')}
             </button>
             {state.status === 'accepted' && (
-              <button type="button" disabled={pending} onClick={() => confirm(t('endConfirm')) && act(() => endConversation(intro))}
+              <button type="button" disabled={pending} onClick={() => confirm(t('endConfirm', rules)) && act(() => endConversation(intro))}
                 className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-start text-henna hover:bg-plaster">
                 <LogOut className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
                 {t('end')}

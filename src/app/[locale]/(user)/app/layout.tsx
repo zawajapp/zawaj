@@ -4,6 +4,8 @@ import { LogoMark } from '@/components/Logo';
 import { MemberNav, type MemberNavLabels } from '@/components/member/MemberNav';
 import { RefreshOnReturn } from '@/components/member/RefreshOnReturn';
 import { WatermarkProvider } from '@/components/WatermarkLabel';
+import { SettingsProvider } from '@/components/SettingsContext';
+import { DEFAULT_SETTINGS, type PublicSettings } from '@/lib/settings/limits';
 import { watermarkLabel } from '@/lib/photos/label';
 import { viewerCode } from '@/lib/photos/watermark';
 import { createServerClient } from '@/lib/supabase/server';
@@ -20,18 +22,20 @@ export default async function MemberLayout({ children, params }: { children: Rea
   };
   const supabase = await createServerClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const [{ data: pendingCount }, { data: unreadCount }, , { data: profile }, { data: account }] = await Promise.all([
+  const [{ data: pendingCount }, { data: unreadCount }, , { data: profile }, { data: account }, { data: rules }] = await Promise.all([
     supabase.rpc('pending_received_count'),
     supabase.rpc('unread_count'),
     supabase.rpc('touch_seen'),
     supabase.from('profiles').select('display_name').eq('user_id', user?.id ?? '').maybeSingle(),
     supabase.from('accounts').select('first_name').eq('id', user?.id ?? '').maybeSingle(),
+    supabase.rpc('public_settings'),
   ]);
   const label = watermarkLabel((profile?.display_name as string | null) ?? (account?.first_name as string | null) ?? null, viewerCode(user?.id ?? ''));
   const pending = typeof pendingCount === 'number' ? pendingCount : 0;
   const unread = typeof unreadCount === 'number' ? unreadCount : 0;
   return (
     <WatermarkProvider label={label}>
+    <SettingsProvider settings={{ ...DEFAULT_SETTINGS, ...((rules as Partial<PublicSettings> | null) ?? {}) }}>
     <div className="min-h-dvh bg-plaster md:grid md:grid-cols-[16rem_1fr]">
       <aside className="sticky top-0 hidden h-dvh flex-col gap-8 bg-ink px-4 py-6 md:flex">
         <div className="flex items-center gap-3 px-2">
@@ -53,6 +57,7 @@ export default async function MemberLayout({ children, params }: { children: Rea
       <MemberNav labels={labels} variant="bottom" pending={pending} unread={unread} />
       <RefreshOnReturn />
     </div>
+    </SettingsProvider>
     </WatermarkProvider>
   );
 }

@@ -1,12 +1,14 @@
 'use client';
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { useRuleParams } from '@/components/SettingsContext';
 import { useRouter } from '@/i18n/navigation';
 import { answerIntro, withdrawIntro, type IntroResult } from '../intro-actions';
 
 export function RequestActions({ id, mode }: { id: string; mode: 'answer' | 'withdraw' | 'none' }) {
   const t = useTranslations('member.requests');
   const te = useTranslations('member.member');
+  const rules = useRuleParams();
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -17,7 +19,7 @@ export function RequestActions({ id, mode }: { id: string; mode: 'answer' | 'wit
       setError(null);
       const res = await fn();
       if (res.ok) router.refresh();
-      else setError(te(`errors.${res.error}`));
+      else setError(te(`errors.${res.error}`, rules));
     });
 
   return (
