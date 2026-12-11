@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LangSwitch } from '@/components/LangSwitch';
 import { LogoMark } from '@/components/Logo';
 import { MemberNav, type MemberNavLabels } from '@/components/member/MemberNav';
+import { RefreshOnReturn } from '@/components/member/RefreshOnReturn';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,6 +34,7 @@ export default async function MemberLayout({ children, params }: { children: Rea
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-28 pt-6 md:px-10 md:pb-12 md:pt-10">{children}</main>
       </div>
       <MemberNav labels={labels} variant="bottom" />
+      <RefreshOnReturn />
     </div>
   );
 }
