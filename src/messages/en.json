@@ -95,12 +95,14 @@
         "all": "All",
         "pending": "To activate",
         "active": "Active",
-        "deactivated": "Deactivated"
+        "deactivated": "Deactivated",
+        "married": "Married"
       },
       "status": {
         "pending": "No code yet",
         "active": "Active",
-        "deactivated": "Deactivated"
+        "deactivated": "Deactivated",
+        "married": "Married"
       },
       "cols": {
         "email": "Email",
@@ -275,9 +277,29 @@
         "note_required": "Write a note (at least 3 characters).",
         "forbidden": "You can’t handle this report.",
         "generic": "Something went wrong."
-      }
+      },
+      "deleted": "Deleted account"
     },
-    "watermark": "Zawaj team"
+    "watermark": "Zawaj team",
+    "marriage": {
+      "title": "Marriage",
+      "hint": "Once the couple has confirmed it to you, choose the person and mark the marriage. Both accounts will be closed, not deleted.",
+      "partner": "Choose the person",
+      "mark": "Mark as married",
+      "markConfirm": "Mark as married with {name}? Both accounts will be closed.",
+      "noPartners": "This member has no mutual interest with anyone yet.",
+      "married": "Married",
+      "marriedWith": "Married to {name}",
+      "undo": "Undo the marriage",
+      "undoConfirm": "Undo this marriage? Both accounts will be active again.",
+      "errors": {
+        "not_partner": "This person has no mutual interest with this member.",
+        "already_married": "One of them is already marked as married.",
+        "not_married": "This member is not marked as married.",
+        "forbidden": "You are not allowed to do this.",
+        "generic": "Something went wrong."
+      }
+    }
   },
   "newPassword": {
     "title": "Choose your password",

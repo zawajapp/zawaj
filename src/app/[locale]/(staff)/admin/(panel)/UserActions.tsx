@@ -3,7 +3,7 @@ import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { banAccount, generateCode, setNames, setUserStatus, type ActionResult } from './actions';
 
-type Props = { id: string; status: 'pending' | 'active' | 'deactivated'; canGenerate: boolean; canToggle: boolean; firstName?: string; lastName?: string; extra?: React.ReactNode };
+type Props = { id: string; status: 'pending' | 'active' | 'deactivated' | 'married'; canGenerate: boolean; canToggle: boolean; firstName?: string; lastName?: string; extra?: React.ReactNode };
 
 const btn = 'rounded-full border border-mist px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-ink disabled:opacity-50';
 
@@ -44,7 +44,7 @@ export function UserActions({ id, status, canGenerate, canToggle, firstName, las
       {canToggle && firstName !== undefined && (
         <button className={btn} disabled={pending} onClick={() => setEditNames(true)}>{t('editNames')}</button>
       )}
-      {status !== 'pending' && canToggle && (
+      {status !== 'pending' && status !== 'married' && canToggle && (
         <button
           className={`${btn} text-henna hover:border-henna`}
           disabled={pending}

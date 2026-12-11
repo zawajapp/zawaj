@@ -1,6 +1,7 @@
 'use server';
 import { revalidatePath } from 'next/cache';
 import { createServerClient } from '@/lib/supabase/server';
+import { marriageFail, type MarriageResult } from '@/lib/admin/marriage-errors';
 
 export type ActionResult = { ok: true; code?: string } | { ok: false; error: 'other_city' | 'forbidden' | 'names' | 'generic' };
 
@@ -40,5 +41,21 @@ export async function setNames(target: string, first: string, last: string): Pro
   const { error } = await supabase.rpc('staff_set_names', { target, p_first: first, p_last: last });
   if (error) return fail(error.message);
   revalidatePath('/[locale]/admin', 'page');
+  return { ok: true };
+}
+
+export async function markMarried(member: string, partner: string): Promise<MarriageResult> {
+  const supabase = await createServerClient();
+  const { error } = await supabase.rpc('mark_married', { member, partner });
+  if (error) return marriageFail(error.message);
+  revalidatePath('/[locale]/admin', 'layout');
+  return { ok: true };
+}
+
+export async function unmarkMarried(member: string): Promise<MarriageResult> {
+  const supabase = await createServerClient();
+  const { error } = await supabase.rpc('unmark_married', { member });
+  if (error) return marriageFail(error.message);
+  revalidatePath('/[locale]/admin', 'layout');
   return { ok: true };
 }

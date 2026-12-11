@@ -5,7 +5,7 @@ import { getStaffContext, cityName } from '@/lib/auth/staff';
 import { Search } from 'lucide-react';
 import { UserActions } from './UserActions';
 
-const FILTERS = ['all', 'pending', 'active', 'deactivated'] as const;
+const FILTERS = ['all', 'pending', 'active', 'deactivated', 'married'] as const;
 type Filter = (typeof FILTERS)[number];
 
 export default async function UsersPage({
@@ -26,7 +26,7 @@ export default async function UsersPage({
   const ctx = await getStaffContext();
   const supabase = await createServerClient();
   const { data: rows } = await supabase.rpc('staff_list_accounts', { p_status: filter === 'all' ? null : filter, p_search: q });
-  type Row = { id: string; email: string; first_name?: string | null; last_name?: string | null; profile_status?: string | null; city_id: string; status: 'pending' | 'active' | 'deactivated'; created_at: string };
+  type Row = { id: string; email: string; first_name?: string | null; last_name?: string | null; profile_status?: string | null; city_id: string; status: 'pending' | 'active' | 'deactivated' | 'married'; created_at: string };
   let users = (rows ?? []) as Row[];
   // Someone at the centre who signed up with the wrong city: an exact email finds their waiting account anywhere.
   let elsewhere = false;
@@ -94,6 +94,8 @@ export default async function UsersPage({
                       ? 'rounded-full bg-saffron/20 px-3 py-1 text-xs text-ink'
                       : u.status === 'active'
                         ? 'rounded-full bg-ink/10 px-3 py-1 text-xs text-ink'
+                        : u.status === 'married'
+                          ? 'rounded-full bg-saffron/30 px-3 py-1 text-xs text-ink'
                         : 'rounded-full bg-henna/10 px-3 py-1 text-xs text-henna'
                   }
                 >

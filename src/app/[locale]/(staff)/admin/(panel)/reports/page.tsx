@@ -6,7 +6,7 @@ import { createServerClient } from '@/lib/supabase/server';
 import { CloseReport } from './CloseReport';
 
 type Report = {
-  id: string; reported_id: string; reported_first: string | null; reported_last: string | null; reported_city: string | null;
+  id: string; reported_id: string | null; reported_first: string | null; reported_last: string | null; reported_city: string | null;
   reason: string; note: string | null; snapshot: { at: string; from: 'reporter' | 'reported'; body: string }[];
   status: 'open' | 'closed'; created_at: string; closed_note: string | null;
 };
@@ -45,7 +45,7 @@ export default async function Reports({ params, searchParams }: { params: Promis
             <li key={r.id} className="overflow-hidden rounded-3xl border border-mist bg-surface">
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-mist px-5 py-4">
                 <div className="min-w-0">
-                  <p className="font-medium text-ink"><bdi>{r.reported_first} {r.reported_last}</bdi></p>
+                  <p className="font-medium text-ink">{r.reported_id ? <bdi>{r.reported_first} {r.reported_last}</bdi> : t('deleted')}</p>
                   <p className="text-sm text-ink-soft">{cityName(ctx.cities.find((c) => c.id === r.reported_city), loc)} · {fmt.format(new Date(r.created_at))}</p>
                 </div>
                 <span className="rounded-full bg-henna/10 px-3 py-1 text-xs font-medium text-henna">{tr(`reasons.${r.reason as 'other'}`)}</span>
@@ -80,7 +80,9 @@ export default async function Reports({ params, searchParams }: { params: Promis
                 )}
               </div>
               <div className="flex flex-wrap justify-end gap-2 border-t border-mist px-5 py-3">
+                {r.reported_id && (
                 <Link href={`/admin?status=all&q=${encodeURIComponent(r.reported_first ?? '')}`} className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-4 text-sm text-ink">{t('member')}</Link>
+                )}
                 {r.status === 'open' && <CloseReport id={r.id} />}
               </div>
             </li>

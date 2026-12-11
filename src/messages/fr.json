@@ -95,12 +95,14 @@
         "all": "Tous",
         "pending": "À activer",
         "active": "Actifs",
-        "deactivated": "Désactivés"
+        "deactivated": "Désactivés",
+        "married": "Mariés"
       },
       "status": {
         "pending": "Sans code",
         "active": "Actif",
-        "deactivated": "Désactivé"
+        "deactivated": "Désactivé",
+        "married": "Marié(e)"
       },
       "cols": {
         "email": "Email",
@@ -275,9 +277,29 @@
         "note_required": "Écrivez une note (3 caractères minimum).",
         "forbidden": "Vous ne pouvez pas traiter ce signalement.",
         "generic": "Une erreur est survenue."
-      }
+      },
+      "deleted": "Compte supprimé"
     },
-    "watermark": "Équipe Zawaj"
+    "watermark": "Équipe Zawaj",
+    "marriage": {
+      "title": "Mariage",
+      "hint": "Quand le couple vous l’a confirmé, choisissez la personne et marquez le mariage. Les deux comptes seront fermés, pas supprimés.",
+      "partner": "Choisir la personne",
+      "mark": "Marquer comme mariés",
+      "markConfirm": "Marquer comme mariés avec {name} ? Les deux comptes seront fermés.",
+      "noPartners": "Ce membre n’a d’intérêt mutuel avec personne pour l’instant.",
+      "married": "Marié(e)",
+      "marriedWith": "Marié(e) avec {name}",
+      "undo": "Annuler le mariage",
+      "undoConfirm": "Annuler ce mariage ? Les deux comptes redeviendront actifs.",
+      "errors": {
+        "not_partner": "Cette personne n’a pas d’intérêt mutuel avec ce membre.",
+        "already_married": "L’un des deux est déjà marqué comme marié.",
+        "not_married": "Ce membre n’est pas marqué comme marié.",
+        "forbidden": "Vous n’avez pas le droit de faire cela.",
+        "generic": "Une erreur est survenue."
+      }
+    }
   },
   "newPassword": {
     "title": "Choisissez votre mot de passe",

@@ -6,6 +6,7 @@ import { ProtectedImage } from '@/components/ProtectedImage';
 import { cityName, getStaffContext } from '@/lib/auth/staff';
 import { ageFrom } from '@/lib/profile/schema';
 import { createServerClient } from '@/lib/supabase/server';
+import { MarriageActions } from './MarriageActions';
 import { ReviewActions } from '../ReviewActions';
 
 type Detail = {
@@ -28,6 +29,10 @@ export default async function ReviewDetail({ params }: { params: Promise<{ local
   const supabase = await createServerClient();
   const { data, error } = await supabase.rpc('staff_get_profile', { target: id });
   if (error || !data) notFound();
+  const { data: marriageData } = await supabase.rpc('staff_marriage_info', { member: id });
+  const marriage = marriageData as { status: string; partner_name: string | null; can_mark: boolean; can_undo: boolean } | null;
+  const { data: partnerData } = marriage?.can_mark ? await supabase.rpc('marriage_partners', { member: id }) : { data: [] };
+  const partners = (partnerData ?? []) as { user_id: string; name: string }[];
   const p = data as Detail;
   const opt = (v: string | null, ns: string) => (v ? tp(`${ns}.${v}` as 'sexOptions.male') : t('none'));
   const facts: [string, string][] = [
@@ -91,6 +96,7 @@ export default async function ReviewDetail({ params }: { params: Promise<{ local
         </div>
       )}
 
+      {marriage && <MarriageActions member={p.user_id} info={marriage} partners={partners} />}
       {p.review_status === 'in_review' && <ReviewActions id={p.user_id} />}
     </div>
   );
