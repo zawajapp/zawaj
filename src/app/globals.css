@@ -49,19 +49,110 @@ img {
   outline-offset: 2px;
 }
 
-/* The doorway: a horseshoe arch, wider than it is tall at the top. */
+/* ── The night ─────────────────────────────────────────────── */
+.night {
+  background: radial-gradient(120% 80% at 50% 0%, #15423b 0%, #0b2a26 45%, #071d1a 100%);
+}
+
+/* Aurora: three slow, blurred lights drifting over the sky. */
+.aurora {
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  filter: blur(80px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.aurora span {
+  position: absolute;
+  border-radius: 9999px;
+}
+.aurora-a { width: 50vmax; height: 34vmax; left: 8%; top: 2%; background: #c98a2b; opacity: 0.75; }
+.aurora-b { width: 45vmax; height: 45vmax; right: 0; top: 10%; background: #2a8f7c; }
+.aurora-c { width: 46vmax; height: 32vmax; left: 22%; bottom: 0; background: #a34a60; opacity: 0.6; }
+
+/* Zellige lattice. */
+.zellige {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #eef1ec;
+  stroke-opacity: 0.06;
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+.zellige rect {
+  stroke-dasharray: 210;
+  stroke-dashoffset: 0;
+}
+
+/* The doorway: a horseshoe arch, lit from inside. */
 .arch {
   border-radius: 50% 50% 1.25rem 1.25rem / 11rem 11rem 1.25rem 1.25rem;
 }
+.portal-glow {
+  position: absolute;
+  inset: -1.5rem;
+  border-radius: 50% 50% 2rem 2rem / 13rem 13rem 2rem 2rem;
+  background: radial-gradient(65% 55% at 50% 35%, rgba(240, 190, 90, 0.7), rgba(217, 162, 58, 0) 72%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+/* Two carved doors that part on arrival; at rest they are already open. */
+.doors {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(238, 241, 236, 0.05) 0 2px, transparent 2px 22px),
+    linear-gradient(180deg, #164a42, #0e3530);
+}
+.door-start { inset-inline-start: 0; border-inline-end: 2px solid rgba(217, 162, 58, 0.6); }
+.door-end { inset-inline-end: 0; border-inline-start: 2px solid rgba(217, 162, 58, 0.6); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .doorway-in {
-    animation: doorway-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .aurora-a { animation: drift-a 14s ease-in-out infinite alternate; }
+  .aurora-b { animation: drift-b 18s ease-in-out infinite alternate; }
+  .aurora-c { animation: drift-c 16s ease-in-out infinite alternate; }
+  @keyframes drift-a { to { transform: translate(12vmax, 6vmax) scale(1.15); } }
+  @keyframes drift-b { to { transform: translate(-10vmax, 8vmax) scale(0.9); } }
+  @keyframes drift-c { to { transform: translate(-6vmax, -8vmax) scale(1.2); } }
+
+  .zellige rect { animation: draw 2.2s cubic-bezier(0.6, 0, 0.2, 1) both; }
+  @keyframes draw { from { stroke-dashoffset: 210; } }
+
+  .portal { animation: portal-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes portal-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+
+  .portal-glow { animation: glow 6s ease-in-out 1.4s infinite alternate; }
+  @keyframes glow { from { opacity: 0.65; } to { opacity: 1; } }
+
+  .door { animation: door-open 1.1s cubic-bezier(0.7, 0, 0.2, 1) 0.45s both; }
+  .door-start { --dir: -1; }
+  .door-end { --dir: 1; }
+  [dir='rtl'] .door-start { --dir: 1; }
+  [dir='rtl'] .door-end { --dir: -1; }
+  @keyframes door-open {
+    from { opacity: 1; transform: translateX(0); }
+    70% { opacity: 1; }
+    to { opacity: 0; transform: translateX(calc(var(--dir) * 102%)); }
   }
-  @keyframes doorway-in {
-    from {
-      opacity: 0;
-      transform: translateY(14px) scale(0.985);
-    }
-  }
+
+  .star-emblem { animation: star-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s both; }
+  @keyframes star-in { from { opacity: 0; transform: rotate(-90deg) scale(0.4); } }
+
+  .rise { animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(1.25s + var(--i, 0) * 140ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 }

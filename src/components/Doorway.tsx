@@ -2,24 +2,66 @@ import { getTranslations } from 'next-intl/server';
 import { LangSwitch } from './LangSwitch';
 import { Star } from './Star';
 
-/** Shell for every entry screen: the form sits inside a riad doorway. */
+/** A zellige lattice of eight-pointed stars; it draws itself once when the page opens. */
+function Zellige() {
+  const stars = [];
+  for (let row = 0; row < 7; row++) {
+    for (let col = 0; col < 7; col++) {
+      const cx = col * 120 + (row % 2 ? 60 : 0);
+      const cy = row * 104;
+      stars.push(
+        <g key={`${row}-${col}`} transform={`translate(${cx} ${cy})`}>
+          <rect x="-26" y="-26" width="52" height="52" />
+          <rect x="-26" y="-26" width="52" height="52" transform="rotate(45)" />
+        </g>,
+      );
+    }
+  }
+  return (
+    <svg className="zellige" viewBox="-60 -60 840 740" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      {stars}
+    </svg>
+  );
+}
+
+/**
+ * Shell for every entry screen: a lit riad doorway in a Moroccan night.
+ * One orchestrated arrival: the lattice draws, the doors part, the form rises.
+ */
 export async function Doorway({ title, lead, children }: { title: string; lead?: string; children: React.ReactNode }) {
   const t = await getTranslations('app');
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="flex items-center justify-between px-5 py-4 sm:px-8">
-        <span className="font-display text-2xl text-ink">{t('name')}</span>
-        <LangSwitch />
+    <div className="night relative isolate flex min-h-dvh flex-col overflow-hidden">
+      <div className="aurora" aria-hidden="true">
+        <span className="aurora-a" />
+        <span className="aurora-b" />
+        <span className="aurora-c" />
+      </div>
+      <Zellige />
+
+      <header className="relative z-10 flex items-center justify-between px-5 py-4 sm:px-8">
+        <span className="font-display text-2xl text-plaster">{t('name')}</span>
+        <LangSwitch tone="dark" />
       </header>
-      <main className="flex flex-1 items-start justify-center px-4 pb-12 pt-6 sm:items-center">
-        <section className="doorway-in arch relative w-full max-w-[27rem] border-[7px] border-ink bg-surface px-7 pb-8 pt-24 shadow-[0_30px_60px_-30px_rgba(18,53,47,0.55)] sm:px-10">
-          <div>
-            <Star className="absolute left-1/2 top-9 h-10 w-10 -translate-x-1/2 text-saffron" />
-            <h1 className="text-center font-display text-[2rem] leading-tight text-ink">{title}</h1>
-            {lead && <p className="mx-auto mt-3 max-w-[22rem] text-center text-[0.95rem] leading-relaxed text-ink-soft">{lead}</p>}
-            <div className="mt-8">{children}</div>
-          </div>
-        </section>
+
+      <main className="relative z-10 flex flex-1 items-start justify-center px-4 pb-14 pt-4 sm:items-center sm:pt-6">
+        <div className="portal relative w-full max-w-[27rem]">
+          <div className="portal-glow" aria-hidden="true" />
+          <section className="arch relative overflow-hidden border-[3px] border-saffron/80 bg-surface shadow-[0_0_70px_8px_rgba(217,162,58,0.35)] px-7 pb-8 pt-24 sm:px-10">
+            <div className="doors" aria-hidden="true">
+              <span className="door door-start" />
+              <span className="door door-end" />
+            </div>
+            <Star className="star-emblem absolute left-1/2 top-9 h-10 w-10 -translate-x-1/2 text-saffron" />
+            <div className="rise" style={{ ['--i' as string]: 0 }}>
+              <h1 className="text-center font-display text-[2rem] leading-tight text-ink">{title}</h1>
+              {lead && <p className="mx-auto mt-3 max-w-[22rem] text-center text-[0.95rem] leading-relaxed text-ink-soft">{lead}</p>}
+            </div>
+            <div className="rise mt-8" style={{ ['--i' as string]: 1 }}>
+              {children}
+            </div>
+          </section>
+        </div>
       </main>
     </div>
   );
