@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { loadMe } from '@/lib/profile/load';
 import { createServerClient } from '@/lib/supabase/server';
 import { DatingCard } from './DatingCard';
+import { toneClass } from '@/lib/profile/tone';
 import { ProfileForm } from './ProfileForm';
 import { PhotoManager } from './PhotoManager';
 
@@ -25,9 +26,12 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   const status = me.profile?.review_status ?? 'draft';
 
   return (
-    <div className="space-y-6">
+    <div className={`page-in space-y-6 ${toneClass(me.profile?.sex ?? null)}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-3xl text-ink md:text-4xl">{t('title')}</h1>
+        <h1 className="font-display text-3xl text-ink md:text-4xl">
+          {t('title')}
+          <span className="mt-1.5 block h-1 w-12 rounded-full bg-(--tone,var(--color-saffron))" aria-hidden="true" />
+        </h1>
         <div className="flex items-center gap-2">
           <span className={`rounded-full px-3 py-1 text-xs font-medium ${CHIP[status]}`}>{t(`status.${status}`)}</span>
           <Link href="/app/settings" aria-label={t('settingsLink')} className="grid h-11 w-11 place-items-center rounded-full text-ink-soft hover:bg-surface hover:text-ink md:hidden">

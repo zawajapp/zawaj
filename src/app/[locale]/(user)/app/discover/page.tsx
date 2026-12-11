@@ -2,6 +2,8 @@ import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server';
 import { SearchX } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ProtectedImage } from '@/components/ProtectedImage';
+import { getMySex } from '@/lib/profile/my-sex';
+import { otherSex, toneClass } from '@/lib/profile/tone';
 import { cityName, type City } from '@/lib/auth/staff';
 import { createServerClient } from '@/lib/supabase/server';
 import { DiscoverFilters } from './DiscoverFilters';
@@ -18,6 +20,7 @@ export default async function Discover({ params, searchParams }: { params: Promi
   const loc = await getLocale();
   const sp = await searchParams;
   const supabase = await createServerClient();
+  const tone = toneClass(otherSex(await getMySex(supabase)));
   const { data: cities } = await supabase.from('cities').select('*').eq('active', true).order('name_fr');
   const { data, error } = await supabase.rpc('discover_members', {
     p_min_age: toAge(sp.min),
@@ -57,18 +60,19 @@ export default async function Discover({ params, searchParams }: { params: Promi
           <p className="text-sm">{t('emptyHint')}</p>
         </div>
       ) : (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {cards.map((c) => (
-            <li key={c.user_id}>
-              <Link href={`/app/members/${c.user_id}`} className="group block overflow-hidden rounded-2xl border border-mist bg-surface transition-colors hover:border-ink/40">
+        <ul className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${tone}`}>
+          {cards.map((c, i) => (
+            <li key={c.user_id} className="card-in" style={{ '--i': i } as React.CSSProperties}>
+              <Link href={`/app/members/${c.user_id}`} className="lift group block overflow-hidden rounded-2xl border border-mist bg-surface hover:border-(--tone)">
                 {c.main_photo ? (
-                  <ProtectedImage src={`/api/photo/${c.main_photo}`} alt="" className="aspect-[3/4] w-full bg-mist" />
+                  <div className="lift-img overflow-hidden"><ProtectedImage src={`/api/photo/${c.main_photo}`} alt="" className="aspect-[3/4] w-full bg-mist" /></div>
                 ) : (
                   <div className="aspect-[3/4] w-full bg-mist" />
                 )}
+                <div className="h-1 bg-(--tone)" aria-hidden="true" />
                 <div className="px-3 py-2.5">
-                  <p className="truncate font-medium text-ink"><bdi>{c.name}</bdi></p>
-                  {c.dating && <p className="mt-1 inline-block rounded-full bg-saffron/15 px-2 py-0.5 text-[0.7rem] font-medium text-ink">{t('dating')}</p>}
+                  <p className="truncate font-medium text-(--tone-ink)"><bdi>{c.name}</bdi></p>
+                  {c.dating && <p className="mt-1 inline-block rounded-full bg-(--tone-soft) px-2 py-0.5 text-[0.7rem] font-medium text-(--tone-ink)">{t('dating')}</p>}
                   <p className="truncate text-xs text-ink-soft">
                     {t('years', { age: c.age })} · {cityName(cityList.find((x) => x.id === c.city_id), loc)}
                   </p>

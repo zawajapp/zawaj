@@ -1,6 +1,8 @@
 import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { ProtectedImage } from '@/components/ProtectedImage';
+import { getMySex } from '@/lib/profile/my-sex';
+import { otherSex, toneClass } from '@/lib/profile/tone';
 import { cityName, type City } from '@/lib/auth/staff';
 import { createServerClient } from '@/lib/supabase/server';
 import { RequestActions } from './RequestActions';
@@ -20,6 +22,7 @@ export default async function Requests({ params, searchParams }: { params: Promi
   const { tab: rawTab } = await searchParams;
   const tab: Tab = rawTab === 'sent' || rawTab === 'mutual' ? rawTab : 'received';
   const supabase = await createServerClient();
+  const tone = toneClass(otherSex(await getMySex(supabase)));
   const [{ data, error }, { data: cities }] = await Promise.all([
     supabase.rpc('my_intros'),
     supabase.from('cities').select('*'),
@@ -64,9 +67,9 @@ export default async function Requests({ params, searchParams }: { params: Promi
       {rows.length === 0 ? (
         <p className="py-12 text-center text-ink-soft">{t(tab === 'received' ? 'emptyReceived' : tab === 'sent' ? 'emptySent' : 'emptyMutual')}</p>
       ) : (
-        <ul className="space-y-3">
-          {rows.map((r) => (
-            <li key={r.id} className="overflow-hidden rounded-3xl border border-mist bg-surface">
+        <ul className={`space-y-3 ${tone}`}>
+          {rows.map((r, i) => (
+            <li key={r.id} className="card-in overflow-hidden rounded-3xl border border-mist border-s-4 border-s-(--tone) bg-surface" style={{ '--i': i } as React.CSSProperties}>
               <div className="flex gap-4 p-4">
                 {r.other_visible && r.other_main_photo ? (
                   <ProtectedImage src={`/api/photo/${r.other_main_photo}`} alt="" className="h-24 w-20 shrink-0 rounded-xl bg-mist" />
@@ -76,7 +79,7 @@ export default async function Requests({ params, searchParams }: { params: Promi
                 <div className="min-w-0 flex-1">
                   {r.other_visible ? (
                     <>
-                      <p className="truncate font-medium text-ink"><bdi>{r.other_name}</bdi></p>
+                      <p className="truncate font-medium text-(--tone-ink)"><bdi>{r.other_name}</bdi></p>
                       <p className="truncate text-sm text-ink-soft">{td('years', { age: r.other_age ?? 0 })} · {city(r.other_city ?? '')}</p>
                     </>
                   ) : (

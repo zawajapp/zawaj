@@ -2,6 +2,8 @@ import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server';
 import { MessageCircle } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ProtectedImage } from '@/components/ProtectedImage';
+import { getMySex } from '@/lib/profile/my-sex';
+import { otherSex, toneClass } from '@/lib/profile/tone';
 import { createServerClient } from '@/lib/supabase/server';
 
 type Row = {
@@ -15,6 +17,7 @@ export default async function Messages({ params }: { params: Promise<{ locale: s
   const t = await getTranslations('member.chat');
   const loc = await getLocale();
   const supabase = await createServerClient();
+  const tone = toneClass(otherSex(await getMySex(supabase)));
   const { data } = await supabase.rpc('my_conversations');
   const rows = (data ?? []) as Row[];
   const fmt = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -29,12 +32,12 @@ export default async function Messages({ params }: { params: Promise<{ locale: s
           <Link href="/app/discover" className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-plaster">{t('emptyCta')}</Link>
         </div>
       ) : (
-        <ul className="divide-y divide-mist overflow-hidden rounded-3xl border border-mist bg-surface">
-          {rows.map((r) => (
-            <li key={r.intro_id}>
-              <Link href={`/app/messages/${r.intro_id}`} className="flex min-h-20 items-center gap-3 px-4 py-3 hover:bg-plaster/60">
+        <ul className={`divide-y divide-mist overflow-hidden rounded-3xl border border-mist bg-surface ${tone}`}>
+          {rows.map((r, i) => (
+            <li key={r.intro_id} className="card-in" style={{ '--i': i } as React.CSSProperties}>
+              <Link href={`/app/messages/${r.intro_id}`} className="flex min-h-20 items-center gap-3 px-4 py-3 transition-colors hover:bg-(--tone-soft)/60">
                 {r.other_main_photo ? (
-                  <ProtectedImage src={`/api/photo/${r.other_main_photo}`} alt="" className="h-14 w-14 shrink-0 rounded-full bg-mist" />
+                  <ProtectedImage src={`/api/photo/${r.other_main_photo}`} alt="" className="h-14 w-14 shrink-0 rounded-full bg-mist ring-2 ring-(--tone) ring-offset-2 ring-offset-surface" />
                 ) : (
                   <div className="h-14 w-14 shrink-0 rounded-full bg-mist" />
                 )}
@@ -49,7 +52,7 @@ export default async function Messages({ params }: { params: Promise<{ locale: s
                     {r.status === 'ended' ? t('ended') : r.last_body ?? t('noMessages')}
                   </p>
                 </div>
-                {r.unread && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-henna" aria-hidden="true" />}
+                {r.unread && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-(--tone)" aria-hidden="true" />}
               </Link>
             </li>
           ))}

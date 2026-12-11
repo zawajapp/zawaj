@@ -42,7 +42,7 @@ export function IntroActions({ target, relation, introId, conversationId, dating
   const blocked = relation === 'none' && (dating || meDating);
   const floating = (relation === 'none' && !blocked) || relation === 'sent' || relation === 'received' || (relation === 'mutual' && !!conversationId);
   const bar = 'fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-mist bg-surface/95 px-4 py-3 backdrop-blur md:bottom-0 md:start-64';
-  const primary = 'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-5 font-medium text-plaster hover:bg-[#0c2622] disabled:opacity-50';
+  const primary = 'press inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-5 font-medium text-plaster hover:bg-[#0c2622] disabled:opacity-50';
 
   return (
     <>
@@ -89,8 +89,8 @@ export function IntroActions({ target, relation, introId, conversationId, dating
       )}
 
       {relation === 'mutual' && (
-        <div className="flex items-center gap-3 rounded-2xl border border-saffron/40 bg-saffron/10 px-4 py-3">
-          <HeartHandshake className="h-6 w-6 shrink-0 text-saffron" aria-hidden="true" />
+        <div className="flex items-center gap-3 rounded-2xl border border-(--tone)/30 bg-(--tone-soft) px-4 py-3">
+          <HeartHandshake className="heart-beat h-6 w-6 shrink-0 text-(--tone)" aria-hidden="true" />
           <div className="min-w-0 flex-1">
             <p className="font-medium text-ink">{t('mutual')}</p>
             <p className="text-sm text-ink-soft">{t('mutualHint')}</p>

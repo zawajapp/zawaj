@@ -12,7 +12,9 @@ import { createBrowserClient } from '@/lib/supabase/browser';
 
 const POLL_MS = 5000;
 
-export function Conversation({ intro, initialState, initialMessages }: { intro: string; initialState: ChatState; initialMessages: ChatMessage[] }) {
+export function Conversation({ intro, initialState, initialMessages, myTone = '', otherTone = '' }: {
+  intro: string; initialState: ChatState; initialMessages: ChatMessage[]; myTone?: string; otherTone?: string;
+}) {
   const t = useTranslations('member.chat');
   const rules = useRuleParams();
   const locale = useLocale();
@@ -26,6 +28,8 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
   const [reporting, setReporting] = useState(false);
   const [pending, start] = useTransition();
   const bottom = useRef<HTMLDivElement>(null);
+  // Messages already there when the page opened don't animate; new ones pop in.
+  const shownAtOpen = useRef(new Set(initialMessages.map((m) => m.id)));
   const last = messages.at(-1)?.created_at ?? null;
 
   // Instant: the database announces each new message on this conversation's private channel
@@ -108,7 +112,7 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
           <ArrowLeft className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
         </Link>
         {state.other_main_photo ? (
-          <ProtectedImage src={`/api/photo/${state.other_main_photo}`} alt="" className="h-10 w-10 shrink-0 rounded-full bg-mist" />
+          <ProtectedImage src={`/api/photo/${state.other_main_photo}`} alt="" className={`h-10 w-10 shrink-0 rounded-full bg-mist ring-2 ring-(--tone) ring-offset-2 ring-offset-plaster ${otherTone}`} />
         ) : (
           <div className="h-10 w-10 shrink-0 rounded-full bg-mist" />
         )}
@@ -165,9 +169,9 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
             <li key={m.id}>
               {newDay && <p className="my-3 text-center text-xs text-ink-soft">{day.format(d)}</p>}
               <div className={`flex ${m.mine ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[80%] rounded-2xl px-4 py-2 ${m.mine ? 'rounded-ee-md bg-ink text-plaster' : 'rounded-es-md border border-mist bg-surface text-ink'}`}>
+                <div className={`max-w-[80%] rounded-2xl px-4 py-2 ${m.mine ? `${myTone || 'bg-ink'} rounded-ee-md bg-(--tone) text-white` : `${otherTone} rounded-es-md bg-(--tone-soft) text-(--tone-ink)`} ${shownAtOpen.current.has(m.id) ? '' : `bubble-in ${m.mine ? 'bubble-mine' : 'bubble-theirs'}`}`}>
                   <p dir="auto" className="whitespace-pre-line break-words text-start text-[0.95rem] leading-relaxed">{m.body}</p>
-                  <p className={`mt-0.5 text-end text-[0.65rem] ${m.mine ? 'text-plaster/60' : 'text-ink-soft'}`}>{time.format(d)}</p>
+                  <p className={`mt-0.5 text-end text-[0.65rem] ${m.mine ? 'text-white/75' : 'text-(--tone-ink)/70'}`}>{time.format(d)}</p>
                 </div>
               </div>
             </li>
@@ -191,7 +195,7 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
                 className="max-h-32 min-h-11 flex-1 resize-none rounded-2xl [field-sizing:content] border border-mist bg-plaster/60 px-4 py-2.5 text-base text-ink focus:border-ink focus:outline-none"
               />
               <button type="submit" disabled={pending || !text.trim()} aria-label={t('send')}
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-plaster disabled:opacity-40">
+                className={`press grid h-11 w-11 shrink-0 place-items-center rounded-full bg-(--tone) text-white disabled:opacity-40 ${myTone}`}>
                 <SendHorizontal className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
               </button>
             </form>

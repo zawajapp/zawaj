@@ -6,6 +6,8 @@ import { cityName, type City } from '@/lib/auth/staff';
 import { createServerClient } from '@/lib/supabase/server';
 import { IntroActions } from './IntroActions';
 import { MemberPhotos } from './MemberPhotos';
+import { getMySex } from '@/lib/profile/my-sex';
+import { otherSex, toneClass } from '@/lib/profile/tone';
 
 type Member = {
   user_id: string; name: string; age: number; city_id: string;
@@ -23,6 +25,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
   const tp = await getTranslations('member.profile');
   const loc = await getLocale();
   const supabase = await createServerClient();
+  const tone = toneClass(otherSex(await getMySex(supabase)));
   const { data, error } = await supabase.rpc('get_member', { target: id });
   if (error || !data) notFound();
   const m = data as Member;
@@ -39,16 +42,17 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
   const mutual = m.relation === 'mutual';
 
   return (
-    <div className="space-y-5 pb-36">
+    <div className={`page-in space-y-5 pb-36 ${tone}`}>
       <Link href="/app/discover" className="inline-flex min-h-11 items-center gap-2 text-sm text-ink-soft hover:text-ink">
         <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
         {t('back')}
       </Link>
       <article className="overflow-hidden rounded-3xl border border-mist bg-surface">
         <MemberPhotos photos={m.photos} albumLabel={mutual && m.photos.length > 1 ? t('album', { count: m.photos.length }) : null} albumNotice={t('albumNotice')} />
+        <div className="h-1.5 bg-(--tone)" aria-hidden="true" />
         <div className="space-y-4 p-6">
           <div>
-            <h1 className="font-display text-3xl text-ink">
+            <h1 className="font-display text-3xl text-(--tone-ink)">
               <bdi>{m.name}</bdi>
               <span className="ms-2 font-sans text-xl font-normal text-ink-soft"><bdi>{t('years', { age: m.age })}</bdi></span>
             </h1>
