@@ -43,13 +43,13 @@ export default async function UsersPage({
       <p className="mt-2 max-w-2xl text-sm text-ink-soft">{t('lead')}</p>
 
       <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <nav className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0">
+        <nav className="grid grid-cols-4 gap-1 rounded-2xl bg-ink/5 p-1 md:w-auto md:min-w-[26rem]">
           {FILTERS.map((f) => (
             <Link
               key={f}
               href={{ pathname: '/admin', query: { status: f, ...(q ? { q } : {}) } }}
               aria-current={f === filter ? 'true' : undefined}
-              className="whitespace-nowrap rounded-full border border-mist bg-surface px-4 py-2 text-sm text-ink-soft transition-colors hover:border-ink/40 aria-[current]:border-ink aria-[current]:bg-ink aria-[current]:text-plaster"
+              className="flex min-h-11 items-center justify-center rounded-xl px-1 text-center text-[0.8rem] leading-tight text-ink-soft transition-colors hover:text-ink aria-[current]:bg-surface aria-[current]:font-medium aria-[current]:text-ink aria-[current]:shadow-sm sm:text-sm"
             >
               {t(`filters.${f}`)}
             </Link>
@@ -65,7 +65,7 @@ export default async function UsersPage({
             defaultValue={q ?? ''}
             placeholder={t('search')}
             aria-label={t('search')}
-            className="h-11 w-full rounded-full border border-mist bg-surface ps-10 pe-4 text-sm text-ink placeholder:text-ink-soft/70 focus:border-ink focus:outline-none"
+            className="h-11 w-full rounded-full border border-mist bg-surface ps-10 pe-4 text-base text-ink placeholder:text-ink-soft/70 focus:border-ink focus:outline-none md:text-sm"
           />
         </form>
       </div>

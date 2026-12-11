@@ -39,7 +39,7 @@ export default async function CitiesPage({ params }: { params: Promise<{ locale:
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium text-ink">{ta('cityOption', { city: cityName(c, loc) })}</span>
-                    <span className={info ? 'line-clamp-1 block text-sm text-ink-soft' : 'block text-sm text-ink-soft/70 italic'}>
+                    <span className={info ? 'line-clamp-2 block whitespace-pre-line text-sm text-ink-soft' : 'block text-sm text-ink-soft/70 italic'}>
                       {info || t('noAddress')}
                     </span>
                   </span>
