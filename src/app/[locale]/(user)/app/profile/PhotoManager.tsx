@@ -72,7 +72,7 @@ export function PhotoManager({ photos }: { photos: MyPhoto[] }) {
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {photos.map((p, i) => (
           <li key={p.id} className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-mist">
-            <ProtectedImage src={`/api/photo/${p.id}`} alt="" className="h-full w-full" />
+            <ProtectedImage own src={`/api/photo/${p.id}`} alt="" className="h-full w-full" />
             {p.is_main && (
               <span className="absolute start-2 top-2 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-saffron px-2 py-1 text-[0.7rem] font-medium text-ink">
                 <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />

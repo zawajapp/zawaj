@@ -35,7 +35,7 @@ export default async function Preview({ params }: { params: Promise<{ locale: st
       </Link>
       <p className="text-sm text-ink-soft">{t('preview')}</p>
       <article className="overflow-hidden rounded-3xl border border-mist bg-surface">
-        {main && <ProtectedImage src={`/api/photo/${main.id}`} alt="" className="aspect-[4/5] w-full bg-mist" />}
+        {main && <ProtectedImage own src={`/api/photo/${main.id}`} alt="" className="aspect-[4/5] w-full bg-mist" />}
         <div className="space-y-4 p-6">
           <div>
             <h1 className="font-display text-3xl text-ink">

@@ -8,7 +8,7 @@ import { WatermarkOverlay, useWatermarkLabel } from './WatermarkLabel';
  * (app switcher previews). A screenshot can't be blocked from a web page, so inside the member area and
  * the panel every photo carries the viewer's name and code, visible in any screenshot.
  */
-export function ProtectedImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
+export function ProtectedImage({ src, alt, className = '', own = false }: { src: string; alt: string; className?: string; own?: boolean }) {
   const [hidden, setHidden] = useState(false);
   const label = useWatermarkLabel();
   useEffect(() => {
@@ -36,7 +36,7 @@ export function ProtectedImage({ src, alt, className = '' }: { src: string; alt:
         loading="lazy"
         className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-[filter] duration-200 ${hidden ? 'blur-xl' : ''}`}
       />
-      {label && <WatermarkOverlay label={label} />}
+      {label && !own && <WatermarkOverlay label={label} />}
       <div className="absolute inset-0" aria-hidden="true" />
     </div>
   );
