@@ -401,7 +401,11 @@
       "whatsapp": "WhatsApp number",
       "whatsappHint": "Nobody sees it, not even the team. It will only be shared if you and the other person both agree, later in the conversation.",
       "settingsLink": "Settings",
-      "consentTitle": "Your agreement"
+      "consentTitle": "Your agreement",
+      "datingTitle": "You are getting to know {name}",
+      "datingHint": "Your other conversations are paused and nobody can send you a request.",
+      "datingOpen": "Open the conversation",
+      "datingStop": "Stop"
     },
     "photos": {
       "lead": "Between 5 and 8 recent, real photos of you, face visible. Only the main photo (★) is visible to everyone; the full album only when the interest is mutual.",
@@ -443,7 +447,8 @@
       "more": "See more",
       "years": "{age} years old",
       "notVisible": "Your profile must be verified by your centre before you can discover other members.",
-      "goProfile": "My profile"
+      "goProfile": "My profile",
+      "dating": "Getting to know someone"
     },
     "member": {
       "back": "Discover",
@@ -475,12 +480,19 @@
         "forbidden": "This profile is no longer available.",
         "not_pending": "This request is no longer pending.",
         "generic": "Something went wrong. Try again.",
-        "ended_wait": "You can write again 24 hours after the conversation ended."
+        "ended_wait": "You can write again 24 hours after the conversation ended.",
+        "you_dating": "You are getting to know someone: stop first to accept or send a request.",
+        "dating": "This person is getting to know someone right now.",
+        "unavailable": "This profile is not available right now."
       },
       "album": "Album · {count} photos",
       "endedWait": "Conversation ended",
       "endedWaitHint": "You can send this person a new request 24 hours after the conversation ended.",
-      "albumNotice": "These photos carry your name. Capturing or sharing them leads to permanent removal."
+      "albumNotice": "These photos carry your name. Capturing or sharing them leads to permanent removal.",
+      "datingOther": "This person is getting to know someone",
+      "datingOtherHint": "You cannot send them a request for now.",
+      "youDating": "You are getting to know someone",
+      "youDatingHint": "To send a request, first stop from your conversation or My profile."
     },
     "requests": {
       "title": "Requests",
@@ -540,8 +552,14 @@
         "no_whatsapp": "First add your WhatsApp number in My profile.",
         "already_shared": "You’ve already shared your contacts.",
         "forbidden": "Not possible.",
-        "generic": "Something went wrong. Try again."
-      }
+        "generic": "Something went wrong. Try again.",
+        "already_dating": "You are already getting to know someone in another conversation."
+      },
+      "datingStart": "I’m getting to know this person",
+      "datingStop": "Stop getting to know them",
+      "datingHere": "You are getting to know this person. Your other conversations are paused and nobody else can send you a request.",
+      "datingConfirm": "Your other conversations will be paused and nobody else will be able to send you a request. Continue?",
+      "paused": "This conversation is paused"
     },
     "report": {
       "title": "Report this member",

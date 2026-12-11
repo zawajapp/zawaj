@@ -12,6 +12,7 @@ type Member = {
   marital_past: string | null; children_count: number | null; wants_children: string | null;
   willing_to_move: string | null; practice: string | null; job: string | null; about: string | null;
   photos: string[]; relation: 'none' | 'sent' | 'received' | 'mutual' | 'declined_wait' | 'ended_wait'; intro_id: string | null; conversation_id: string | null;
+  dating: boolean; me_dating: boolean;
 };
 
 export default async function MemberPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
@@ -77,7 +78,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
           )}
         </div>
       </article>
-      <IntroActions target={m.user_id} relation={m.relation} introId={m.intro_id} conversationId={conversationId} />
+      <IntroActions target={m.user_id} relation={m.relation} introId={m.intro_id} conversationId={conversationId} dating={m.dating} meDating={m.me_dating} />
     </div>
   );
 }

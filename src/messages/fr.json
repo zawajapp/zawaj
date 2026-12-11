@@ -401,7 +401,11 @@
       "whatsapp": "Numéro WhatsApp",
       "whatsappHint": "Personne ne le voit, même pas l’équipe. Il ne sera partagé que si vous et l’autre personne l’acceptez tous les deux, plus tard dans la conversation.",
       "settingsLink": "Réglages",
-      "consentTitle": "Votre accord"
+      "consentTitle": "Votre accord",
+      "datingTitle": "Vous faites connaissance avec {name}",
+      "datingHint": "Vos autres conversations sont en pause et personne ne peut vous envoyer de demande.",
+      "datingOpen": "Ouvrir la conversation",
+      "datingStop": "Arrêter"
     },
     "photos": {
       "lead": "Entre 5 et 8 photos récentes et réelles de vous, visage visible. Seule la photo principale (★) sera visible par tous ; l’album complet, seulement en cas d’intérêt mutuel.",
@@ -443,7 +447,8 @@
       "more": "Voir plus",
       "years": "{age} ans",
       "notVisible": "Votre profil doit être vérifié par votre centre avant de pouvoir découvrir les autres membres.",
-      "goProfile": "Mon profil"
+      "goProfile": "Mon profil",
+      "dating": "Fait connaissance"
     },
     "member": {
       "back": "Découvrir",
@@ -475,12 +480,19 @@
         "forbidden": "Ce profil n’est plus disponible.",
         "not_pending": "Cette demande n’est plus en attente.",
         "generic": "Une erreur est survenue. Réessayez.",
-        "ended_wait": "Vous pourrez lui écrire de nouveau 24 heures après la fin de la conversation."
+        "ended_wait": "Vous pourrez lui écrire de nouveau 24 heures après la fin de la conversation.",
+        "you_dating": "Vous faites connaissance avec quelqu’un : arrêtez d’abord pour accepter ou envoyer une demande.",
+        "dating": "Cette personne fait connaissance avec quelqu’un en ce moment.",
+        "unavailable": "Ce profil n’est pas disponible en ce moment."
       },
       "album": "Album · {count} photos",
       "endedWait": "Conversation terminée",
       "endedWaitHint": "Vous pourrez de nouveau envoyer une demande à cette personne 24 heures après la fin de la conversation.",
-      "albumNotice": "Ces photos portent votre nom. Les capturer ou les partager entraîne l’exclusion définitive."
+      "albumNotice": "Ces photos portent votre nom. Les capturer ou les partager entraîne l’exclusion définitive.",
+      "datingOther": "Cette personne fait connaissance avec quelqu’un",
+      "datingOtherHint": "Vous ne pouvez pas lui envoyer de demande pour le moment.",
+      "youDating": "Vous faites connaissance avec quelqu’un",
+      "youDatingHint": "Pour envoyer une demande, arrêtez d’abord depuis votre conversation ou Mon profil."
     },
     "requests": {
       "title": "Demandes",
@@ -540,8 +552,14 @@
         "no_whatsapp": "Ajoutez d’abord votre numéro WhatsApp dans Mon profil.",
         "already_shared": "Vous vous êtes déjà partagé vos contacts.",
         "forbidden": "Action impossible.",
-        "generic": "Une erreur est survenue. Réessayez."
-      }
+        "generic": "Une erreur est survenue. Réessayez.",
+        "already_dating": "Vous faites déjà connaissance avec quelqu’un dans une autre conversation."
+      },
+      "datingStart": "Je fais connaissance avec cette personne",
+      "datingStop": "Arrêter de faire connaissance",
+      "datingHere": "Vous faites connaissance avec cette personne. Vos autres conversations sont en pause et personne d’autre ne peut vous envoyer de demande.",
+      "datingConfirm": "Vos autres conversations seront mises en pause et personne d’autre ne pourra vous envoyer de demande. Continuer ?",
+      "paused": "Cette conversation est en pause"
     },
     "report": {
       "title": "Signaler ce membre",

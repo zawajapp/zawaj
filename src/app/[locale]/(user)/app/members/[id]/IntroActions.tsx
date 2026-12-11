@@ -10,7 +10,9 @@ import { ReportSheet } from '../../ReportSheet';
 type Relation = 'none' | 'sent' | 'received' | 'mutual' | 'declined_wait' | 'ended_wait';
 
 /** Bottom bar of a member's page: what you can do depends on where the two of you stand. */
-export function IntroActions({ target, relation, introId, conversationId }: { target: string; relation: Relation; introId: string | null; conversationId: string | null }) {
+export function IntroActions({ target, relation, introId, conversationId, dating = false, meDating = false }: {
+  target: string; relation: Relation; introId: string | null; conversationId: string | null; dating?: boolean; meDating?: boolean;
+}) {
   const t = useTranslations('member.member');
   const tc = useTranslations('member.chat');
   const router = useRouter();
@@ -35,7 +37,8 @@ export function IntroActions({ target, relation, introId, conversationId }: { ta
   const localError =
     length > 0 && containsContact(text) ? t('errors.message_contact') : length > INTRO_MAX ? t('errors.message_length') : null;
 
-  const floating = relation === 'none' || relation === 'sent' || relation === 'received' || (relation === 'mutual' && !!conversationId);
+  const blocked = relation === 'none' && (dating || meDating);
+  const floating = (relation === 'none' && !blocked) || relation === 'sent' || relation === 'received' || (relation === 'mutual' && !!conversationId);
   const bar = 'fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-mist bg-surface/95 px-4 py-3 backdrop-blur md:bottom-0 md:start-64';
   const primary = 'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-5 font-medium text-plaster hover:bg-[#0c2622] disabled:opacity-50';
 
@@ -90,6 +93,12 @@ export function IntroActions({ target, relation, introId, conversationId }: { ta
             <p className="font-medium text-ink">{t('mutual')}</p>
             <p className="text-sm text-ink-soft">{t('mutualHint')}</p>
           </div>
+        </div>
+      )}
+      {blocked && (
+        <div className="rounded-2xl bg-surface px-4 py-3">
+          <p className="font-medium text-ink">{meDating ? t('youDating') : t('datingOther')}</p>
+          <p className="text-sm text-ink-soft">{meDating ? t('youDatingHint') : t('datingOtherHint')}</p>
         </div>
       )}
       {(relation === 'ended_wait' || relation === 'declined_wait') && (

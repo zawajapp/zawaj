@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ArrowLeft, EllipsisVertical, Flag, LogOut, Phone, SendHorizontal, Share2 } from 'lucide-react';
+import { ArrowLeft, EllipsisVertical, Flag, HeartHandshake, LogOut, Phone, SendHorizontal, Share2 } from 'lucide-react';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ProtectedImage } from '@/components/ProtectedImage';
 import { containsContact } from '@/lib/intros/rules';
-import { endConversation, pollConversation, sendMessage, shareContact, type ChatMessage, type ChatResult, type ChatState } from '../../chat-actions';
+import { endConversation, pollConversation, sendMessage, setDating, shareContact, stopDating, type ChatMessage, type ChatResult, type ChatState } from '../../chat-actions';
 import { ReportSheet } from '../../ReportSheet';
 
 const POLL_MS = 5000;
@@ -41,7 +41,7 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
     bottom.current?.scrollIntoView({ block: 'end' });
   }, [messages.length]);
 
-  const errorText = (r: ChatResult) => (r.ok ? null : t(`errors.${r.error in { message_length: 1, message_contact: 1, slow_down: 1, closed: 1, no_whatsapp: 1, already_shared: 1, forbidden: 1 } ? r.error : 'generic'}` as 'errors.generic'));
+  const errorText = (r: ChatResult) => (r.ok ? null : t(`errors.${r.error in { message_length: 1, message_contact: 1, slow_down: 1, closed: 1, no_whatsapp: 1, already_shared: 1, already_dating: 1, forbidden: 1 } ? r.error : 'generic'}` as 'errors.generic'));
 
   const send = () =>
     start(async () => {
@@ -95,6 +95,13 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
           <EllipsisVertical className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
+
+      {state.i_dating_here && (
+        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-saffron/40 bg-saffron/10 px-4 py-3">
+          <HeartHandshake className="mt-0.5 h-5 w-5 shrink-0 text-saffron" aria-hidden="true" />
+          <p className="text-sm text-ink">{t('datingHere')}</p>
+        </div>
+      )}
 
       {state.open && (
         <div className="mt-4">
@@ -162,7 +169,7 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
             </form>
           ) : (
             <p className="py-2 text-center text-sm text-ink-soft">
-              {state.status === 'ended' ? (state.ended_by_me ? t('endedByYou') : t('closedEnded')) : t('closedUnavailable')}
+              {state.status === 'ended' ? (state.ended_by_me ? t('endedByYou') : t('closedEnded')) : state.paused ? t('paused') : t('closedUnavailable')}
             </p>
           )}
           {(error || notice) && <p role="alert" className={`mt-1 text-sm ${error ? 'text-henna' : 'text-ink'}`}>{error ?? notice}</p>}
@@ -185,6 +192,19 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
                   <Link href="/app/profile" className="font-medium text-ink underline">{t('goProfile')}</Link>
                 </div>
               )
+            )}
+            {state.i_dating_here ? (
+              <button type="button" disabled={pending} onClick={() => act(() => stopDating())}
+                className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-start text-ink hover:bg-plaster">
+                <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+                {t('datingStop')}
+              </button>
+            ) : state.open && (
+              <button type="button" disabled={pending} onClick={() => confirm(t('datingConfirm')) && act(() => setDating(intro))}
+                className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-start text-ink hover:bg-plaster">
+                <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+                {t('datingStart')}
+              </button>
             )}
             <button type="button" onClick={() => { setMenu(false); setReporting(true); }}
               className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-start text-ink hover:bg-plaster">

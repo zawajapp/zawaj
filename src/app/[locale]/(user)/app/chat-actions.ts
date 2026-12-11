@@ -1,29 +1,19 @@
 'use server';
 import { revalidatePath } from 'next/cache';
 import { createServerClient } from '@/lib/supabase/server';
+import { chatFail, type ChatResult } from '@/lib/intros/errors';
 
-export type ChatError =
-  | 'message_length' | 'message_contact' | 'slow_down' | 'closed' | 'no_whatsapp' | 'already_shared'
-  | 'reason' | 'note_length' | 'too_many_messages' | 'forbidden' | 'generic';
-export type ChatResult = { ok: true } | { ok: false; error: ChatError };
+export type { ChatError, ChatResult } from '@/lib/intros/errors';
 export type ChatMessage = { id: string; mine: boolean; body: string; created_at: string };
 export type ChatState = {
   other_id: string; other_name: string | null; other_main_photo: string | null; status: 'accepted' | 'ended';
-  ended_by_me: boolean | null; open: boolean; i_shared: boolean; they_shared: boolean; my_whatsapp_set: boolean; other_whatsapp?: string;
-};
-
-const CODES: ChatError[] = ['message_length', 'message_contact', 'slow_down', 'closed', 'no_whatsapp', 'already_shared', 'reason', 'note_length', 'too_many_messages'];
-const fail = (m: string): ChatResult => {
-  const code = CODES.find((c) => m.includes(c));
-  if (code) return { ok: false, error: code };
-  if (/forbidden|42501/.test(m)) return { ok: false, error: 'forbidden' };
-  return { ok: false, error: 'generic' };
+  ended_by_me: boolean | null; open: boolean; paused: boolean; i_dating_here: boolean; i_shared: boolean; they_shared: boolean; my_whatsapp_set: boolean; other_whatsapp?: string;
 };
 
 async function call(fn: string, args: Record<string, unknown>): Promise<ChatResult> {
   const supabase = await createServerClient();
   const { error } = await supabase.rpc(fn, args);
-  if (error) return fail(error.message);
+  if (error) return chatFail(error.message);
   revalidatePath('/[locale]/app', 'layout');
   return { ok: true };
 }
@@ -40,6 +30,8 @@ export async function pollConversation(intro: string, after: string | null): Pro
 
 export const sendMessage = async (intro: string, body: string) => call('send_message', { intro, body });
 export const shareContact = async (intro: string, on: boolean) => call('share_contact', { intro, on_: on });
+export const setDating = async (intro: string) => call('set_dating', { intro });
+export const stopDating = async () => call('stop_dating', {});
 export const endConversation = async (intro: string) => call('end_conversation', { intro });
 export const reportMember = async (target: string, intro: string | null, reason: string, note: string, messageIds: string[]) =>
   call('report_member', { target, intro, reason, note: note.trim() || null, message_ids: messageIds });

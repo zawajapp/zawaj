@@ -2,6 +2,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Eye, Settings } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { loadMe } from '@/lib/profile/load';
+import { createServerClient } from '@/lib/supabase/server';
+import { DatingCard } from './DatingCard';
 import { ProfileForm } from './ProfileForm';
 import { PhotoManager } from './PhotoManager';
 
@@ -17,6 +19,8 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const t = await getTranslations('member.profile');
   const me = await loadMe();
+  const { data: dating } = await (await createServerClient()).rpc('my_dating');
+  const datingRow = (dating as { intro_id: string; other_name: string | null }[] | null)?.[0] ?? null;
   if (!me) return null;
   const status = me.profile?.review_status ?? 'draft';
 
@@ -32,6 +36,15 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
         </div>
       </div>
       <p className="text-sm leading-relaxed text-ink-soft">{t('lead')}</p>
+      {datingRow && (
+        <DatingCard
+          intro={datingRow.intro_id}
+          title={t('datingTitle', { name: datingRow.other_name ?? '' })}
+          hint={t('datingHint')}
+          open={t('datingOpen')}
+          stop={t('datingStop')}
+        />
+      )}
       {status === 'returned' && me.profile?.review_note && (
         <div className="rounded-2xl border border-henna/30 bg-henna/5 px-4 py-3">
           <p className="text-sm font-medium text-henna">{t('returnedNote')}</p>

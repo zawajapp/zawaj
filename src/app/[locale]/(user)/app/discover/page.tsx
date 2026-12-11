@@ -6,7 +6,7 @@ import { cityName, type City } from '@/lib/auth/staff';
 import { createServerClient } from '@/lib/supabase/server';
 import { DiscoverFilters } from './DiscoverFilters';
 
-type Card = { user_id: string; name: string; age: number; city_id: string; main_photo: string | null; reviewed_at: string };
+type Card = { user_id: string; name: string; age: number; city_id: string; main_photo: string | null; reviewed_at: string; dating: boolean };
 type Search = { min?: string; max?: string; city?: string; before?: string };
 
 const toAge = (v?: string) => (v && /^\d{2}$/.test(v) ? Number(v) : null);
@@ -68,6 +68,7 @@ export default async function Discover({ params, searchParams }: { params: Promi
                 )}
                 <div className="px-3 py-2.5">
                   <p className="truncate font-medium text-ink"><bdi>{c.name}</bdi></p>
+                  {c.dating && <p className="mt-1 inline-block rounded-full bg-saffron/15 px-2 py-0.5 text-[0.7rem] font-medium text-ink">{t('dating')}</p>}
                   <p className="truncate text-xs text-ink-soft">
                     {t('years', { age: c.age })} · {cityName(cityList.find((x) => x.id === c.city_id), loc)}
                   </p>
