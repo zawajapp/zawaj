@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { LangSwitch } from '@/components/LangSwitch';
 import { SignOut } from '@/components/SignOut';
-import { Star } from '@/components/Star';
+import { LogoMark } from '@/components/Logo';
 import { getStaffContext, cityName } from '@/lib/auth/staff';
 import { PanelNav } from './PanelNav';
 
@@ -25,7 +25,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_1fr]">
       <aside className="bg-ink text-plaster lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
         <div className="flex items-center gap-3 px-5 pb-3 pt-5 lg:px-6 lg:pt-8">
-          <Star className="h-7 w-7 text-saffron" />
+          <LogoMark className="h-8 w-9" animate={false} />
           <span className="font-display text-2xl">Zawaj</span>
         </div>
         <div className="px-5 pb-4 text-sm lg:px-6">
