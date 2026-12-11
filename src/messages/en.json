@@ -627,7 +627,8 @@
     "married": {
       "title": "Congratulations on your marriage",
       "body": "The whole team wishes you every happiness.",
-      "note": "Your profile is no longer visible. Your account is kept; for any question, contact your centre."
+      "note": "Your profile is no longer visible. Your account is kept; for any question, contact your centre.",
+      "deleteLead": "You can also permanently erase your account and all your data."
     }
   },
   "marriages": {

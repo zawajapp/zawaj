@@ -30,6 +30,7 @@ describe('resolveRoute', () => {
     ['/fr/login', s('user', 'married'), '/married'],
     ['/married', s('user', 'active'), '/app'],
     ['/married', anon, '/login'],
+    ['/fr/new-password', s('user', 'married'), null],
     ['/login', s('user', 'active'), '/app'],
     // staff
     ['/app', s('coadmin', 'active', 'aal2'), '/admin'],

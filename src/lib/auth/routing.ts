@@ -28,11 +28,11 @@ export function resolveRoute(rawPath: string, s: Session): string | null {
 
   if (!s.role) return isPublic ? null : '/login';
   if (s.status === 'deactivated') return under(path, '/login') ? null : '/login?blocked=1';
-  // A married member only sees the congratulations page.
-  if (s.status === 'married') return under(path, '/married') ? null : '/married';
   // Anyone signed in may set a new password (invitation or recovery link).
   if (under(path, '/new-password')) return null;
   if (s.mustChangePassword) return '/new-password';
+  // A married member only sees the congratulations page (and may still reset a password above).
+  if (s.status === 'married') return under(path, '/married') ? null : '/married';
 
   const staff = s.role !== 'user';
   if (staff) {

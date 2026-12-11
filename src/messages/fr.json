@@ -627,7 +627,8 @@
     "married": {
       "title": "Félicitations pour votre mariage",
       "body": "Toute l’équipe vous souhaite beaucoup de bonheur.",
-      "note": "Votre profil n’est plus visible. Votre compte est conservé ; pour toute question, adressez-vous à votre centre."
+      "note": "Votre profil n’est plus visible. Votre compte est conservé ; pour toute question, adressez-vous à votre centre.",
+      "deleteLead": "Vous pouvez aussi effacer définitivement votre compte et toutes vos données."
     }
   },
   "marriages": {

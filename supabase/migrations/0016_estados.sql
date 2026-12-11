@@ -73,7 +73,11 @@ begin
     raise exception 'not_found';
   end if;
   mutual := public.is_mutual(me, target);
-  if not mutual and not public.is_recent(target) then
+  -- Un inactivo sigue visible para quien ya tiene algo con él: interés mutuo o una solicitud pendiente.
+  if not mutual and not public.is_recent(target) and not exists (
+    select 1 from public.intros where status = 'pending'
+       and ((from_id = me and to_id = target) or (from_id = target and to_id = me))
+  ) then
     raise exception 'not_found';
   end if;
   if mutual then
@@ -363,7 +367,10 @@ begin
     raise exception 'not_partner';
   end if;
   update public.accounts set status = 'married' where id in (member, partner);
-  update public.profiles set dating_intro = null where user_id in (member, partner);
+  -- También a quien estaba conociendo a uno de los dos: esa conversación ya no puede seguir.
+  update public.profiles set dating_intro = null
+   where user_id in (member, partner)
+      or dating_intro in (select id from public.intros where from_id in (member, partner) or to_id in (member, partner));
   insert into public.marriages (city_id, a, b, marked_by)
   values ((select city_id from public.accounts where id = member), member, partner, auth.uid());
   perform public.log_action('mark_married', member, '{}'::jsonb);

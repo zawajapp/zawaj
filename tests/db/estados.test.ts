@@ -301,3 +301,25 @@ describe('borrar la cuenta', () => {
     expect(rows.map((r) => Number(r.n))).toEqual([1]);
   });
 });
+
+describe('correcciones de la revisión', () => {
+  test('marrying the person someone else is getting to know clears their mark', async () => {
+    const f2 = await member(nador, 'female', 'Salma');
+    const fm = await mutual(f, m);
+    const sm = await mutual(f2, m);
+    const fo = await mutual(f, other);
+    await db.as(f, (q) => q(`select set_dating($1)`, [fm]));
+    await db.as(ca, (q) => q(`select mark_married($1, $2)`, [f2, m]));
+    const [{ di }] = await db.query<{ di: string | null }>(`select dating_intro as di from profiles where user_id = $1`, [f]);
+    expect(di).toBeNull();
+    expect(await errorOf(send(other, fo))).toBeNull();
+    expect(sm).toBeTruthy();
+  });
+
+  test('a received request from an inactive sender can still be opened', async () => {
+    await intro(m, f);
+    await ago(m, 31);
+    expect(await errorOf(db.as(f, (q) => q(`select get_member($1)`, [m])))).toBeNull();
+    expect(await errorOf(db.as(m, (q) => q(`select get_member($1)`, [f])))).toBeNull();
+  });
+});
