@@ -28,8 +28,8 @@ declare
 begin
   if exists (select 1 from pg_namespace where nspname = 'vault') then
     execute 'select decrypted_secret from vault.decrypted_secrets where name = ''chat_key'' limit 1' into k;
-  end if;
-  if k is null then
+  else
+    -- Solo en las pruebas (PGlite no tiene Vault).
     k := current_setting('zawaj.chat_key_test', true);
   end if;
   if k is null or char_length(k) < 16 then
@@ -156,12 +156,17 @@ begin
   k := public.chat_key();
   insert into public.chat_reads (intro_id, user_id, last_read_at) values (intro, me, clock_timestamp())
     on conflict (intro_id, user_id) do update set last_read_at = excluded.last_read_at;
+  -- Al abrir: los 500 más recientes, en orden. Después: solo los nuevos.
   return query
-    select m.id, m.sender_id = me, extensions.pgp_sym_decrypt(m.body, k), m.created_at
-      from public.messages m
-     where m.intro_id = intro and (p_after is null or m.created_at > p_after)
-     order by m.created_at
-     limit 500;
+    select x.id, x.mine, x.body, x.created_at
+      from (
+        select m.id, m.sender_id = me as mine, extensions.pgp_sym_decrypt(m.body, k) as body, m.created_at
+          from public.messages m
+         where m.intro_id = intro and (p_after is null or m.created_at > p_after)
+         order by m.created_at desc
+         limit 500
+      ) x
+     order by x.created_at;
 end $$;
 
 create function public.send_message(intro uuid, body text) returns uuid
@@ -183,6 +188,8 @@ begin
   if public.contact_like(msg) then
     raise exception 'message_contact';
   end if;
+  -- Un envío a la vez por persona, para que una ráfaga no pase el límite.
+  perform pg_advisory_xact_lock(hashtext('send_message:' || me::text));
   if (select count(*) from public.messages m where m.sender_id = me and m.created_at > now() - interval '1 minute')
      >= coalesce(public.setting_int('messages_per_minute'), 30) then
     raise exception 'slow_down';
@@ -318,13 +325,72 @@ begin
        and ((from_id = me and to_id = target) or (from_id = target and to_id = me))
        and answered_at > now() - make_interval(hours => coalesce(public.setting_int('end_wait_hours'), 24))
   ) then
-    raise exception 'wait';
+    raise exception 'ended_wait';
   end if;
   if (select count(*) from public.intros where from_id = me and status = 'pending') >= 5 then
     raise exception 'too_many_pending';
   end if;
   insert into public.intros (from_id, to_id, message) values (me, target, msg) returning id into new_id;
   return new_id;
+end $$;
+
+-- get_member: muestra la espera tras una conversación terminada --------------------------------
+create or replace function public.get_member(target uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  rel text := 'none';
+  pending_id uuid;
+  mutual boolean;
+  result jsonb;
+begin
+  if not public.can_see_each_other(me, target) then
+    raise exception 'not_found';
+  end if;
+  mutual := public.is_mutual(me, target);
+  if mutual then
+    rel := 'mutual';
+  else
+    select id into pending_id from public.intros where status = 'pending' and from_id = me and to_id = target;
+    if pending_id is not null then
+      rel := 'sent';
+    else
+      select id into pending_id from public.intros where status = 'pending' and from_id = target and to_id = me;
+      if pending_id is not null then
+        rel := 'received';
+      elsif exists (
+        select 1 from public.intros where status = 'ended'
+           and ((from_id = me and to_id = target) or (from_id = target and to_id = me))
+           and answered_at > now() - make_interval(hours => coalesce(public.setting_int('end_wait_hours'), 24))
+      ) then
+        rel := 'ended_wait';
+      elsif exists (
+        select 1 from public.intros where status = 'declined' and from_id = me and to_id = target
+           and answered_at > now() - interval '30 days'
+      ) then
+        rel := 'declined_wait';
+      end if;
+    end if;
+  end if;
+  select jsonb_build_object(
+           'user_id', p.user_id, 'name', public.member_name(p.user_id), 'age', public.age_of(p.birth_date), 'city_id', a.city_id,
+           'marital_past', p.marital_past, 'children_count', p.children_count, 'wants_children', p.wants_children,
+           'willing_to_move', p.willing_to_move, 'practice', p.practice, 'job', p.job, 'about', p.about,
+           'photos', case when mutual
+             then coalesce((select jsonb_agg(ph.id order by ph.position, ph.created_at) from public.photos ph where ph.user_id = target), '[]'::jsonb)
+             else coalesce((select jsonb_agg(ph.id) from public.photos ph where ph.user_id = target and ph.is_main), '[]'::jsonb)
+           end,
+           'relation', rel,
+           'intro_id', pending_id,
+           'conversation_id', case when mutual then (
+             select id from public.intros where status = 'accepted'
+                and ((from_id = me and to_id = target) or (from_id = target and to_id = me)) limit 1
+           ) end
+         )
+    into result
+    from public.profiles p join public.accounts a on a.id = p.user_id
+   where p.user_id = target;
+  return result;
 end $$;
 
 -- Denuncias --------------------------------------------------------------------------------

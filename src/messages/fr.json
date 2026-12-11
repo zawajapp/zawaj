@@ -472,9 +472,12 @@
         "too_many_pending": "Vous avez déjà 5 demandes en attente. Attendez une réponse ou retirez-en une.",
         "forbidden": "Ce profil n’est plus disponible.",
         "not_pending": "Cette demande n’est plus en attente.",
-        "generic": "Une erreur est survenue. Réessayez."
+        "generic": "Une erreur est survenue. Réessayez.",
+        "ended_wait": "Vous pourrez lui écrire de nouveau 24 heures après la fin de la conversation."
       },
-      "album": "Album · {count} photos"
+      "album": "Album · {count} photos",
+      "endedWait": "Conversation terminée",
+      "endedWaitHint": "Vous pourrez de nouveau envoyer une demande à cette personne 24 heures après la fin de la conversation."
     },
     "requests": {
       "title": "Demandes",
@@ -491,7 +494,8 @@
       "status": {
         "pending": "En attente",
         "accepted": "Acceptée",
-        "declined": "N’a pas donné suite"
+        "declined": "N’a pas donné suite",
+        "ended": "Conversation terminée"
       },
       "declineConfirm": "Refuser poliment cette demande ? La personne verra seulement que vous n’avez pas donné suite.",
       "unavailable": "Profil indisponible pour le moment"

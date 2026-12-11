@@ -123,7 +123,7 @@ describe('terminar la conversación', () => {
     expect(await errorOf(send(f, 'Pourquoi ?'))).toMatch(/closed/);
     expect((await db.as(f, (q) => q<{ ok: boolean }>(`select can_view_photo($1) as ok`, [photo])))[0].ok).toBe(false);
     expect(await state(f)).toMatchObject({ status: 'ended', open: false });
-    expect(await errorOf(db.as(f, (q) => q(`select send_intro($1, 'Bonjour à nouveau, pouvons-nous reparler ?')`, [m])))).toMatch(/wait/);
+    expect(await errorOf(db.as(f, (q) => q(`select send_intro($1, 'Bonjour à nouveau, pouvons-nous reparler ?')`, [m])))).toMatch(/ended_wait/);
     await db.query(`update intros set answered_at = now() - interval '25 hours' where id = $1`, [intro]);
     expect(await db.as(f, (q) => q(`select send_intro($1, 'Bonjour à nouveau, pouvons-nous reparler ?')`, [m]))).toHaveLength(1);
   });
@@ -163,5 +163,48 @@ describe('denuncias', () => {
     const logs = await db.query(`select 1 from audit_log where action = 'close_report'`);
     expect(logs).toHaveLength(1);
     expect(await errorOf(db.as(f, (q) => q(`select * from reports`)))).not.toBeNull();
+  });
+});
+
+describe('arreglos de la revisión (fase 4)', () => {
+  test('participants read an ended conversation, but cannot write or share', async () => {
+    await send(f, 'Bonjour');
+    await db.as(f, (q) => q(`select end_conversation($1)`, [intro]));
+    expect((await read(m)).map((r) => r.body)).toEqual(['Bonjour']);
+    expect(await errorOf(send(m, 'Encore là ?'))).toMatch(/closed/);
+    await db.as(m, (q) => q(`insert into member_contacts (user_id, whatsapp) values ($1, '+212622222222')`, [m]));
+    expect(await errorOf(db.as(m, (q) => q(`select share_contact($1, true)`, [intro])))).toMatch(/closed/);
+  });
+
+  test('chat_key and setting_int are not callable by members', async () => {
+    expect(await errorOf(db.as(f, (q) => q(`select chat_key()`)))).toMatch(/permission denied/);
+    expect(await errorOf(db.as(f, (q) => q(`select setting_int('end_wait_hours')`)))).toMatch(/permission denied/);
+  });
+
+  test('a report cannot use a conversation that is not between reporter and target', async () => {
+    const [{ id: otherIntro }] = await db.as(other, (q) => q<{ id: string }>(`select send_intro($1, 'Bonjour, je cherche une personne sérieuse et calme.') as id`, [f]));
+    await db.as(f, (q) => q(`select answer_intro($1, true)`, [otherIntro]));
+    expect(await errorOf(db.as(f, (q) => q(`select report_member($1, $2, 'fake', null, null)`, [m, otherIntro])))).toMatch(/forbidden/);
+  });
+
+  test('after ending: member page says ended_wait, and send_intro says ended_wait', async () => {
+    await db.as(m, (q) => q(`select end_conversation($1)`, [intro]));
+    const [{ g }] = await db.as(f, (q) => q<{ g: { relation: string } }>(`select get_member($1) as g`, [m]));
+    expect(g.relation).toBe('ended_wait');
+    expect(await errorOf(db.as(f, (q) => q(`select send_intro($1, 'Bonjour à nouveau, pouvons-nous reparler ?')`, [m])))).toMatch(/ended_wait/);
+  });
+
+  test('opening a long conversation returns the newest 500 messages', async () => {
+    await db.query(`update app_settings set value = '10000' where key = 'messages_per_minute'`);
+    await db.query(
+      `insert into messages (intro_id, sender_id, body, created_at)
+       select $1, $2, extensions.pgp_sym_encrypt('msg ' || g, 'clave-de-prueba-1234567890'), now() - (600 - g) * interval '1 second'
+         from generate_series(1, 600) g`,
+      [intro, f],
+    );
+    const rows = await read(m);
+    expect(rows).toHaveLength(500);
+    expect(rows[0].body).toBe('msg 101');
+    expect(rows.at(-1)!.body).toBe('msg 600');
   });
 });

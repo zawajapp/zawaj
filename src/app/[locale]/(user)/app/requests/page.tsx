@@ -6,7 +6,7 @@ import { createServerClient } from '@/lib/supabase/server';
 import { RequestActions } from './RequestActions';
 
 type Row = {
-  id: string; direction: 'sent' | 'received'; status: 'pending' | 'accepted' | 'declined'; message: string | null; created_at: string;
+  id: string; direction: 'sent' | 'received'; status: 'pending' | 'accepted' | 'declined' | 'ended'; message: string | null; created_at: string;
   other_id: string; other_name: string | null; other_age: number | null; other_city: string | null; other_main_photo: string | null; other_visible: boolean;
 };
 type Tab = 'received' | 'sent' | 'mutual';

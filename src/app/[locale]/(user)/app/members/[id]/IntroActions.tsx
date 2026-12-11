@@ -7,7 +7,7 @@ import { containsContact, INTRO_MAX, INTRO_MIN } from '@/lib/intros/rules';
 import { sendIntro, withdrawIntro, type IntroResult } from '../../intro-actions';
 import { ReportSheet } from '../../ReportSheet';
 
-type Relation = 'none' | 'sent' | 'received' | 'mutual' | 'declined_wait';
+type Relation = 'none' | 'sent' | 'received' | 'mutual' | 'declined_wait' | 'ended_wait';
 
 /** Bottom bar of a member's page: what you can do depends on where the two of you stand. */
 export function IntroActions({ target, relation, introId, conversationId }: { target: string; relation: Relation; introId: string | null; conversationId: string | null }) {
@@ -78,6 +78,12 @@ export function IntroActions({ target, relation, introId, conversationId }: { ta
                   {tc('write')}
                 </Link>
               )}
+            </div>
+          )}
+          {relation === 'ended_wait' && (
+            <div>
+              <p className="font-medium text-ink">{t('endedWait')}</p>
+              <p className="text-xs text-ink-soft">{t('endedWaitHint')}</p>
             </div>
           )}
           {relation === 'declined_wait' && (

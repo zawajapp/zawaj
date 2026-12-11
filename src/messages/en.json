@@ -472,9 +472,12 @@
         "too_many_pending": "You already have 5 pending requests. Wait for an answer or withdraw one.",
         "forbidden": "This profile is no longer available.",
         "not_pending": "This request is no longer pending.",
-        "generic": "Something went wrong. Try again."
+        "generic": "Something went wrong. Try again.",
+        "ended_wait": "You can write again 24 hours after the conversation ended."
       },
-      "album": "Album · {count} photos"
+      "album": "Album · {count} photos",
+      "endedWait": "Conversation ended",
+      "endedWaitHint": "You can send this person a new request 24 hours after the conversation ended."
     },
     "requests": {
       "title": "Requests",
@@ -491,7 +494,8 @@
       "status": {
         "pending": "Pending",
         "accepted": "Accepted",
-        "declined": "Didn’t go further"
+        "declined": "Didn’t go further",
+        "ended": "Conversation ended"
       },
       "declineConfirm": "Politely decline this request? The person will only see that you didn’t go further.",
       "unavailable": "Profile unavailable for now"

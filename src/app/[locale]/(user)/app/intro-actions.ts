@@ -4,10 +4,10 @@ import { createServerClient } from '@/lib/supabase/server';
 
 export type IntroError =
   | 'message_length' | 'message_contact' | 'already_open' | 'they_asked_you' | 'wait'
-  | 'too_many_pending' | 'forbidden' | 'not_pending' | 'generic';
+  | 'too_many_pending' | 'forbidden' | 'not_pending' | 'ended_wait' | 'generic';
 export type IntroResult = { ok: true } | { ok: false; error: IntroError };
 
-const CODES: IntroError[] = ['message_length', 'message_contact', 'already_open', 'they_asked_you', 'wait', 'too_many_pending', 'not_pending'];
+const CODES: IntroError[] = ['message_length', 'message_contact', 'already_open', 'they_asked_you', 'ended_wait', 'wait', 'too_many_pending', 'not_pending'];
 const fail = (m: string): IntroResult => {
   const code = CODES.find((c) => m.includes(c));
   if (code) return { ok: false, error: code };

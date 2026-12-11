@@ -150,7 +150,7 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
                 rows={1}
                 maxLength={1000}
                 dir="auto"
-                className="max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-mist bg-plaster/60 px-4 py-2.5 text-base text-ink focus:border-ink focus:outline-none"
+                className="max-h-32 min-h-11 flex-1 resize-none rounded-2xl [field-sizing:content] border border-mist bg-plaster/60 px-4 py-2.5 text-base text-ink focus:border-ink focus:outline-none"
               />
               <button type="submit" disabled={pending || !text.trim()} aria-label={t('send')}
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-plaster disabled:opacity-40">

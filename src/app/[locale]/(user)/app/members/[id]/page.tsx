@@ -11,7 +11,7 @@ type Member = {
   user_id: string; name: string; age: number; city_id: string;
   marital_past: string | null; children_count: number | null; wants_children: string | null;
   willing_to_move: string | null; practice: string | null; job: string | null; about: string | null;
-  photos: string[]; relation: 'none' | 'sent' | 'received' | 'mutual' | 'declined_wait'; intro_id: string | null;
+  photos: string[]; relation: 'none' | 'sent' | 'received' | 'mutual' | 'declined_wait' | 'ended_wait'; intro_id: string | null; conversation_id: string | null;
 };
 
 export default async function MemberPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
@@ -26,9 +26,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
   if (error || !data) notFound();
   const m = data as Member;
   const { data: city } = await supabase.from('cities').select('*').eq('id', m.city_id).maybeSingle();
-  const { data: convs } = m.relation === 'mutual' ? await supabase.rpc('my_conversations') : { data: null };
-  const conversationId = ((convs ?? []) as { intro_id: string; other_id: string; status: string }[])
-    .find((c) => c.other_id === m.user_id && c.status === 'accepted')?.intro_id ?? null;
+  const conversationId = m.conversation_id ?? null;
   const rows: [string, string | null][] = [
     [tp('maritalPast'), m.marital_past && tp(`maritalOptions.${m.marital_past}` as 'maritalOptions.never')],
     [tp('childrenCount'), m.children_count === null ? null : String(m.children_count)],
