@@ -36,7 +36,8 @@
     "cityOption": "Centre de {city}",
     "firstName": "Prénom",
     "lastName": "Nom",
-    "namesHint": "Votre vrai nom, comme sur votre carte d’identité. Il sert seulement à vous reconnaître au centre : les autres membres ne le voient pas, sauf si vous le choisissez."
+    "namesHint": "Votre vrai nom, comme sur votre carte d’identité. Il sert seulement à vous reconnaître au centre : les autres membres ne le voient pas, sauf si vous le choisissez.",
+    "accountDeleted": "Votre compte a été supprimé, avec toutes vos données."
   },
   "activate": {
     "title": "Activez votre compte",
@@ -451,7 +452,22 @@
       "title": "Réglages",
       "language": "Langue",
       "account": "Compte",
-      "signOut": "Se déconnecter"
+      "signOut": "Se déconnecter",
+      "delete": {
+        "section": "Supprimer mon compte",
+        "lead": "Effacez définitivement votre compte et tout ce qu’il contient.",
+        "button": "Supprimer mon compte",
+        "title": "Supprimer définitivement votre compte ?",
+        "warning": "Tout sera effacé tout de suite et pour toujours : votre profil, vos photos, votre numéro, vos demandes et toutes vos conversations, y compris les messages chez les personnes avec qui vous parliez. Rien ne pourra être récupéré.",
+        "password": "Votre mot de passe, pour confirmer",
+        "cancel": "Annuler",
+        "confirm": "Supprimer définitivement",
+        "deleting": "Suppression…",
+        "errors": {
+          "wrong_password": "Mot de passe incorrect.",
+          "generic": "La suppression n’a pas pu se faire. Réessayez."
+        }
+      }
     },
     "discover": {
       "title": "Découvrir",

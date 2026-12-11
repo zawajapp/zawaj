@@ -8,14 +8,17 @@ export default async function LoginPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ blocked?: string }>;
+  searchParams: Promise<{ blocked?: string; deleted?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { blocked } = await searchParams;
+  const { blocked, deleted } = await searchParams;
   const t = await getTranslations('auth');
   return (
     <Doorway title={t('loginTitle')} lead={t('loginLead')}>
+      {deleted === '1' && (
+        <p role="status" className="mb-6 rounded-2xl bg-surface px-4 py-3 text-sm text-ink">{t('accountDeleted')}</p>
+      )}
       <LoginForm blocked={blocked === '1'} />
       <p className="mt-6 text-center text-sm text-ink-soft">
         {t('noAccount')}{' '}

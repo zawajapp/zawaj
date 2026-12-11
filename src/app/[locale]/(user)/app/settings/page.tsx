@@ -2,6 +2,7 @@ import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server';
 import { LangSwitch } from '@/components/LangSwitch';
 import { signOut } from '@/app/[locale]/(public)/actions';
 import type { Locale } from '@/i18n/config';
+import { DeleteAccount } from './DeleteAccount';
 
 export default async function Settings({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -22,6 +23,11 @@ export default async function Settings({ params }: { params: Promise<{ locale: s
             {t('signOut')}
           </button>
         </form>
+      </section>
+      <section className="rounded-3xl border border-henna/25 bg-surface p-6">
+        <h2 className="text-sm font-medium text-henna">{t('delete.section')}</h2>
+        <p className="mt-1 text-sm text-ink-soft">{t('delete.lead')}</p>
+        <div className="mt-3"><DeleteAccount /></div>
       </section>
     </div>
   );

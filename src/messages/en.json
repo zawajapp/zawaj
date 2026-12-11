@@ -36,7 +36,8 @@
     "cityOption": "{city} centre",
     "firstName": "First name",
     "lastName": "Last name",
-    "namesHint": "Your real name, as on your ID card. It's only used to recognise you at the centre: other members don't see it unless you choose to show it."
+    "namesHint": "Your real name, as on your ID card. It's only used to recognise you at the centre: other members don't see it unless you choose to show it.",
+    "accountDeleted": "Your account has been deleted, with all your data."
   },
   "activate": {
     "title": "Activate your account",
@@ -451,7 +452,22 @@
       "title": "Settings",
       "language": "Language",
       "account": "Account",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "delete": {
+        "section": "Delete my account",
+        "lead": "Permanently erase your account and everything in it.",
+        "button": "Delete my account",
+        "title": "Permanently delete your account?",
+        "warning": "Everything will be erased right away and for good: your profile, photos, number, requests and every conversation, including the messages on the side of the people you were talking to. Nothing can be recovered.",
+        "password": "Your password, to confirm",
+        "cancel": "Cancel",
+        "confirm": "Delete permanently",
+        "deleting": "Deleting…",
+        "errors": {
+          "wrong_password": "Wrong password.",
+          "generic": "The deletion could not be done. Try again."
+        }
+      }
     },
     "discover": {
       "title": "Discover",
