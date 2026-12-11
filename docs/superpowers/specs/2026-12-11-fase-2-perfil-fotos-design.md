@@ -8,7 +8,7 @@ Que cada miembro activo pueda presentarse de forma seria y verificada: un perfil
 
 ## 2. Flujo (decidido por la usuaria)
 
-1. La persona se registra y el CoAdmin le da el código en el centro → cuenta **activa**.
+1. La persona se registra **con su nombre y apellido reales (obligatorios)**. En el centro, el CoAdmin los ve en Membres, comprueba que corresponden a la persona que tiene delante y le da el código → cuenta **activa**.
 2. El usuario **crea su perfil completo**: datos y fotos. Al enviarlo, queda **en revisión**. Nadie más lo ve.
 3. El CoAdmin de su ciudad ve en el panel los perfiles **pendientes de revisar** y comprueba que todo es real: que las fotos son de esa persona, el sexo, la fecha de nacimiento y el resto de datos.
 4. **Aprobar** → el perfil queda aprobado (visible para otros a partir de la fase 3).
@@ -19,7 +19,7 @@ Que cada miembro activo pueda presentarse de forma seria y verificada: un perfil
 | Campo | Obligatorio | Quién lo ve (fase 3) | Notas |
 |---|---|---|---|
 | Nombre visible (nombre de pila o apodo) | Sí | Todos | 2–30 caracteres. Nunca apellidos por defecto. |
-| Nombre y apellido reales | No | Solo si la persona marca "mostrar" | Decidido por la usuaria. Si no lo marca, solo lo ve el equipo. |
+| Nombre y apellido reales | **Sí, en el registro** | Solo si la persona marca "mostrar" en su perfil | Decidido por la usuaria. Sirven para identificar a la persona en el centro. Se guardan en la cuenta, no en el perfil; el equipo de su ámbito siempre los ve; los demás miembros, solo si ella lo elige. Se pueden corregir desde el panel por el equipo, no por el usuario tras la activación. |
 | Sexo (hombre / mujer) | Sí | Todos | Se bloquea tras la primera aprobación. |
 | Fecha de nacimiento | Sí | Los demás ven solo la **edad** | Mínimo 18 años. Se bloquea tras la primera aprobación. El CoAdmin la comprueba con la persona delante. |
 | Ciudad | — | Todos | Se toma del centro de la cuenta; no se escribe dos veces. |
@@ -90,7 +90,8 @@ Si un perfil **aprobado** cambia sus **fotos** o su **nombre visible**, vuelve a
 - Nueva página **"À vérifier"** en el grupo Personnes, con un número de pendientes.
 - Lista de perfiles en revisión de su ámbito → ficha completa: datos, edad, fecha, sexo, todas las fotos en grande, email y centro.
 - Botones **Approuver** y **Demander une correction** (con nota obligatoria).
-- En **Membres**, cada fila muestra el estado de su perfil.
+- En **Membres**, cada fila muestra el **nombre y apellido** de la persona, el estado de su perfil, y la búsqueda acepta nombre además de email.
+- **Registro:** dos campos nuevos obligatorios, Nombre y Apellido (2–40 caracteres cada uno). Las cuentas ya creadas (como la de prueba) reciben un valor en la migración.
 
 ## 8. Enfoques considerados
 
