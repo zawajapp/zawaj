@@ -19,7 +19,7 @@ export class PhotoError extends Error {
  */
 export async function processUpload(input: Buffer): Promise<{ data: Buffer; width: number; height: number }> {
   if (input.byteLength > MAX_UPLOAD_BYTES) throw new PhotoError('size');
-  let meta: sharp.Metadata;
+  let meta: Awaited<ReturnType<ReturnType<typeof sharp>["metadata"]>>;
   try {
     meta = await sharp(input).metadata();
   } catch {
