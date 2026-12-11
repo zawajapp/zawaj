@@ -36,7 +36,10 @@ export function Conversation({ intro, initialState, initialMessages }: { intro: 
     return () => clearInterval(id);
   }, [intro, last]);
 
-  useEffect(() => bottom.current?.scrollIntoView({ block: 'end' }), [messages.length]);
+  // Braces matter: newer browsers return a Promise from scrollIntoView, and React would call it as a cleanup.
+  useEffect(() => {
+    bottom.current?.scrollIntoView({ block: 'end' });
+  }, [messages.length]);
 
   const errorText = (r: ChatResult) => (r.ok ? null : t(`errors.${r.error in { message_length: 1, message_contact: 1, slow_down: 1, closed: 1, no_whatsapp: 1, already_shared: 1, forbidden: 1 } ? r.error : 'generic'}` as 'errors.generic'));
 
