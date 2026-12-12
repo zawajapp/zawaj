@@ -30,7 +30,8 @@
       "weakPassword": "The password needs at least 10 characters.",
       "cityRequired": "Choose your centre.",
       "generic": "Something went wrong. Try again in a moment.",
-      "names": "Enter your first and last name (at least 2 characters)."
+      "names": "Enter your first and last name (at least 2 characters).",
+      "terms": "Tick the box to accept the terms."
     },
     "cityHint": "Choose the centre you usually go to, even if you live in another city.",
     "cityOption": "{city} centre",
@@ -674,5 +675,135 @@
   },
   "marriages": {
     "title": "{count, plural, one {# marriage made through Zawaj} other {# marriages made through Zawaj}}"
+  },
+  "legal": {
+    "privacyLink": "Privacy",
+    "termsLink": "Terms of use",
+    "section": "Legal information",
+    "back": "Back",
+    "updated": "Last updated: December 2026",
+    "accept": "I have read and accept the <terms>terms of use</terms> and the <privacy>privacy policy</privacy>.",
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "Zawaj is a private space, for members only, to find a husband or a wife. This page explains what data we keep, why, who can see it and how to erase it.",
+      "sections": [
+        {
+          "h": "Who is responsible for your data",
+          "p": [
+            "The data controller is [legal name of the controller].",
+            "Processing is governed by Moroccan Law No. 09-08 on the protection of individuals with regard to the processing of personal data (authorisation No. [authorisation number])."
+          ]
+        },
+        {
+          "h": "The data we keep",
+          "p": [
+            "Your first name, last name, email and centre, given when you sign up.",
+            "Your profile, if you fill it in: display name, sex, date of birth, marital history, children, religious practice, job and introduction.",
+            "Your photos and your phone number, if you add them.",
+            "Your requests, your conversations and the reports you make.",
+            "The date of your last visit, so inactive profiles are not shown."
+          ]
+        },
+        {
+          "h": "Why we use it",
+          "p": [
+            "Only to help you find a husband or a wife among the members: checking your profile, showing it to members of the other sex, passing on requests and messages, and protecting members.",
+            "Your data is never sold, never used for advertising and never used for any other purpose."
+          ]
+        },
+        {
+          "h": "Who can see it",
+          "p": [
+            "Members of the other sex see your verified profile and your main photo.",
+            "Your album and your number are only visible to the people you have agreed to. Your real name only appears if you choose to show it.",
+            "The team at your centre sees your profile to verify it and to handle reports. Nobody else has access."
+          ]
+        },
+        {
+          "h": "Where it is kept",
+          "p": [
+            "The database and photos are hosted by our technical provider Supabase, on servers in Germany. The app is served by Vercel.",
+            "Messages are encrypted in the database. Photos carry a discreet mark to discourage sharing."
+          ]
+        },
+        {
+          "h": "How long",
+          "p": [
+            "As long as your account exists. A sign-up that is never activated is erased after 30 days.",
+            "When you delete your account, everything is erased at once and for good: profile, photos, number, requests and conversations, including on the side of the people you were talking to."
+          ]
+        },
+        {
+          "h": "Your rights",
+          "p": [
+            "You can view and correct your profile at any time, and delete your account from Settings.",
+            "For any other request for access, correction or objection, contact your centre or write to [contact email address]."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "By creating an account, you accept these rules. They are here to protect every member.",
+      "sections": [
+        {
+          "h": "Who can use Zawaj",
+          "p": [
+            "Zawaj is only for adult members, aged 18 or over, whose account was activated in person at a centre.",
+            "One account per person."
+          ]
+        },
+        {
+          "h": "An honest profile",
+          "p": [
+            "Your name, age, situation and photos must be true and up to date. Photos must be of you.",
+            "The team may refuse any information or photo."
+          ]
+        },
+        {
+          "h": "For marriage",
+          "p": [
+            "Zawaj is only for seeking marriage. Soliciting, advertising and asking for money are forbidden."
+          ]
+        },
+        {
+          "h": "Respect",
+          "p": [
+            "Stay polite and respectful. Harassment, insults and insisting after a refusal are forbidden."
+          ]
+        },
+        {
+          "h": "Discretion",
+          "p": [
+            "What you see on Zawaj stays on Zawaj: copying, photographing or sharing another member’s photos, messages or information is forbidden."
+          ]
+        },
+        {
+          "h": "Reports and sanctions",
+          "p": [
+            "You can report a profile or a conversation. The team may deactivate an account that does not follow these rules."
+          ]
+        },
+        {
+          "h": "Marriage and closing your account",
+          "p": [
+            "When your marriage is recorded by the centre, your account is no longer visible to other members.",
+            "You can delete your account at any time from Settings."
+          ]
+        },
+        {
+          "h": "What we do not promise",
+          "p": [
+            "Zawaj helps people meet but does not guarantee a marriage. Each member is responsible for their own choices: take time to check before committing."
+          ]
+        },
+        {
+          "h": "Changes",
+          "p": [
+            "These terms may change. The date of the last update is shown at the top of the page."
+          ]
+        }
+      ]
+    }
   }
 }

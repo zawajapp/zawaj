@@ -12,6 +12,8 @@ export type Session = {
 };
 
 const PUBLIC = ['/login', '/register'];
+/** Readable by anyone, signed in or not, in any state. */
+const OPEN = ['/privacy', '/terms'];
 
 export function stripLocale(path: string): string {
   const [, first, ...rest] = path.split('/');
@@ -24,6 +26,7 @@ const under = (path: string, base: string) => path === base || path.startsWith(b
 /** Where a request for `path` should be sent, or null if it may stay. Paths may carry a locale prefix. */
 export function resolveRoute(rawPath: string, s: Session): string | null {
   const path = stripLocale(rawPath) || '/';
+  if (OPEN.some((p) => under(path, p))) return null;
   const isPublic = PUBLIC.some((p) => under(path, p));
 
   if (!s.role) return isPublic ? null : '/login';

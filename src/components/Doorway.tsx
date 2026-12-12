@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { LangSwitch } from './LangSwitch';
+import { LegalLinks } from './LegalPage';
 import { Logo } from './Logo';
 
 /** A zellige lattice of eight-pointed stars; it draws itself once when the page opens. */
@@ -64,6 +65,9 @@ export async function Doorway({ title, lead, children }: { title: string; lead?:
           </section>
         </div>
       </main>
+      <footer className="relative z-10 pb-4">
+        <LegalLinks tone="dark" />
+      </footer>
     </div>
   );
 }

@@ -30,7 +30,8 @@
       "weakPassword": "Le mot de passe doit avoir au moins 10 caractères.",
       "cityRequired": "Choisissez votre centre.",
       "generic": "Une erreur est survenue. Réessayez dans un instant.",
-      "names": "Écrivez votre prénom et votre nom (2 caractères minimum)."
+      "names": "Écrivez votre prénom et votre nom (2 caractères minimum).",
+      "terms": "Cochez la case pour accepter les conditions."
     },
     "cityHint": "Choisissez le centre où vous allez habituellement, même si vous habitez dans une autre ville.",
     "cityOption": "Centre de {city}",
@@ -674,5 +675,135 @@
   },
   "marriages": {
     "title": "{count, plural, one {# mariage célébré grâce à Zawaj} other {# mariages célébrés grâce à Zawaj}}"
+  },
+  "legal": {
+    "privacyLink": "Confidentialité",
+    "termsLink": "Conditions d’utilisation",
+    "section": "Informations légales",
+    "back": "Retour",
+    "updated": "Dernière mise à jour : décembre 2026",
+    "accept": "J’ai lu et j’accepte les <terms>conditions d’utilisation</terms> et la <privacy>politique de confidentialité</privacy>.",
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "intro": "Zawaj est un espace privé, réservé aux membres, pour trouver un époux ou une épouse. Cette page explique quelles données nous gardons, pourquoi, qui peut les voir et comment les effacer.",
+      "sections": [
+        {
+          "h": "Qui est responsable de vos données",
+          "p": [
+            "Le responsable du traitement est [nom légal du responsable].",
+            "Le traitement est encadré par la loi n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel (autorisation n° [numéro d’autorisation])."
+          ]
+        },
+        {
+          "h": "Les données que nous gardons",
+          "p": [
+            "Votre prénom, votre nom, votre email et votre centre, donnés à l’inscription.",
+            "Votre profil, si vous le remplissez : nom affiché, sexe, date de naissance, situation familiale, enfants, pratique religieuse, métier et présentation.",
+            "Vos photos et votre numéro de téléphone, si vous les ajoutez.",
+            "Vos demandes, vos conversations et les signalements que vous faites.",
+            "La date de votre dernière visite, pour ne pas montrer les profils inactifs."
+          ]
+        },
+        {
+          "h": "Pourquoi nous les utilisons",
+          "p": [
+            "Uniquement pour vous aider à trouver un époux ou une épouse parmi les membres : vérifier votre profil, le montrer aux membres de l’autre sexe, faire passer les demandes et les messages, et protéger les membres.",
+            "Vos données ne sont jamais vendues, ni utilisées pour de la publicité, ni pour aucun autre but."
+          ]
+        },
+        {
+          "h": "Qui peut les voir",
+          "p": [
+            "Les membres de l’autre sexe voient votre profil vérifié et votre photo principale.",
+            "Votre album et votre numéro ne sont visibles que par les personnes à qui vous avez donné votre accord. Votre vrai nom n’apparaît que si vous choisissez de l’afficher.",
+            "L’équipe de votre centre voit votre profil pour le vérifier et pour traiter les signalements. Personne d’autre n’y a accès."
+          ]
+        },
+        {
+          "h": "Où elles sont gardées",
+          "p": [
+            "La base de données et les photos sont hébergées par notre prestataire technique Supabase, sur des serveurs situés en Allemagne. L’application est servie par Vercel.",
+            "Les messages sont chiffrés dans la base de données. Les photos portent une marque discrète pour décourager leur diffusion."
+          ]
+        },
+        {
+          "h": "Combien de temps",
+          "p": [
+            "Tant que votre compte existe. Une inscription jamais activée est effacée au bout de 30 jours.",
+            "Quand vous supprimez votre compte, tout est effacé tout de suite et définitivement : profil, photos, numéro, demandes et conversations, y compris chez les personnes avec qui vous parliez."
+          ]
+        },
+        {
+          "h": "Vos droits",
+          "p": [
+            "Vous pouvez à tout moment consulter et corriger votre profil, et supprimer votre compte depuis Réglages.",
+            "Pour toute autre demande d’accès, de rectification ou d’opposition, adressez-vous à votre centre ou écrivez à [adresse e-mail de contact]."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Conditions d’utilisation",
+      "intro": "En créant un compte, vous acceptez ces règles. Elles sont là pour protéger chaque membre.",
+      "sections": [
+        {
+          "h": "Qui peut utiliser Zawaj",
+          "p": [
+            "Zawaj est réservé aux membres majeurs, de 18 ans ou plus, dont le compte a été activé en personne dans un centre.",
+            "Un seul compte par personne."
+          ]
+        },
+        {
+          "h": "Un profil sincère",
+          "p": [
+            "Votre nom, votre âge, votre situation et vos photos doivent être vrais et à jour. Les photos doivent être les vôtres.",
+            "L’équipe peut refuser une information ou une photo."
+          ]
+        },
+        {
+          "h": "Dans un but de mariage",
+          "p": [
+            "Zawaj sert uniquement à chercher un mariage. Le démarchage, la publicité et les demandes d’argent sont interdits."
+          ]
+        },
+        {
+          "h": "Le respect",
+          "p": [
+            "Restez poli et respectueux. Le harcèlement, les insultes et l’insistance après un refus sont interdits."
+          ]
+        },
+        {
+          "h": "La discrétion",
+          "p": [
+            "Ce que vous voyez sur Zawaj reste sur Zawaj : il est interdit de copier, de photographier ou de partager les photos, les messages ou les informations d’un autre membre."
+          ]
+        },
+        {
+          "h": "Signalements et sanctions",
+          "p": [
+            "Vous pouvez signaler un profil ou une conversation. L’équipe peut désactiver un compte qui ne respecte pas ces règles."
+          ]
+        },
+        {
+          "h": "Mariage et fin du compte",
+          "p": [
+            "Quand votre mariage est enregistré par le centre, votre compte n’est plus visible par les autres membres.",
+            "Vous pouvez supprimer votre compte à tout moment depuis Réglages."
+          ]
+        },
+        {
+          "h": "Ce que nous ne promettons pas",
+          "p": [
+            "Zawaj aide à faire des rencontres, mais ne garantit pas de mariage. Chaque membre reste responsable de ses choix : prenez le temps de vérifier avant de vous engager."
+          ]
+        },
+        {
+          "h": "Changements",
+          "p": [
+            "Ces conditions peuvent évoluer. La date de la dernière mise à jour est indiquée en haut de la page."
+          ]
+        }
+      ]
+    }
   }
 }

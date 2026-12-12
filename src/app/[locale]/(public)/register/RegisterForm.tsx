@@ -7,6 +7,7 @@ import type { Locale } from '@/i18n/config';
 
 export function RegisterForm({ cities }: { cities: { id: string; name: string }[] }) {
   const t = useTranslations('auth');
+  const legal = useTranslations('legal');
   const locale = useLocale() as Locale;
   const [state, action, pending] = useActionState<FormState, FormData>(register.bind(null, locale), {});
   if (state.done) {
@@ -46,6 +47,23 @@ export function RegisterForm({ cities }: { cities: { id: string; name: string }[
           </option>
         ))}
       </Select>
+      <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
+        <input type="checkbox" name="terms" required className="mt-1 size-5 shrink-0 accent-[var(--color-ink)]" />
+        <span>
+          {legal.rich('accept', {
+            terms: (chunks) => (
+              <a href={`/${locale}/terms`} target="_blank" rel="noopener" className="font-medium text-ink underline decoration-saffron decoration-2 underline-offset-4">
+                {chunks}
+              </a>
+            ),
+            privacy: (chunks) => (
+              <a href={`/${locale}/privacy`} target="_blank" rel="noopener" className="font-medium text-ink underline decoration-saffron decoration-2 underline-offset-4">
+                {chunks}
+              </a>
+            ),
+          })}
+        </span>
+      </label>
       <Submit pending={pending}>{t('registerSubmit')}</Submit>
     </form>
   );

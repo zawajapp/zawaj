@@ -12,6 +12,14 @@ describe('resolveRoute', () => {
     ['/activate', anon, '/login'],
     ['/login', anon, null],
     ['/register', anon, null],
+    // páginas legales: abiertas para todos, con o sin sesión
+    ['/fr/privacy', anon, null],
+    ['/ar/terms', anon, null],
+    ['/privacy', s('user', 'active'), null],
+    ['/terms', s('user', 'pending'), null],
+    ['/fr/terms', s('user', 'married'), null],
+    ['/privacy', s('admin'), null],
+    ['/fr/privacy', s('user', 'deactivated'), null],
     // prefijo de idioma
     ['/ar/admin', s('user'), '/app'],
     ['/fr/app', anon, '/login'],
